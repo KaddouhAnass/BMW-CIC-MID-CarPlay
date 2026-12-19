@@ -17,8 +17,17 @@ def inspect(path):
     if phentsize != 32 or phnum == 0 or phoff + phentsize * phnum > len(b):
         raise ValueError("invalid program header bounds")
     interp = []
+    load_segments = []
+    dynamic_segments = []
     for i in range(phnum):
         typ, off, va, pa, filesz, memsz, pf, align = struct.unpack_from("<IIIIIIII", b, phoff+i*phentsize)
+        if typ in (1,2):
+            if filesz > memsz or off + filesz > len(b) or va + memsz > 0x100000000:
+                raise ValueError("invalid load/dynamic segment bounds")
+            if typ == 1:
+                load_segments.append((off,va,filesz,memsz,pf))
+            else:
+                dynamic_segments.append((off,va,filesz,memsz))
         if typ == 3:
             if filesz == 0 or off + filesz > len(b):
                 raise ValueError("invalid PT_INTERP")
@@ -26,13 +35,24 @@ def inspect(path):
             if not raw.endswith(b"\0") or b"\0" in raw[:-1]:
                 raise ValueError("invalid interpreter string")
             interp.append(raw[:-1].decode("ascii"))
+    if not entry or not any(pf & 1 and va <= entry < va + fs
+                            for off,va,fs,ms,pf in load_segments):
+        raise ValueError("entry point not in a file-backed executable PT_LOAD")
+    if len(dynamic_segments)!=1:
+        raise ValueError("expected one PT_DYNAMIC")
+    do,dv,ds,dm=dynamic_segments[0]
+    if ds<8 or ds%8 or not any(
+        off<=do and do+ds<=off+fs and va<=dv and dv+dm<=va+ms
+        and do-off==dv-va for off,va,fs,ms,pf in load_segments
+    ):
+        raise ValueError("invalid PT_DYNAMIC mapping")
     if interp != ["/usr/lib/ldqnx.so.2"]:
         raise ValueError("expected QNX dynamic loader /usr/lib/ldqnx.so.2")
     # 0 means unspecified subtype on some ELF producers, not proof of SH4.
     subtype = flags & 0x1f
     if subtype not in (0, 9, 16):
         raise ValueError("unexpected SH subtype flag 0x%x" % subtype)
-    return f"PASS: ELF32 LE EM_SH, e_flags=0x{flags:x}, subtype=0x{subtype:x}, interpreter={interp[0]}"
+    return f"PASS: ELF32 LE EM_SH, file-backed executable entry=0x{entry:x}, e_flags=0x{flags:x}, subtype=0x{subtype:x}, interpreter={interp[0]}"
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

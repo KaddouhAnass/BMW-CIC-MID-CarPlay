@@ -5,7 +5,7 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 | Gate | Status | Acceptance criterion |
 |---|---|---|
 | R01 — Offline prototype | Completed | Static sample comparison, portable converter, host tests and 90 test-frame decoder reference comparison |
-| R02 — Native SH4 benchmark | In progress (R02A host benchmark tested) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
+| R02 — Native SH4 benchmark | In progress (R02B host band renderer tested) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
 | R03 — Graphics backend | Planned | Verify layer ownership, pixel layout, camera hand-back and normal GF API operation; display a generated frame on a bench unit |
 | R04 — Wired phone transport | Planned, feasibility-dependent | Lawful protocol implementation and successful connection to a real iPhone; handle disconnects |
 | R05 — Input and audio | Planned | Verify controller input, microphone and correctly routed audio; restore original functions |
@@ -15,7 +15,7 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 ## Current blockers
 
 - Actual installed head-unit ZUSB and build are not yet known. Reference images are **not** confirmed matches.
-- Legacy QNX compiler requires a compatible 32-bit Linux runtime and valid licensed SDK.
+- Legacy QNX compiler requires a compatible 32-bit execution environment, Linux runtime and valid licensed SDK. The current host rejects even static i386 ELF execution.
 - Exact graphics SDK headers / ABI, layer ownership and camera hand-back are not validated.
 - Software H.264 decoding may be too slow on the SH4 CPU. No target FPS can be stated yet.
 - Real iPhone transport, codec negotiation and authorization are unimplemented.
@@ -24,6 +24,8 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 
 - [x] Prepare standalone benchmark source and validate both kernels on host; see [R02A results](docs/R02_PROGRESS.md).
 - [x] Prepare SH4 build recipe and test static ELF validation with synthetic fixtures.
+- [x] Validate scratch-band renderer and decode fixture parity on host; see [R02B results](docs/R02B_PROGRESS.md).
+- [x] Confirm independent i386 execution blocker and add host preflight plus target ABI smoke source.
 - [ ] Capture read-only identification and UIF for the intended unit; redact VIN and other identifiers in public logs.
 - [ ] Establish isolated toolchain and toolchain provenance.
 - [ ] Build the standalone benchmark without proprietary firmware distribution.

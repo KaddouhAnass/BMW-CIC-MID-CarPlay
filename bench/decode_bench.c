@@ -1,12 +1,14 @@
 /* OFFLINE ONLY — pinned decoder, trusted generated fixture, no hardware I/O.
  * The benchmark never writes decoded video to disk. It hashes frame bytes
- * OUTSIDE timed decode/conversion sections. Hashes are comparison checks,
+ * outside timed conversion for full-frame modes; band mode hashes packed
+ * pixels in the synchronous sink. Hashes are comparison checks,
  * not security authentication. */
 #define _POSIX_C_SOURCE 200112L
 #if defined(__QNXNTO__) && !defined(_QNX_SOURCE)
 #define _QNX_SOURCE 1 /* legacy QNX time.h exposes CLOCK_MONOTONIC via this */
 #endif
 #include "../src/mid_frame_fast.h"
+#include "../src/mid_bands.h"
 #include "h264bsd_decoder.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -24,8 +26,10 @@ struct results {
     unsigned frames;
     double decode,convert,hash,drain;
     kernel convert_fn;
+    unsigned band_rows;
+    uint8_t *packed;
+    size_t packed_len;
 };
-static uint8_t packed[N*2];
 static double now(void){
     struct timespec t;
     if(clock_gettime(CLOCK_MONOTONIC,&t)){perror("clock_gettime");exit(2);}
@@ -35,6 +39,13 @@ static uint32_t hash_bytes(uint32_t hash,const uint8_t *p,size_t len){
     size_t i;
     for(i=0;i<len;i++)hash=(hash^p[i])*16777619u;
     return hash;
+}
+static int hash_band(void *context,unsigned first,unsigned rows,
+                     const uint8_t *data,size_t pitch){
+    struct results *r=context;
+    (void)first;
+    r->rh=hash_bytes(r->rh,data,rows*pitch);
+    return 0;
 }
 static int drain(storage_t *dec,struct results *r){
     u32 id,idr,errors;u8 *p;
@@ -48,12 +59,15 @@ static int drain(storage_t *dec,struct results *r){
         {
             struct mid_plane y={p,N,W},u={p+N,N/4,W/2},v={p+N+N/4,N/4,W/2};
             t=now();
-            if(r->convert_fn(y,u,v,packed,sizeof packed,W*2,W,H,MID_BT601))return -1;
+            if(r->band_rows){
+                if(mid_render_bands(y,u,v,W,H,MID_BT601,r->band_rows,
+                    r->packed,r->packed_len,hash_band,r))return -1;
+            }else if(r->convert_fn(y,u,v,r->packed,r->packed_len,W*2,W,H,MID_BT601))return -1;
             r->convert+=now()-t;
         }
         t=now();
         r->yh=hash_bytes(r->yh,p,N*3/2);
-        r->rh=hash_bytes(r->rh,packed,sizeof packed);
+        if(!r->band_rows)r->rh=hash_bytes(r->rh,r->packed,r->packed_len);
         r->hash+=now()-t;
         r->frames++;
     }
@@ -65,16 +79,20 @@ int main(int argc,char **argv){
     unsigned stall=0;
     int ret=1,init=0;
     storage_t dec;
-    struct results r={2166136261u,2166136261u,0,0,0,0,0,mid_yuv420_to_argb1555};
+    struct results r={2166136261u,2166136261u,0,0,0,0,0,mid_yuv420_to_argb1555,0,NULL,0};
     const char *name="reference";
     double start,finish,t;
     if(argc<2||argc>3){
-        fprintf(stderr,"usage: %s generated_fixture.h264 [reference|candidate]\n",argv[0]);return 2;
+        fprintf(stderr,"usage: %s generated_fixture.h264 [reference|candidate|band16]\n",argv[0]);return 2;
     }
     if(argc==3){
         if(!strcmp(argv[2],"candidate")){r.convert_fn=mid_yuv420_to_argb1555_fast;name="candidate";}
+        else if(!strcmp(argv[2],"band16")){r.band_rows=16;name="band16";}
         else if(strcmp(argv[2],"reference"))return 2;
     }
+    r.packed_len=r.band_rows ? W*2*r.band_rows : N*2;
+    r.packed=malloc(r.packed_len);
+    if(!r.packed)goto cleanup;
     input=fopen(argv[1],"rb");
     if(!input){perror("input");goto cleanup;}
     if(fseek(input,0,SEEK_END)||(bytes=ftell(input))<=0||
@@ -105,7 +123,7 @@ int main(int argc,char **argv){
     if(drain(&dec,&r)||r.frames!=EXPECTED_FRAMES)goto cleanup;
     finish=now();
     printf("kernel=%s frames=%u compressed_bytes=%ld output_buffer_bytes=%lu\n",
-           name,r.frames,bytes,(unsigned long)sizeof packed);
+           name,r.frames,bytes,(unsigned long)r.packed_len);
 #if defined(__QNXNTO__) && (defined(__sh__) || defined(__SH4__))
     puts("build_arch=QNX/SH (hardware not independently attested)");
 #elif defined(__x86_64__)
@@ -113,6 +131,7 @@ int main(int argc,char **argv){
 #else
     puts("build_arch=other CPU/OS");
 #endif
+    if(r.band_rows)puts("band timing: convert includes packed hash; hash includes YUV only");
     printf("decode_ms_per_frame=%.3f drain_ms_per_frame=%.3f convert_ms_per_frame=%.3f hash_ms_per_frame=%.3f wall_ms_per_frame=%.3f\n",
       1000*r.decode/r.frames,1000*r.drain/r.frames,1000*r.convert/r.frames,
       1000*r.hash/r.frames,1000*(finish-start)/r.frames);
@@ -124,6 +143,7 @@ cleanup:
     if(init)h264bsdShutdown(&dec);
     if(input)fclose(input);
     free(buf);
+    free(r.packed);
     if(ret)fprintf(stderr,"benchmark stopped at bytes=%u/%ld frames=%u\n",(unsigned)pos,bytes,r.frames);
     return ret;
 }

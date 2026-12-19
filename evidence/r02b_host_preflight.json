@@ -1,0 +1,15 @@
+{
+  "host_os": "Linux",
+  "host_machine": "x86_64",
+  "static_i386_exec": {
+    "status": "blocked",
+    "errno": 8,
+    "reason": "Exec format error"
+  },
+  "qcc": {
+    "machine": "i386",
+    "interpreter": "/lib/ld-linux.so.2",
+    "interpreter_exists": false
+  },
+  "status": "blocked"
+}

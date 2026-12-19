@@ -1,0 +1,4 @@
+Host-only 32-bit compile sanity check: i386 ELF relocatable objects, NOT SH4/QNX; not executed.
+mid_bands.o: ELF 32-bit LSB relocatable, Intel i386, version 1 (SYSV), not stripped
+mid_frame.o: ELF 32-bit LSB relocatable, Intel i386, version 1 (SYSV), not stripped
+mid_frame_fast.o: ELF 32-bit LSB relocatable, Intel i386, version 1 (SYSV), not stripped

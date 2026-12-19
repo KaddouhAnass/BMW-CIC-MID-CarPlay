@@ -1,0 +1,28 @@
+PASS: 80 configurations, full-frame byte parity, padding and scratch guards, invalid geometry, fail-stop sink
+800x480, reference kernel, 80 frames/sample; sink callback counts only during timing
+Scratch allocation excludes decoder/input storage and sink destination; test process also retains a comparison frame.
+BT.601 full frame: 3.891 ms/frame, output bytes=768000, hash=1db5950c
+  band=  2 rows, scratch=  3200 bytes, calls=240, 3.746 ms/frame
+  band=  8 rows, scratch= 12800 bytes, calls= 60, 3.654 ms/frame
+  band= 16 rows, scratch= 25600 bytes, calls= 30, 3.803 ms/frame
+  band= 32 rows, scratch= 51200 bytes, calls= 15, 4.040 ms/frame
+  band= 64 rows, scratch=102400 bytes, calls=  8, 3.854 ms/frame
+  band=480 rows, scratch=768000 bytes, calls=  1, 3.754 ms/frame
+BT.709 full frame: 3.611 ms/frame, output bytes=768000, hash=d0d16fd3
+  band=  2 rows, scratch=  3200 bytes, calls=240, 3.478 ms/frame
+  band=  8 rows, scratch= 12800 bytes, calls= 60, 3.626 ms/frame
+  band= 16 rows, scratch= 25600 bytes, calls= 30, 3.809 ms/frame
+  band= 32 rows, scratch= 51200 bytes, calls= 15, 3.964 ms/frame
+  band= 64 rows, scratch=102400 bytes, calls=  8, 3.650 ms/frame
+  band=480 rows, scratch=768000 bytes, calls=  1, 3.621 ms/frame
+PASS: all band hashes match full frame; no display, copy or decoder timing
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.003s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

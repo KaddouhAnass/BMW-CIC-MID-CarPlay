@@ -60,6 +60,10 @@ topology could change the result.
 4. Custom FPGA H.264 or new bitstream: **deferred indefinitely**, not currently
    justified by evidence.
 
+R02B adds a low-memory, synchronous CPU band renderer as an offline sink abstraction.
+See [R02B results](R02B_PROGRESS.md). It does not establish new acceleration,
+real surface ownership, measured throughput or reduced total decoder memory.
+
 Only after exact target identifiers, supported GF headers/ABI and safe layer
 ownership/hand-back are established should a spare-unit probe be considered.
 No display layer takeover or hardware write is part of R02A.

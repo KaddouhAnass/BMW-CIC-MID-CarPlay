@@ -1,0 +1,19 @@
+{
+  "scope": "Read-only partial extraction and independent host probe; no SDK execution",
+  "sdk_index_contains_all_required_names": true,
+  "layout_expected_files": 26,
+  "partial_layout_missing_count": 20,
+  "partial_layout_nonexecutable_count": 2,
+  "layout_status": "blocked",
+  "static_i386_exec": {
+    "status": "blocked",
+    "errno": 8,
+    "reason": "Exec format error"
+  },
+  "qcc": {
+    "machine": "i386",
+    "interpreter": "/lib/ld-linux.so.2",
+    "interpreter_exists": false
+  },
+  "native_output_built": false
+}

@@ -1,0 +1,30 @@
+R02G local host sanitizer benchmark, ASAN_OPTIONS=detect_leaks=0, scope host only.
+PASS: POSIX monotonic clock conversion, checked ranges, bounded real-clock wait
+PASS: 55 pinned h264bsd sources verified; patched; commit=42bcb5d753ad86d84903354bf3c68423c28adb7b
+PASS: generated trusted motion source bundle; 160836 compressed bytes
+PASS: fixture source matches LOCAL manifest (motion); not an authenticity signature
+build_arch=host_non_QNX pointer_bytes=8
+fixture=motion mode=throughput frames=30 presented=30 late=0 clock_resolution_ns=1
+TIMING_NS decode=96276187 drain=19866 staged_present=65991525 admission=0 verify=49798970 wait=0 wall=212129011
+HEAP peak_requested_bytes=4421000 reserved_extent_bytes=4421040 cap_bytes=5242880 surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+PASS: every decoded YUV and visible-front FNV matched the embedded fixture oracle; no actual graphics operations
+build_arch=host_non_QNX pointer_bytes=8
+fixture=motion mode=paced frames=30 presented=30 late=0 clock_resolution_ns=1
+TIMING_NS decode=105619124 drain=136334 staged_present=79274889 admission=21601 verify=46911694 wait=736326594 wall=968470533
+SCHEDULE early_retries=29 late_commits=0 max_commit_lateness_ms=11
+HEAP peak_requested_bytes=4421000 reserved_extent_bytes=4421040 cap_bytes=5242880 surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+PASS: every decoded YUV and visible-front FNV matched the embedded fixture oracle; no actual graphics operations
+PASS: generated trusted multislice source bundle; 100190 compressed bytes
+PASS: fixture source matches LOCAL manifest (multislice); not an authenticity signature
+build_arch=host_non_QNX pointer_bytes=8
+fixture=multislice mode=throughput frames=30 presented=30 late=0 clock_resolution_ns=1
+TIMING_NS decode=88149190 drain=14711 staged_present=63988300 admission=0 verify=48091817 wait=0 wall=200300827
+HEAP peak_requested_bytes=4361306 reserved_extent_bytes=4361344 cap_bytes=5242880 surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+PASS: every decoded YUV and visible-front FNV matched the embedded fixture oracle; no actual graphics operations
+build_arch=host_non_QNX pointer_bytes=8
+fixture=multislice mode=paced frames=30 presented=30 late=0 clock_resolution_ns=1
+TIMING_NS decode=106201273 drain=77637 staged_present=74779612 admission=22734 verify=52459722 wait=735004901 wall=968775195
+SCHEDULE early_retries=29 late_commits=0 max_commit_lateness_ms=11
+HEAP peak_requested_bytes=4361306 reserved_extent_bytes=4361344 cap_bytes=5242880 surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+PASS: every decoded YUV and visible-front FNV matched the embedded fixture oracle; no actual graphics operations
+PASS: R02G POSIX host benchmark, both fixtures and modes; not QNX

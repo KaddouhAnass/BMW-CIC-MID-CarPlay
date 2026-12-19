@@ -1,0 +1,73 @@
+name: Native benchmark host portability checks
+"on":
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qnx-benchmark-host.yml'
+      - 'run_r02g_host_bench.sh'
+      - 'prepare_r02g_fixture.sh'
+      - 'build_qnx_playback_bench.sh'
+      - 'bench/playback_bench.c'
+      - 'src/**'
+      - 'tests/test_mid_posix_clock.c'
+      - 'tests/test_r02g_fixture.py'
+      - 'tests/test_qnx_*.py'
+      - 'tools/check_qnx_*.py'
+      - 'tools/r02g_fixture.py'
+      - 'tools/prepare_h264bsd.py'
+      - 'third_party/h264bsd/**'
+  pull_request:
+    paths:
+      - '.github/workflows/qnx-benchmark-host.yml'
+      - 'run_r02g_host_bench.sh'
+      - 'prepare_r02g_fixture.sh'
+      - 'build_qnx_playback_bench.sh'
+      - 'bench/playback_bench.c'
+      - 'src/**'
+      - 'tests/test_mid_posix_clock.c'
+      - 'tests/test_r02g_fixture.py'
+      - 'tests/test_qnx_*.py'
+      - 'tools/check_qnx_*.py'
+      - 'tools/r02g_fixture.py'
+      - 'tools/prepare_h264bsd.py'
+      - 'third_party/h264bsd/**'
+permissions:
+  contents: read
+jobs:
+  linux-host-32-64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Obtain exact public decoder sources
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: oneam/h264bsd
+          ref: 42bcb5d753ad86d84903354bf3c68423c28adb7b
+          path: upstream-h264bsd
+          persist-credentials: false
+      - name: Install public Linux tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc gcc-multilib libc6-dev-i386 qemu-user ffmpeg python3
+      - name: Static and host recipe checks
+        run: |
+          sh -n build_qnx_playback_bench.sh
+          python3 -B tests/test_qnx_sdk_layout.py
+          python3 -B tests/test_qnx_runtime_deps.py
+          python3 -B tests/test_r02g_fixture.py
+          python3 -B tests/test_check_qnx_sh4_elf.py
+          python3 -B tests/test_probe_qnx_host.py
+      - name: Real POSIX clock, 64-bit host sanitizer
+        run: R02G_SANITIZE=1 bash run_r02g_host_bench.sh "$GITHUB_WORKSPACE/upstream-h264bsd"
+      - name: Real POSIX clock, 32-bit Linux ABI (not QNX)
+        shell: bash
+        run: |
+          if python3 -B -c 'from tools.probe_qnx_host import probe_i386; import sys; r=probe_i386(); print(r); sys.exit(r["status"]!="pass")'; then
+            R02G_I386=1 bash run_r02g_host_bench.sh "$GITHUB_WORKSPACE/upstream-h264bsd"
+          else
+            R02G_I386=1 R02G_I386_EMULATE=1 bash run_r02g_host_bench.sh "$GITHUB_WORKSPACE/upstream-h264bsd"
+          fi

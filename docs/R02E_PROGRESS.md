@@ -28,7 +28,7 @@ SHA256 is also reported for traceability; it is not used instead of byte
 comparison. On SH4, all decoder/renderer objects and final ELF must be
 ELF32, little endian, SuperH, base SH4 flags 0x9, with no ELF interpreter.
 
-The test allocator has a fixed 32 MiB static capacity, 16-byte alignment
+The test allocator has a fixed configurable 4 MiB default static capacity (the first run used 32 MiB), 16-byte alignment
 and at most 256 extents. It reuses freed extents without coalescing, tracks
 requested live high-water and reserved extent bytes, rejects overflow and
 records invalid/free errors. This is **not** a production allocator. The
@@ -58,4 +58,44 @@ fixtures and three conversion modes. Each output matched the independent
 references, and the tracked allocations were fully released. See
 [evidence/r02e_host_pipeline.log](../evidence/r02e_host_pipeline.log).
 Local leak sanitizer is disabled due to ptrace; arena accounting, ASan and
-UBSan are active. The SH4 result is pending its independent CI run.
+UBSan are active. The first independent SH4 CI run also passed; see below.
+
+## First integrated SH4 result: PASS
+
+[Actions run 50542616345](https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50542616345/job/155953635498)
+built the actual decoder and all three rendering paths with GCC 14.2.0
+and ran the strict optimized little-endian base SH4 Linux binaries on
+QEMU 10.0.13, SH7750R model. All six executions passed (180 decoded
+frame executions across 60 unique source frames). For each execution,
+17,280,000 decoded YUV bytes and 23,040,000 packed bytes matched
+their independent host references exactly. Across all runs,
+241,920,000 bytes were compared. No allocation leak or allocator fault
+was reported. See [SH4 log](../evidence/r02e_sh4_pipeline.log).
+
+| Fixture | Full reference / fast peak requested | Band16 peak requested | Difference |
+|---|---:|---:|---:|
+| Motion | 3,567,128 B | 2,824,728 B | 742,400 B |
+| Multislice | 3,507,434 B | 2,765,034 B | 742,400 B |
+
+The band output buffer uses 25,600 bytes instead of 768,000: 30x smaller,
+or 96.67% less scratch. Peak requested memory covers tracked allocations
+only, excluding actual display storage and the fixed 32 MiB arena
+reservation used in this first experimental run. It does not prove actual
+CIC MID RAM usage or real-time decode throughput.
+
+## Tight heap-cap follow-up
+
+Both the 4 MiB full-mode and 3 MiB band-only tests use actual fixed-size
+static arenas. The 32 MiB first run can be reproduced by setting
+`R02E_HEAP_MIB=32`. Seven tests now verify that the byte oracle fails on
+corruption, truncation, extra bytes, wrong mode/capacity and bad allocation
+accounting. The following checks are being run:
+
+```sh
+bash run_r02e_decoder_pipeline.sh /absolute/path/to/h264bsd sh4
+R02E_HEAP_MIB=3 R02E_RUN_MODES=band bash run_r02e_decoder_pipeline.sh /absolute/path/to/h264bsd sh4
+```
+
+These are more stringent heap *capacity* experiments, not total memory
+budgets. A real unit still needs native QNX compatibility, target memory
+limits, target timing and graphics validation.

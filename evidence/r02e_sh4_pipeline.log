@@ -1,0 +1,33 @@
+Integrated SH4 CI run 50542616345, job 155953635498, commit 51b07c6a11bda6eb61fdc6c8d9fb0acce84d305b
+2026-12-19T21:35:36.4204098Z PASS: 55 pinned h264bsd sources verified; patched; commit=42bcb5d753ad86d84903354bf3c68423c28adb7b
+2026-12-19T21:35:36.5497408Z PASS: bounded arena alignment, reuse, high-water, invalid/double free, overflow and exhaustion
+2026-12-19T21:35:36.5515828Z qemu-sh4 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+2026-12-19T21:35:36.5522641Z sh4-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
+2026-12-19T21:35:36.5524859Z R02E architecture=sh4
+2026-12-19T21:35:39.5420492Z FIXTURE: motion 160836 compressed bytes
+2026-12-19T21:35:39.5913092Z PASS: strict base-SH4 ELF32 LE flag 0x9, static/no interpreter
+2026-12-19T21:35:40.1020847Z PASS: reference 30 frames, 17280000 YUV bytes and 23040000 packed bytes exactly match references
+2026-12-19T21:35:40.1022037Z YUV_SHA256=0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af ARGB1555_SHA256=e64203a6233850647c78fe5d3381f13bcdcd2c6d798ecaee40e64f8af87b7fa9
+2026-12-19T21:35:40.1023165Z ARENA mode=reference scratch_bytes=768000 peak_requested_bytes=3567128 reserved_extent_bytes=3567184 capacity_bytes=33554432 allocation_calls=15 live_after_shutdown=0 faults=0
+2026-12-19T21:35:40.1564679Z PASS: strict base-SH4 ELF32 LE flag 0x9, static/no interpreter
+2026-12-19T21:35:40.5727811Z PASS: fast 30 frames, 17280000 YUV bytes and 23040000 packed bytes exactly match references
+2026-12-19T21:35:40.5728772Z YUV_SHA256=0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af ARGB1555_SHA256=e64203a6233850647c78fe5d3381f13bcdcd2c6d798ecaee40e64f8af87b7fa9
+2026-12-19T21:35:40.5729564Z ARENA mode=fast scratch_bytes=768000 peak_requested_bytes=3567128 reserved_extent_bytes=3567184 capacity_bytes=33554432 allocation_calls=15 live_after_shutdown=0 faults=0
+2026-12-19T21:35:40.6301356Z PASS: strict base-SH4 ELF32 LE flag 0x9, static/no interpreter
+2026-12-19T21:35:41.1407407Z PASS: band16 30 frames, 17280000 YUV bytes and 23040000 packed bytes exactly match references
+2026-12-19T21:35:41.1408166Z YUV_SHA256=0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af ARGB1555_SHA256=e64203a6233850647c78fe5d3381f13bcdcd2c6d798ecaee40e64f8af87b7fa9
+2026-12-19T21:35:41.1408975Z ARENA mode=band16 scratch_bytes=25600 peak_requested_bytes=2824728 reserved_extent_bytes=2824784 capacity_bytes=33554432 allocation_calls=15 live_after_shutdown=0 faults=0
+2026-12-19T21:35:41.5543087Z FIXTURE: multislice 100190 compressed bytes
+2026-12-19T21:35:41.6031465Z PASS: strict base-SH4 ELF32 LE flag 0x9, static/no interpreter
+2026-12-19T21:35:42.1110616Z PASS: reference 30 frames, 17280000 YUV bytes and 23040000 packed bytes exactly match references
+2026-12-19T21:35:42.1111306Z YUV_SHA256=960289beab5ba9159ba5c7a876dda9e595f963381210e531029551492f5100e2 ARGB1555_SHA256=97cf0d2e162e1928799b1112f8f369e6fb32b88330484c6b7fe2026f33a48ee2
+2026-12-19T21:35:42.1112253Z ARENA mode=reference scratch_bytes=768000 peak_requested_bytes=3507434 reserved_extent_bytes=3507488 capacity_bytes=33554432 allocation_calls=17 live_after_shutdown=0 faults=0
+2026-12-19T21:35:42.1661265Z PASS: strict base-SH4 ELF32 LE flag 0x9, static/no interpreter
+2026-12-19T21:35:42.5766578Z PASS: fast 30 frames, 17280000 YUV bytes and 23040000 packed bytes exactly match references
+2026-12-19T21:35:42.5767385Z YUV_SHA256=960289beab5ba9159ba5c7a876dda9e595f963381210e531029551492f5100e2 ARGB1555_SHA256=97cf0d2e162e1928799b1112f8f369e6fb32b88330484c6b7fe2026f33a48ee2
+2026-12-19T21:35:42.5768187Z ARENA mode=fast scratch_bytes=768000 peak_requested_bytes=3507434 reserved_extent_bytes=3507488 capacity_bytes=33554432 allocation_calls=17 live_after_shutdown=0 faults=0
+2026-12-19T21:35:42.6338322Z PASS: strict base-SH4 ELF32 LE flag 0x9, static/no interpreter
+2026-12-19T21:35:43.1726301Z PASS: band16 30 frames, 17280000 YUV bytes and 23040000 packed bytes exactly match references
+2026-12-19T21:35:43.1727605Z YUV_SHA256=960289beab5ba9159ba5c7a876dda9e595f963381210e531029551492f5100e2 ARGB1555_SHA256=97cf0d2e162e1928799b1112f8f369e6fb32b88330484c6b7fe2026f33a48ee2
+2026-12-19T21:35:43.1728885Z ARENA mode=band16 scratch_bytes=25600 peak_requested_bytes=2765034 reserved_extent_bytes=2765088 capacity_bytes=33554432 allocation_calls=17 live_after_shutdown=0 faults=0
+2026-12-19T21:35:43.1804979Z PASS: R02E sh4 complete: 2 fixtures x 3 modes x 30 frames; no display or QNX operations

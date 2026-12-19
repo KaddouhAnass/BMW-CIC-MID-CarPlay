@@ -17,7 +17,7 @@ def exact(a, b, label):
         raise ValueError(f"{label}: byte mismatch at {mismatch}, lengths {len(a)}/{len(b)}")
 
 
-def check(output, yuv, packed, input_size, mode, ptrsize):
+def check(output, yuv, packed, input_size, mode, ptrsize, capacity):
     yh, ph = hashlib.sha256(), hashlib.sha256()
     with output.open("rb") as actual, yuv.open("rb") as ref_y, packed.open("rb") as ref_p:
         for i in range(FRAMES):
@@ -37,7 +37,7 @@ def check(output, yuv, packed, input_size, mode, ptrsize):
     expected_scratch = W*2*16 if mode == 2 else PACKED
     if (magic,version,m,count,n,scratch,ptr,size)!=(0x31453252,1,mode,FRAMES,input_size,expected_scratch,ptrsize,ptrsize):
         raise ValueError("Incorrect metadata: " + repr(TRAILER.unpack(metadata)))
-    if not (scratch+n+64 <= peak <= reserve <= cap == 32*1024*1024 and allocs>0 and live==blocks==fails==faults==0):
+    if not (scratch+n+64 <= peak <= reserve <= cap == capacity and allocs>0 and live==blocks==fails==faults==0):
         raise ValueError("Invalid arena statistics: " + repr(TRAILER.unpack(metadata)))
     print(f"PASS: {MODES[mode]} {FRAMES} frames, {FRAMES*YUV} YUV bytes and {FRAMES*PACKED} packed bytes exactly match references")
     print(f"YUV_SHA256={yh.hexdigest()} ARGB1555_SHA256={ph.hexdigest()}")
@@ -53,9 +53,10 @@ def main():
     p.add_argument("fixture", type=Path)
     p.add_argument("mode", type=int, choices=range(3))
     p.add_argument("pointer_bytes", type=int, choices=(4,8))
+    p.add_argument("capacity", type=int, choices=(3*1024*1024,4*1024*1024,32*1024*1024))
     a = p.parse_args()
     try:
-        check(a.output,a.yuv,a.packed,a.fixture.stat().st_size,a.mode,a.pointer_bytes)
+        check(a.output,a.yuv,a.packed,a.fixture.stat().st_size,a.mode,a.pointer_bytes,a.capacity)
     except (OSError,ValueError) as e:
         raise SystemExit(f"FAIL: {e}")
 

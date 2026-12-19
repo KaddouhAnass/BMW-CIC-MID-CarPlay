@@ -1,7 +1,7 @@
 #include "arena.h"
 
 #ifndef R02E_ARENA_SIZE
-#define R02E_ARENA_SIZE (32u * 1024u * 1024u)
+#define R02E_ARENA_SIZE (4u * 1024u * 1024u)
 #endif
 #ifndef R02E_MAX_SLOTS
 #define R02E_MAX_SLOTS 256u

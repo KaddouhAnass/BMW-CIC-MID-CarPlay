@@ -3,6 +3,14 @@
 set -euo pipefail
 dep=${1:?Usage: ./run_r02e_decoder_pipeline.sh /absolute/path/to/h264bsd [host|sh4]}
 arch=${2:-sh4}
+heap_mib=${R02E_HEAP_MIB:-4}
+case "$heap_mib" in 3|4|32) ;; *) echo "R02E_HEAP_MIB must be 3, 4 or 32" >&2; exit 2;; esac
+capacity=$((heap_mib*1024*1024))
+case ${R02E_RUN_MODES:-all} in
+  all) modes=(0 1 2) ;;
+  band) modes=(2) ;;
+  *) echo "R02E_RUN_MODES must be all or band" >&2; exit 2 ;;
+esac
 dep=$(realpath "$dep")
 cd "$(dirname "$0")"
 export LC_ALL=C PYTHONDONTWRITEBYTECODE=1
@@ -10,6 +18,7 @@ w=$(mktemp -d)
 trap 'rm -rf "$w"' EXIT
 ulimit -c 0
 hostcc=${CC:-cc}
+python3 tests/sh4/decoder/test_check_output.py
 python3 tools/prepare_h264bsd.py "$dep" "$w/verified" --mode patched
 decoder="$w/verified/src"
 "$hostcc" -std=c99 -O2 -Wall -Wextra -Werror tests/sh4/decoder/reference_pack.c -o "$w/reference_pack"
@@ -40,7 +49,7 @@ case "$arch" in
   *) echo "Unknown architecture: $arch" >&2; exit 2;;
 esac
 "$cc" --version
-echo "R02E architecture=$arch"
+echo "R02E architecture=$arch heap_bytes=$capacity mode_count=${#modes[@]}"
 common=()
 check_elf() {
     local h
@@ -58,7 +67,7 @@ for f in "$decoder"/*.c; do
 done
 for f in src/mid_frame.c src/mid_validate.c src/mid_frame_fast.c src/mid_bands.c tests/sh4/decoder/arena.c "$io"; do
     name=$(basename "$f" .c)
-    "$cc" "${flags[@]}" -std=c99 -Wall -Wextra -Werror -I"$decoder" -c "$f" -o "$w/$name.o"
+    "$cc" "${flags[@]}" -std=c99 -Wall -Wextra -Werror -DR02E_ARENA_SIZE="$capacity" -I"$decoder" -c "$f" -o "$w/$name.o"
     if [[ "$arch" == sh4 ]]; then check_elf "$w/$name.o"; fi
     common+=("$w/$name.o")
 done
@@ -76,7 +85,7 @@ for fixture in motion multislice; do
     python3 tests/sh4/decoder/embed_fixture.py "$w/$fixture.h264" "$w/fixture.c"
     "$cc" "${flags[@]}" -std=c99 -c "$w/fixture.c" -o "$w/fixture.o"
     echo "FIXTURE: $fixture $(wc -c < "$w/$fixture.h264") compressed bytes"
-    for mode in 0 1 2; do
+    for mode in "${modes[@]}"; do
         "$cc" "${flags[@]}" "${fixtflags[@]}" -std=c99 -Wall -Wextra -Werror -I"$decoder" -DR02E_MODE="$mode" -c tests/sh4/decoder/pipeline.c -o "$w/pipeline.o"
         "$cc" "${linkflags[@]}" "${common[@]}" "$w/fixture.o" "$w/pipeline.o" -lgcc -o "$w/pipeline"
         if [[ "$arch" == sh4 ]]; then
@@ -87,9 +96,9 @@ for fixture in motion multislice; do
         fi
         if "${runner[@]}" "$w/pipeline" > "$w/actual.raw"; then :
         else code=$?; echo "FAIL: $fixture mode=$mode exited $code; bytes=$(wc -c < "$w/actual.raw")"; exit "$code"; fi
-        python3 tests/sh4/decoder/check_output.py "$w/actual.raw" "$w/ref.yuv" "$w/ref.argb" "$w/$fixture.h264" "$mode" "$ptrsize"
+        python3 tests/sh4/decoder/check_output.py "$w/actual.raw" "$w/ref.yuv" "$w/ref.argb" "$w/$fixture.h264" "$mode" "$ptrsize" "$capacity"
         rm "$w/actual.raw"
     done
     rm "$w/ref.yuv" "$w/ref.argb"
 done
-echo "PASS: R02E $arch complete: 2 fixtures x 3 modes x 30 frames; no display or QNX operations"
+echo "PASS: R02E $arch complete: 2 fixtures x ${#modes[@]} modes x 30 frames; no display or QNX operations"

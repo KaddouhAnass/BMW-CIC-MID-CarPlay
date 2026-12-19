@@ -45,4 +45,5 @@ jobs:
             apt-get update -qq
             apt-get install -y --no-install-recommends gcc libc6-dev gcc-sh4-linux-gnu libc6-dev-sh4-cross qemu-user binutils ffmpeg python3
             bash run_r02e_decoder_pipeline.sh /work/upstream-h264bsd sh4
+            R02E_HEAP_MIB=3 R02E_RUN_MODES=band bash run_r02e_decoder_pipeline.sh /work/upstream-h264bsd sh4
           '

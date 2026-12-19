@@ -5,7 +5,7 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 | Gate | Status | Acceptance criterion |
 |---|---|---|
 | R01 — Offline prototype | Completed | Static sample comparison, portable converter, host tests and 90 test-frame decoder reference comparison |
-| R02 — Native SH4 benchmark | In progress (R02I direct i386 emulation; guest child execution blocked) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
+| R02 — Native SH4 benchmark | In progress (R02J real legacy Debian VM; SDK installation awaits license key) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
 | R03 — Graphics backend | Planned | Verify layer ownership, pixel layout, camera hand-back and normal GF API operation; display a generated frame on a bench unit |
 | R04 — Wired phone transport | Planned, feasibility-dependent | Lawful protocol implementation and successful connection to a real iPhone; handle disconnects |
 | R05 — Input and audio | Planned | Verify controller input, microphone and correctly routed audio; restore original functions |
@@ -35,6 +35,7 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 - [x] Run the decoder-to-render test on emulated SH4, not only renderer smoke; all three paths passed. See [R02E results](docs/R02E_PROGRESS.md).
 - [x] Verify the integrated decoder with a 4 MiB bounded test heap and low-memory band mode with a 3 MiB bounded test heap.
 - [x] Integrate decoded-frame lifecycle with transactional staging mock, including drops, cancellation, timing-epoch reset and timing instrumentation (R02F). See [R02F results](docs/R02F_PROGRESS.md).
+- [x] Boot private legacy Debian i386 VM, validate subprocess execution and launch the original SDK installer; see [R02J](docs/R02J_PROGRESS.md).
 - [x] Verify direct i386 emulator and legacy dynamic loader with independent probes; see [R02I](docs/R02I_PROGRESS.md).
 - [x] Recover legacy Debian i386 runtime locally and verify direct dependencies for two sampled SDK host tools; see [R02H](docs/R02H_PROGRESS.md).
 - [x] Prepare native QNX benchmark integration of validated scheduler/presenter with real clock and compile-only recipe; see [R02G](docs/R02G_PROGRESS.md).

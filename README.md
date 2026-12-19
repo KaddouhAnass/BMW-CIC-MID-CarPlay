@@ -6,6 +6,8 @@ An independent, owner-led investigation of software-only phone projection for BM
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
+- [Project launch and community collaboration](https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/issues/1)
+- [Development issues](https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/issues)
 - [Roadmap and acceptance gates](ROADMAP.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)

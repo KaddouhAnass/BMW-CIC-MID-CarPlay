@@ -1,0 +1,35 @@
+First R02F SH4 CI run 50544129946, job 155958359309, commit 645e3c2d87b3dbcb8d71793523be7acbae652adb
+2026-12-19T21:51:09.8459563Z Ran 6 tests in 0.013s
+2026-12-19T21:51:10.1579249Z PASS: PTS order/overflow, early retry, inclusive deadline, late drop, clock regression/error, epoch reset, reentry, post-commit clock error, recovery latch
+2026-12-19T21:51:10.1911598Z PASS: 55 pinned h264bsd sources verified; patched; commit=42bcb5d753ad86d84903354bf3c68423c28adb7b
+2026-12-19T21:51:10.3527109Z PASS: bounded arena alignment, reuse, high-water, invalid/double free, overflow and exhaustion
+2026-12-19T21:51:10.3549913Z qemu-sh4 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+2026-12-19T21:51:10.3559608Z sh4-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
+2026-12-19T21:51:10.3563516Z R02F architecture=sh4 heap_bytes=5242880 mode_count=2
+2026-12-19T21:51:16.5029440Z FIXTURE: motion 160836 compressed bytes
+2026-12-19T21:51:16.6237696Z PASS: strict base-SH4 ELF32 LE flag 0x9, static/no interpreter
+2026-12-19T21:51:17.3071807Z PASS: lifecycle normal 30 frames; YUV and visible front bytes exactly match independent references
+2026-12-19T21:51:17.3072349Z OUTCOMES presented=30 late=0 early_retries=2 cancelled=0 failed=0 blocked_calls=0 epochs=2
+2026-12-19T21:51:17.3072785Z SIM_CLOCK attempts=30 total_ms=150 max_ms=5 (scripted costs, not target latency)
+2026-12-19T21:51:17.3073393Z HEAP peak_requested_bytes=4360728 reserved_extent_bytes=4360784 cap_bytes=5242880 visible_surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+2026-12-19T21:51:17.3074385Z YUV_SHA256=0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af FRONT_SHA256=e64203a6233850647c78fe5d3381f13bcdcd2c6d798ecaee40e64f8af87b7fa9
+2026-12-19T21:51:17.4270228Z PASS: strict base-SH4 ELF32 LE flag 0x9, static/no interpreter
+2026-12-19T21:51:17.9750760Z PASS: lifecycle faults 30 frames; YUV and visible front bytes exactly match independent references
+2026-12-19T21:51:17.9751564Z OUTCOMES presented=17 late=2 early_retries=2 cancelled=3 failed=4 blocked_calls=5 epochs=2
+2026-12-19T21:51:17.9752236Z SIM_CLOCK attempts=24 total_ms=104 max_ms=6 (scripted costs, not target latency)
+2026-12-19T21:51:17.9753125Z HEAP peak_requested_bytes=4360728 reserved_extent_bytes=4360784 cap_bytes=5242880 visible_surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+2026-12-19T21:51:17.9754532Z YUV_SHA256=0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af FRONT_SHA256=c88cf591ac4986f7aa491068665ca5486cb59f7a0a2efcce07709c59c6624a55
+2026-12-19T21:51:18.4524736Z FIXTURE: multislice 100190 compressed bytes
+2026-12-19T21:51:18.5590721Z PASS: strict base-SH4 ELF32 LE flag 0x9, static/no interpreter
+2026-12-19T21:51:19.2282029Z PASS: lifecycle normal 30 frames; YUV and visible front bytes exactly match independent references
+2026-12-19T21:51:19.2282821Z OUTCOMES presented=30 late=0 early_retries=2 cancelled=0 failed=0 blocked_calls=0 epochs=2
+2026-12-19T21:51:19.2283459Z SIM_CLOCK attempts=30 total_ms=150 max_ms=5 (scripted costs, not target latency)
+2026-12-19T21:51:19.2284484Z HEAP peak_requested_bytes=4301034 reserved_extent_bytes=4301088 cap_bytes=5242880 visible_surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+2026-12-19T21:51:19.2285671Z YUV_SHA256=960289beab5ba9159ba5c7a876dda9e595f963381210e531029551492f5100e2 FRONT_SHA256=97cf0d2e162e1928799b1112f8f369e6fb32b88330484c6b7fe2026f33a48ee2
+2026-12-19T21:51:19.3655256Z PASS: strict base-SH4 ELF32 LE flag 0x9, static/no interpreter
+2026-12-19T21:51:19.9216308Z PASS: lifecycle faults 30 frames; YUV and visible front bytes exactly match independent references
+2026-12-19T21:51:19.9216890Z OUTCOMES presented=17 late=2 early_retries=2 cancelled=3 failed=4 blocked_calls=5 epochs=2
+2026-12-19T21:51:19.9217351Z SIM_CLOCK attempts=24 total_ms=104 max_ms=6 (scripted costs, not target latency)
+2026-12-19T21:51:19.9217941Z HEAP peak_requested_bytes=4301034 reserved_extent_bytes=4301088 cap_bytes=5242880 visible_surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+2026-12-19T21:51:19.9218718Z YUV_SHA256=960289beab5ba9159ba5c7a876dda9e595f963381210e531029551492f5100e2 FRONT_SHA256=ff6c20f9fc7b385e55c26b93399235e600df4abea84b238382c8c6b6204d1270
+2026-12-19T21:51:19.9314604Z PASS: R02F sh4 complete: 2 fixtures x 2 modes x 30 frames; no display or QNX operations

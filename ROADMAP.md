@@ -5,7 +5,7 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 | Gate | Status | Acceptance criterion |
 |---|---|---|
 | R01 — Offline prototype | Completed | Static sample comparison, portable converter, host tests and 90 test-frame decoder reference comparison |
-| R02 — Native SH4 benchmark | In progress (R02F lifecycle host passes; SH4 CI pending) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
+| R02 — Native SH4 benchmark | In progress (R02F lifecycle passed on host and emulated SH4) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
 | R03 — Graphics backend | Planned | Verify layer ownership, pixel layout, camera hand-back and normal GF API operation; display a generated frame on a bench unit |
 | R04 — Wired phone transport | Planned, feasibility-dependent | Lawful protocol implementation and successful connection to a real iPhone; handle disconnects |
 | R05 — Input and audio | Planned | Verify controller input, microphone and correctly routed audio; restore original functions |
@@ -34,7 +34,8 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 - [x] Isolate the legacy failure to the build-toolchain side by running both exact ELFs under both emulator versions.
 - [x] Run the decoder-to-render test on emulated SH4, not only renderer smoke; all three paths passed. See [R02E results](docs/R02E_PROGRESS.md).
 - [x] Verify the integrated decoder with a 4 MiB bounded test heap and low-memory band mode with a 3 MiB bounded test heap.
-- [ ] Integrate decoded-frame lifecycle with transactional staging mock, including drops, cancellation, reset and timing instrumentation (R02F).
+- [x] Integrate decoded-frame lifecycle with transactional staging mock, including drops, cancellation, timing-epoch reset and timing instrumentation (R02F). See [R02F results](docs/R02F_PROGRESS.md).
+- [ ] Prepare native QNX benchmark integration of the validated scheduler and presenter contract; obtain compatible licensed i386 SDK host and verify compiler (R02G).
 - [ ] Investigate exact legacy compiler/build-component cause if needed; verify native QNX separately.
 - [ ] Capture read-only identification and UIF for the intended unit; redact VIN and other identifiers in public logs.
 - [ ] Establish isolated toolchain and toolchain provenance.

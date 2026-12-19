@@ -1,0 +1,48 @@
+name: SH4 decoded frame lifecycle
+"on":
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sh4-frame-lifecycle.yml'
+      - 'run_r02f_lifecycle.sh'
+      - 'src/**'
+      - 'tests/sh4/**'
+      - 'tools/prepare_h264bsd.py'
+      - 'third_party/h264bsd/**'
+  pull_request:
+    paths:
+      - '.github/workflows/sh4-frame-lifecycle.yml'
+      - 'run_r02f_lifecycle.sh'
+      - 'src/**'
+      - 'tests/sh4/**'
+      - 'tools/prepare_h264bsd.py'
+      - 'third_party/h264bsd/**'
+
+permissions:
+  contents: read
+
+jobs:
+  lifecycle-sh4:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out project
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Obtain exact public decoder source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: oneam/h264bsd
+          ref: 42bcb5d753ad86d84903354bf3c68423c28adb7b
+          path: upstream-h264bsd
+          persist-credentials: false
+      - name: Build and execute base-SH4 lifecycle fixtures
+        shell: bash
+        run: |
+          docker run --rm --network=bridge -v "$GITHUB_WORKSPACE:/work:ro" -w /work debian:trixie-slim bash -ec '
+            apt-get update -qq
+            apt-get install -y --no-install-recommends gcc libc6-dev gcc-sh4-linux-gnu libc6-dev-sh4-cross qemu-user binutils ffmpeg python3
+            bash run_r02f_lifecycle.sh /work/upstream-h264bsd sh4
+          '

@@ -14,6 +14,7 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [R02C staging-surface and SH4 architecture check](docs/R02C_PROGRESS.md)
 - [R02D reliability and reproducibility](docs/R02D_PROGRESS.md)
 - [R02E integrated decoder/renderer](docs/R02E_PROGRESS.md)
+- [R02F frame lifecycle and transactional staging](docs/R02F_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)

@@ -14,9 +14,9 @@ sh run_r02b_host_tests.sh 3
 sh run_r02c_host_tests.sh
 python3 tests/test_prepare_h264bsd.py
 # Compile every first-party renderer unit-test program under fail-fast sanitizers.
-for name in mid_frame mid_frame_fast mid_bands mid_presenter mid_bounds; do
+for name in mid_frame mid_frame_fast mid_bands mid_presenter mid_bounds mid_playback; do
     "$cc" -std=c99 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie \
-        src/mid_frame.c src/mid_validate.c src/mid_frame_fast.c src/mid_bands.c src/mid_presenter.c "tests/test_$name.c" -o "$w/test"
+        src/mid_frame.c src/mid_validate.c src/mid_frame_fast.c src/mid_bands.c src/mid_presenter.c src/mid_playback.c "tests/test_$name.c" -o "$w/test"
     "$w/test"
     echo "SANITIZER PASS: $name"
 done

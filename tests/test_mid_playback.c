@@ -66,6 +66,7 @@ int main(void)
     m.now=151;assert(offer(&p,540)==MID_PLAY_LATE && m.begin==2);
     assert(offer(&p,540)==MID_PLAY_BAD_PTS);
     m.now=170;assert(offer(&p,560)==MID_PLAY_PRESENTED); /* inclusive deadline */
+    assert(p.stats.late_commits==1 && p.stats.max_commit_lateness_ms==14);
     m.now=173;assert(offer(&p,580)==MID_PLAY_CLOCK_ERROR && !p.started);
     assert(offer(&p,580)==MID_PLAY_NOT_STARTED);
     m.now=200;assert(mid_playback_begin_epoch(&p,0)==0);
@@ -83,6 +84,6 @@ int main(void)
     assert(mid_playback_begin_epoch(&p,0)==MID_PRESENT_RECOVERY_REQUIRED);
     assert(m.reads==before && m.owned && p.stats.blocked==2 && p.stats.failed==1);
     assert(p.stats.epochs==4 && p.stats.early==1 && p.stats.late==1);
-    puts("PASS: PTS order/overflow, early retry, inclusive deadline, late drop, clock regression/error, epoch reset, reentry, post-commit clock error, recovery latch");
+    puts("PASS: PTS order/overflow, early retry, inclusive deadline, late drop, clock regression/error, epoch reset, reentry, late completion telemetry, post-commit clock error, recovery latch");
     return 0;
 }

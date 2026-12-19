@@ -75,6 +75,11 @@ int mid_playback_offer(struct mid_playback *p,uint64_t pts,
         add(&p->stats.timed_attempts,1);
         add(&p->stats.attempt_ms_total,elapsed);
         if(elapsed>p->stats.attempt_ms_max)p->stats.attempt_ms_max=elapsed;
+        if(rc==MID_PRESENT_OK) {
+            uint64_t late=finish-due;
+            if(late>p->stats.max_commit_lateness_ms)p->stats.max_commit_lateness_ms=late;
+            if(late>p->late_budget_ms)add(&p->stats.late_commits,1);
+        }
     }
 done:
     p->busy=0;

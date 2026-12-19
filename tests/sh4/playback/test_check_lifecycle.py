@@ -25,7 +25,7 @@ class LifecycleOracleTests(unittest.TestCase):
                                       front,b,w,commit,a,k,ms,state))
             data.extend(bytes([i])*6)
             data.extend(bytes([0xa5 if front==c.U32MAX else front])*8)
-        self.trailer=[0x31463252,1,1,30,1,24,24,17,2,2,3,4,5,0,2,104,6,
+        self.trailer=[0x31463252,2,1,30,1,24,24,17,2,2,3,4,5,0,2,104,6,1,17,
                       160,160,512,0,0,10,0,0,4,4,1]
         self.data=bytes(data)
         self.good=self.data+c.TRAILER.pack(*self.trailer)
@@ -56,7 +56,7 @@ class LifecycleOracleTests(unittest.TestCase):
         for b in (self.good[:-1],self.good+b"x"):
             with self.assertRaises(ValueError):self.verify(b)
     def test_latch_and_leak(self):
-        for index,value in ((27,0),(20,1),(12,4)):
+        for index,value in ((29,0),(22,1),(12,4),(17,0)):
             fields=self.trailer[:];fields[index]=value
             with self.assertRaises(ValueError):self.verify(self.data+c.TRAILER.pack(*fields))
 if __name__=="__main__":unittest.main(verbosity=2)

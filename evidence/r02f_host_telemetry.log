@@ -1,0 +1,31 @@
+R02F local host second run with completion-lateness telemetry (ASAN_OPTIONS=detect_leaks=0; ptrace).
+Ran 6 tests in 0.003s
+OK
+PASS: PTS order/overflow, early retry, inclusive deadline, late drop, clock regression/error, epoch reset, reentry, late completion telemetry, post-commit clock error, recovery latch
+PASS: 55 pinned h264bsd sources verified; patched; commit=42bcb5d753ad86d84903354bf3c68423c28adb7b
+PASS: bounded arena alignment, reuse, high-water, invalid/double free, overflow and exhaustion
+cc (Debian 14.2.0-19) 14.2.0
+R02F architecture=host heap_bytes=5242880 mode_count=2
+FIXTURE: motion 160836 compressed bytes
+PASS: lifecycle normal 30 frames; YUV and visible front bytes exactly match independent references
+OUTCOMES presented=30 late=0 early_retries=2 cancelled=0 failed=0 blocked_calls=0 epochs=2
+SIM_CLOCK attempts=30 total_ms=150 max_ms=5 late_commits=1 max_commit_lateness_ms=17 (scripted costs, not target latency)
+HEAP peak_requested_bytes=4421000 reserved_extent_bytes=4421040 cap_bytes=5242880 visible_surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+YUV_SHA256=0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af FRONT_SHA256=e64203a6233850647c78fe5d3381f13bcdcd2c6d798ecaee40e64f8af87b7fa9
+PASS: lifecycle faults 30 frames; YUV and visible front bytes exactly match independent references
+OUTCOMES presented=17 late=2 early_retries=2 cancelled=3 failed=4 blocked_calls=5 epochs=2
+SIM_CLOCK attempts=24 total_ms=104 max_ms=6 late_commits=1 max_commit_lateness_ms=17 (scripted costs, not target latency)
+HEAP peak_requested_bytes=4421000 reserved_extent_bytes=4421040 cap_bytes=5242880 visible_surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+YUV_SHA256=0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af FRONT_SHA256=c88cf591ac4986f7aa491068665ca5486cb59f7a0a2efcce07709c59c6624a55
+FIXTURE: multislice 100190 compressed bytes
+PASS: lifecycle normal 30 frames; YUV and visible front bytes exactly match independent references
+OUTCOMES presented=30 late=0 early_retries=2 cancelled=0 failed=0 blocked_calls=0 epochs=2
+SIM_CLOCK attempts=30 total_ms=150 max_ms=5 late_commits=1 max_commit_lateness_ms=17 (scripted costs, not target latency)
+HEAP peak_requested_bytes=4361306 reserved_extent_bytes=4361344 cap_bytes=5242880 visible_surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+YUV_SHA256=960289beab5ba9159ba5c7a876dda9e595f963381210e531029551492f5100e2 FRONT_SHA256=97cf0d2e162e1928799b1112f8f369e6fb32b88330484c6b7fe2026f33a48ee2
+PASS: lifecycle faults 30 frames; YUV and visible front bytes exactly match independent references
+OUTCOMES presented=17 late=2 early_retries=2 cancelled=3 failed=4 blocked_calls=5 epochs=2
+SIM_CLOCK attempts=24 total_ms=104 max_ms=6 late_commits=1 max_commit_lateness_ms=17 (scripted costs, not target latency)
+HEAP peak_requested_bytes=4361306 reserved_extent_bytes=4361344 cap_bytes=5242880 visible_surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+YUV_SHA256=960289beab5ba9159ba5c7a876dda9e595f963381210e531029551492f5100e2 FRONT_SHA256=ff6c20f9fc7b385e55c26b93399235e600df4abea84b238382c8c6b6204d1270
+PASS: R02F host complete: 2 fixtures x 2 modes x 30 frames; no display or QNX operations

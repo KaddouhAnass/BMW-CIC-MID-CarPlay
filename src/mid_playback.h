@@ -12,7 +12,9 @@
  * A due frame is consumed even if the presenter fails/cancels. No automatic
  * replay; the next newer decoded image may be offered if backend is healthy.
  * PTS and monotonic clock are in milliseconds. Epoch start maps first PTS
- * to current clock. Late budget is inclusive. No sleeps or invented clock.
+ * to current clock. Admission late budget is inclusive. A commit can still
+ * finish late after admission; telemetry counts this without pretending to
+ * undo a completed transaction. No sleeps or invented clock.
  * An epoch reset affects presentation timing only, not decoder state or
  * backend ownership; never clears a recovery-required latch.
  */
@@ -26,6 +28,7 @@ struct mid_playback_stats {
     uint64_t attempts, timed_attempts, presented, late, early, cancelled;
     uint64_t failed, blocked, timing_errors, epochs;
     uint64_t attempt_ms_total, attempt_ms_max;
+    uint64_t late_commits, max_commit_lateness_ms;
 };
 struct mid_playback {
     struct mid_presenter *presenter;

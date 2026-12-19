@@ -129,6 +129,7 @@ static int present(u8 *p)
     {
         uint64_t start=early?due-2u:due;
         if(R02F_FAULTS && (i==4||i==9))start=due+13u;
+        if(i==20)start=due+12u; /* admitted exactly at budget, completes late */
         if(m.now>start)return 43;
         m.now=start;
     }
@@ -165,11 +166,12 @@ static int trailer(void)
 {
     struct r02e_arena_stats a=r02e_stats();
     struct mid_playback_stats s=playback.stats;
-    uint32_t data[]={0x31463252u,1u,R02F_FAULTS,frames,(uint32_t)r02e_fixture_len,
+    uint32_t data[]={0x31463252u,2u,R02F_FAULTS,frames,(uint32_t)r02e_fixture_len,
         (uint32_t)s.attempts,(uint32_t)s.timed_attempts,(uint32_t)s.presented,
         (uint32_t)s.late,(uint32_t)s.early,(uint32_t)s.cancelled,(uint32_t)s.failed,
         (uint32_t)s.blocked,(uint32_t)s.timing_errors,(uint32_t)s.epochs,
         (uint32_t)s.attempt_ms_total,(uint32_t)s.attempt_ms_max,
+        (uint32_t)s.late_commits,(uint32_t)s.max_commit_lateness_ms,
         (uint32_t)a.peak_live,(uint32_t)a.reserved,(uint32_t)a.capacity,
         (uint32_t)a.live,(uint32_t)a.live_blocks,(uint32_t)a.allocations,
         (uint32_t)a.failures,(uint32_t)a.faults,sizeof(void*),sizeof(size_t),

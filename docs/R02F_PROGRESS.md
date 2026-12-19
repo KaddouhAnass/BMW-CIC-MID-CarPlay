@@ -66,3 +66,15 @@ Local host integrated run passed all four executions of 30 frames each.
 Local leak sanitizer detection disabled due to ptrace; ASan/UBSan and
 arena accounting remain active. See [local evidence](../evidence/r02f_host_lifecycle.log).
 SH4 CI result pending.
+
+## Completion lateness telemetry
+
+Admission is not a promise of an on-time commit. The second revision
+counts successful commits finishing beyond the budget, and tracks worst
+commit lateness relative to scheduled due time (only with a valid clock).
+The fixture intentionally admits frame 20 exactly at the 12 ms budget; the
+scripted 5 ms transaction finishes at 17 ms relative to due. Each scenario
+must still report the honest successful commit and one late completion.
+The updated local host regression passed; see
+[completion telemetry log](../evidence/r02f_host_telemetry.log).
+The numeric 17 ms value is synthetic, not a measurement of the SH4.

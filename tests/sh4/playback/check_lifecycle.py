@@ -9,7 +9,7 @@ YUV=W*H*3//2
 PACKED=W*H*2
 CAP=5*1024*1024
 RECORD=struct.Struct("<12I")
-TRAILER=struct.Struct("<28I")
+TRAILER=struct.Struct("<30I")
 U32MAX=2**32-1
 # result, begins, writes, commits, aborts, cancellation checks, simulated ms, state
 OK=(0,1,30,1,0,32,5,0)
@@ -61,17 +61,17 @@ def check(actual,yuv,packed,fixture,faults,ptr):
         trailing=TRAILER.unpack(read_exact(f,TRAILER.size,"trailer"))
         if f.read(1) or r.read(1) or rgb.read(1):raise ValueError("extra data")
     if faults:counts["blocked"]+=1 # rejected epoch-reset call
-    expected=(0x31463252,1,faults,FRAMES,fixture.stat().st_size,counts["attempts"],
+    expected=(0x31463252,2,faults,FRAMES,fixture.stat().st_size,counts["attempts"],
               counts["attempts"],counts["presented"],counts["late"],counts["early"],
-              counts["cancel"],counts["failed"],counts["blocked"],0,2,total,maximum)
-    if trailing[:17]!=expected:raise ValueError(f"trailer counts {trailing[:17]} != {expected}")
-    peak,reserve,cap,live,blocks,allocs,fails,errors,p,s,blocked=trailing[17:]
+              counts["cancel"],counts["failed"],counts["blocked"],0,2,total,maximum,1,17)
+    if trailing[:19]!=expected:raise ValueError(f"trailer counts {trailing[:19]} != {expected}")
+    peak,reserve,cap,live,blocks,allocs,fails,errors,p,s,blocked=trailing[19:]
     if not (2*PACKED+W*2*16+fixture.stat().st_size+64<=peak<=reserve<=cap==CAP and
             live==blocks==fails==errors==0 and allocs>0 and p==s==ptr and blocked==faults):
-        raise ValueError(f"invalid heap/ABI/latch stats: {trailing[17:]}")
+        raise ValueError(f"invalid heap/ABI/latch stats: {trailing[19:]}")
     print(f"PASS: lifecycle {'faults' if faults else 'normal'} {FRAMES} frames; YUV and visible front bytes exactly match independent references")
     print(f"OUTCOMES presented={counts['presented']} late={counts['late']} early_retries={counts['early']} cancelled={counts['cancel']} failed={counts['failed']} blocked_calls={counts['blocked']} epochs=2")
-    print(f"SIM_CLOCK attempts={counts['attempts']} total_ms={total} max_ms={maximum} (scripted costs, not target latency)")
+    print(f"SIM_CLOCK attempts={counts['attempts']} total_ms={total} max_ms={maximum} late_commits=1 max_commit_lateness_ms=17 (scripted costs, not target latency)")
     print(f"HEAP peak_requested_bytes={peak} reserved_extent_bytes={reserve} cap_bytes={cap} visible_surfaces_bytes={2*PACKED} scratch_bytes={W*2*16} live_after_shutdown={live}")
     print(f"YUV_SHA256={yh.hexdigest()} FRONT_SHA256={ph.hexdigest()}")
 

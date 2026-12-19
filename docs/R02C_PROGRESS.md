@@ -59,17 +59,30 @@ files and QEMU Linux user emulation. This uses the actual SH4 instruction
 set in an emulator, not BMW hardware or QNX system calls. It cannot prove
 QNX binary compatibility, target speed, real driver availability or CarPlay.
 
-`run_sh4_linux_tests.sh` compiles the reference, exhaustive alternative
-kernel, band and mock-presenter tests with `-m4 -ml`, checks ELF32
-little-endian SH4 headers and executes with `qemu-sh4` and the Linux
-sysroot. No proprietary dependency or untrusted input. The workflow uses
-the standard Linux runner, a read-only working tree mount, read-only
-repository token, a pinned checkout revision, and disposable Debian
-container. Package/image versions may vary over time; versions are
-reported in logs. This is a proposed reproducible architecture check,
-not an exact historical QNX toolchain reproduction. The SH4 build and
-execution status must be read from actual Actions logs; as of preparing
-this checkpoint, no such result has been verified.
+### First CI run and correction
+
+GitHub Actions run 50513114928 installed GCC 12.2 and QEMU 7.2.22;
+the hosted x86 tests passed. The first hosted SH4 Linux executable linked
+against Debian's cross glibc had ELF flag `0xc, sh4a` despite `-m4 -ml`.
+QEMU then faulted with exit 139 before finishing the reference test.
+The exact crash cause is not proven. This result is not a passing
+base-SH4 or QNX test.
+
+The revised `run_sh4_linux_tests.sh` compiles the four renderer modules
+plus a small freestanding test with explicit base-SH4 options, verifies
+each object and the final ELF as base SH4, links without libc (using
+compiler support library only), and runs with QEMU's sh7750r model.
+The harness checks 32-bit size, byte order, black pixel encoding,
+24,576 deterministic pixels for reference/candidate parity, full staged
+submission, and simulated later-band failure retaining the previous front.
+It uses the Linux SH exit syscall only, not QNX. The workflow runs on
+public standard CI with a pinned checkout, read-only input mount and
+no proprietary dependencies. Version output is retained in CI; package
+versions can vary over time.
+
+The revised result must be checked from CI logs before claiming success.
+The original hosted run failed. The returned executable is never suitable
+for installation in BMW QNX.
 
 Manual equivalent on a compatible disposable Debian Linux VM:
 ```sh

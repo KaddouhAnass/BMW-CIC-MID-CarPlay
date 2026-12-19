@@ -1,36 +1,41 @@
 #!/bin/sh
-# Linux SH4 architecture check only, NOT a QNX build or CIC MID benchmark.
+# Freestanding Linux SH4 architecture check only. No QNX ABI or vehicle I/O.
+# Hosted SH4 Linux binaries from Debian cross glibc were tagged SH4A and
+# crashed in the first CI run. Test the base SH4 objects without libc.
 set -eu
 cd "$(dirname "$0")"
 w=$(mktemp -d)
 trap 'rm -rf "$w"' EXIT HUP INT TERM
+ulimit -c 0
 cc=${SH4_CC:-sh4-linux-gnu-gcc}
 qemu=${SH4_QEMU:-qemu-sh4}
-prefix=${SH4_SYSROOT:-/usr/sh4-linux-gnu}
 export LC_ALL=C
 command -v "$cc" >/dev/null
 command -v "$qemu" >/dev/null
 command -v readelf >/dev/null
 "$cc" --version
 "$qemu" --version
-test -d "$prefix"
+"$qemu" -cpu help
 check_elf(){
     headers=$(readelf -h "$1")
     printf '%s\n' "$headers" | grep 'Class:.*ELF32'
     printf '%s\n' "$headers" | grep 'Data:.*little endian'
     printf '%s\n' "$headers" | grep -E 'Machine:.*(SuperH|Renesas)'
-    printf '%s\n' "$headers" | grep 'Flags:.*sh4'
+    printf '%s\n' "$headers" | grep -E 'Flags:.*0x9, sh4[[:space:]]*$'
 }
-run(){
-    name=$1
-    shift
-    "$cc" -m4 -ml -std=c99 -O2 -Wall -Wextra -Werror "$@" -o "$w/$name"
-    printf '\n--- %s ---\n' "$name"
-    check_elf "$w/$name"
-    "$qemu" -L "$prefix" "$w/$name"
-}
-run reference src/mid_frame.c tests/test_mid_frame.c
-run fast src/mid_frame.c src/mid_frame_fast.c tests/test_mid_frame_fast.c
-run bands src/mid_frame.c src/mid_bands.c tests/test_mid_bands.c
-run presenter src/mid_frame.c src/mid_bands.c src/mid_presenter.c tests/test_mid_presenter.c
-echo 'PASS: Linux SH4 binaries executed via QEMU; NOT QNX ABI, target FPS or vehicle testing.'
+for f in src/mid_frame.c src/mid_frame_fast.c src/mid_bands.c src/mid_presenter.c tests/sh4/freestanding_smoke.c; do
+    name=$(basename "$f" .c)
+    "$cc" -m4 -ml -mdiv=call-div1 -std=c99 -O2 -ffreestanding -fno-builtin -fno-pie -fno-stack-protector -Wall -Wextra -Werror -c "$f" -o "$w/$name.o"
+    printf '\n--- %s base SH4 object ---\n' "$name"
+    check_elf "$w/$name.o"
+done
+"$cc" -m4 -ml -fno-pie -c tests/sh4/start.S -o "$w/start.o"
+check_elf "$w/start.o"
+"$cc" -m4 -ml -nostdlib -static -no-pie -Wl,-e,_start "$w/"*.o -lgcc -o "$w/smoke"
+printf '\n--- freestanding base SH4 executable ---\n'
+check_elf "$w/smoke"
+if readelf -l "$w/smoke" | grep -q 'INTERP'; then
+    echo 'FAIL: unexpected dynamic loader'; exit 1
+fi
+"$qemu" -cpu sh7750r "$w/smoke"
+echo 'PASS: freestanding Linux base SH4 smoke executed via QEMU (24,576 pixels; parity and staging failure). NOT QNX or target performance.'

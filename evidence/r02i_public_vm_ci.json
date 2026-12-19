@@ -1,0 +1,23 @@
+{
+  "scope": "Public-only GitHub Actions full-system emulator packaging, not local QNX execution",
+  "commit": "25dc6d425b98ddce36453148aac2443875222246",
+  "run": 50548480993,
+  "job": 155971964203,
+  "conclusion": "success",
+  "artifact_id": 17333902182,
+  "artifact_name": "public-qemu-i386-portable",
+  "artifact_size_bytes": 22764197,
+  "artifact_archive_digest": "sha256:ffbcb01c7f98b9cf5498f58f0a915422805084d334c22afb23b8e7b40fd3bed2",
+  "expires_at": "2026-12-26T22:34:08Z",
+  "inner_tar_sha256": "fd619bef9d12d19b3adc13b61d961f3dbec5233d6a42f90436612b4dd2cfbd9d",
+  "boot_fixture_exit": 33,
+  "log_lines": [
+    "2026-12-19T22:34:04.7149580Z PASS: public i386 system emulator bundle; independent boot fixture passed",
+    "2026-12-19T22:34:07.9425646Z PASS: BIOS booted independent 16-bit floppy fixture and exited 33; TCG, no network, no KVM.",
+    "2026-12-19T22:34:07.9430492Z fd619bef9d12d19b3adc13b61d961f3dbec5233d6a42f90436612b4dd2cfbd9d  public-qemu-i386.tar.gz",
+    "2026-12-19T22:34:07.9534588Z   path: public-qemu-i386.tar.gz",
+    "2026-12-19T22:34:10.2377906Z Artifact public-qemu-i386-portable.zip successfully finalized. Artifact ID 17333902182",
+    "2026-12-19T22:34:10.2378915Z Artifact public-qemu-i386-portable has been successfully uploaded! Final size is 22764197 bytes. Artifact ID is 17333902182",
+    "2026-12-19T22:34:10.2384489Z Artifact download URL: https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50548480993/artifacts/17333902182"
+  ]
+}

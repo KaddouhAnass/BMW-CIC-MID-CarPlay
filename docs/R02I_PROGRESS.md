@@ -52,3 +52,15 @@ The VM still must be tested on the local workspace and subsequently boot
 the private Debian 3.1 CD offline. Full licensed SDK installation and
 native QNX compilation must be performed privately inside that VM. No
 legacy networking, vehicle attachment, deployment or flashing.
+
+
+The public system bundle [CI run 50548480993](https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50548480993)
+passed. The generated BIOS floppy executed under TCG and exited 33
+as expected, without networking or KVM. The public
+[artifact 17333902182](https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50548480993/artifacts/17333902182)
+is 22,764,197 bytes (expires December 26, 2026); verify the inner archive
+SHA-256 against [CI evidence](../evidence/r02i_public_vm_ci.json).
+This proves the portable bundle in the **CI container**, not its operation
+on the local workspace. Transfer the public artifact privately to the
+local workspace, verify it and run the independent smoke test there before
+attempting the private ISO boot.

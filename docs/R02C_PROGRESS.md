@@ -80,9 +80,31 @@ public standard CI with a pinned checkout, read-only input mount and
 no proprietary dependencies. Version output is retained in CI; package
 versions can vary over time.
 
-The revised result must be checked from CI logs before claiming success.
-The original hosted run failed. The returned executable is never suitable
-for installation in BMW QNX.
+### Verified later CI results
+
+The initial freestanding retry stopped on QEMU's CPU-list diagnostic
+status; that non-test diagnostic was corrected. A subsequent run showed
+even a relocatable GCC object had the SH4A flag. Explicit assembler
+`--isa=sh4` constrained the generated instruction set without rewriting
+ELF metadata. Run 50513631298 verified every renderer object and a linked
+ELF32 little-endian **base SH4** executable (flag 0x9). QEMU sh7750r
+executed the smoke to exit 11, meaning the initial black-frame conversion
+returned an error instead of succeeding. The exact cause is unknown.
+A shared overflow-safe 32-bit multiplication bounds check was introduced
+and compared against the division reference on 20,736 boundary combinations
+and 100,000 deterministic random inputs. Host tests passed; run 50513792736
+again built verified base-SH4 ELF but returned exit 11. The bounds rewrite
+therefore did not resolve the emulator failure and must not be described
+as having done so. Added finer diagnostic exit codes to isolate initialized
+planes, runtime footprint arithmetic and cross-module validation.
+
+**Verified: Linux base SH4 cross-compilation and linking, and execution
+reaching a failed smoke test. Not verified: successful rendered frame on
+SH4, QNX native ABI or any device FPS.** Never install these Linux test
+executables in BMW QNX. See Actions run logs for the full record.
+
+- https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50513631298
+- https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50513792736
 
 Manual equivalent on a compatible disposable Debian Linux VM:
 ```sh

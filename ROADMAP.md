@@ -27,7 +27,8 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 - [x] Validate scratch-band renderer and decode fixture parity on host; see [R02B results](docs/R02B_PROGRESS.md).
 - [x] Confirm independent i386 execution blocker and add host preflight plus target ABI smoke source.
 - [x] Host-test abstract staging transaction, cancellation and recovery-required latch.
-- [ ] Verify portable code on emulated Linux SH4 (not QNX ABI).
+- [x] Cross-compile and link portable source as base SH4 Linux ELF (not QNX ABI).
+- [ ] Resolve emulated SH4 smoke failure; verify rendered output.
 - [ ] Capture read-only identification and UIF for the intended unit; redact VIN and other identifiers in public logs.
 - [ ] Establish isolated toolchain and toolchain provenance.
 - [ ] Build the standalone benchmark without proprietary firmware distribution.

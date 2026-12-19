@@ -38,5 +38,13 @@ check_elf "$w/smoke"
 if readelf -l "$w/smoke" | grep -q 'INTERP'; then
     echo 'FAIL: unexpected dynamic loader'; exit 1
 fi
-"$qemu" -cpu sh7750r "$w/smoke"
+if "$qemu" -cpu sh7750r "$w/smoke"; then
+    :
+else
+    code=$?
+    echo "SH4 smoke returned $code (consult diagnostic exit codes in tests/sh4/freestanding_smoke.c)"
+    readelf -l "$w/smoke"
+    sh4-linux-gnu-objdump -dr "$w/mid_frame.o" || :
+    exit "$code"
+fi
 echo 'PASS: freestanding Linux base SH4 smoke executed via QEMU (24,576 pixels; parity and staging failure). NOT QNX or target performance.'

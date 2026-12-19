@@ -1,6 +1,7 @@
 /* Portable renderer architecture smoke test; no Linux/QNX libc. */
 #include "../../src/mid_presenter.h"
 #include "../../src/mid_frame_fast.h"
+#include "../../src/mid_bounds.h"
 
 typedef char pointer_is_32bit[sizeof(void*)==4?1:-1];
 typedef char size_is_32bit[sizeof(size_t)==4?1:-1];
@@ -52,6 +53,18 @@ int smoke_main(void){
     struct mid_presenter p;
     struct mid_surface_ops ops={begin,write_rows,commit,abort_frame,0};
     if(((const uint8_t*)&word)[0]!=0x34)return 10;
+    /* Isolate static initializers, volatile runtime bounds and cross-module
+       by-value plane validation before conversion. Distinct exit codes are
+       diagnostic failures, not successful smoke results. */
+    if(y.data!=ydata || u.data!=udata || v.data!=vdata)return 20;
+    if(y.len!=N || y.pitch!=W || u.len!=N/4 || v.len!=N/4 ||
+       u.pitch!=W/2 || v.pitch!=W/2)return 21;
+    {
+        volatile uint32_t n=N,pitch=W,cols=W,rows=H;
+        if(!mid_buffer_fits32(n,pitch,cols,rows))return 22;
+        if(mid_buffer_fits32(n-1,pitch,cols,rows))return 23;
+    }
+    if(mid_validate_bands(y,u,v,W,H,MID_BT601,4,scratch,sizeof scratch))return 24;
     memset(ydata,16,sizeof ydata);memset(udata,128,sizeof udata);memset(vdata,128,sizeof vdata);
     if(mid_yuv420_to_argb1555(y,u,v,a,sizeof a,W*2,W,H,MID_BT601))return 11;
     for(k=0;k<N;k++)if(a[k*2]!=0||a[k*2+1]!=0x80)return 12;

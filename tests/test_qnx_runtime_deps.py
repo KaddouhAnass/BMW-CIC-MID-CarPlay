@@ -26,6 +26,12 @@ class RuntimeDepsTests(unittest.TestCase):
             else:
                 with self.assertRaises(ValueError):audit(p)
     def test_expected(self):self.run_case(sample(),True)
+    def test_legacy_sh3e_requires_opt_in(self):
+        b=bytearray(sample());struct.pack_into("<I",b,36,8)
+        self.run_case(b,False)
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"file";p.write_bytes(b)
+            self.assertEqual(audit(p,allow_sh3e=True),["libc.so.2"])
     def test_wrong_lib(self):self.run_case(sample(b"libgf.so"),False)
     def test_rpath(self):self.run_case(sample(rpath=True),False)
     def test_bad_offset(self):self.run_case(sample(bad_offset=True),False)

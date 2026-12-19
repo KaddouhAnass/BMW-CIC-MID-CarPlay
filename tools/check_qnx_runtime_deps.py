@@ -8,8 +8,8 @@ import struct
 import sys
 from check_qnx_sh4_elf import inspect
 
-def needed(path):
-    inspect(path)
+def needed(path, *, allow_sh3e=False):
+    inspect(path, allow_sh3e=allow_sh3e)
     b=pathlib.Path(path).read_bytes()
     h=struct.unpack_from("<HHIIIIIHHHHHH",b,16)
     phoff,phentsize,phnum=h[4],h[8],h[9]
@@ -37,14 +37,14 @@ def needed(path):
         if end<=offset:raise ValueError("invalid DT_NEEDED string")
         names.append(raw[offset:end].decode("ascii"))
     return names
-def audit(path):
-    names=needed(path)
+def audit(path, *, allow_sh3e=False):
+    names=needed(path, allow_sh3e=allow_sh3e)
     if names!=["libc.so.2"]:raise ValueError(f"expected only libc.so.2; actual DT_NEEDED={names!r}")
     return names
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("file",nargs="+");a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("file",nargs="+");p.add_argument("--allow-sh3e",action="store_true",help="Accept documented legacy QNX -m4 SH3E output");a=p.parse_args()
     for path in a.file:
-        try: print(f"PASS: {path}: DT_NEEDED={','.join(audit(path))}; no RPATH/RUNPATH")
+        try: print(f"PASS: {path}: DT_NEEDED={','.join(audit(path, allow_sh3e=a.allow_sh3e))}; no RPATH/RUNPATH")
         except (OSError,ValueError,struct.error) as e:print(f"FAIL: {path}: {e}",file=sys.stderr);return 1
     return 0
 if __name__=="__main__":raise SystemExit(main())

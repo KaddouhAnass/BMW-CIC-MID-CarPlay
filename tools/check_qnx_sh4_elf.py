@@ -6,7 +6,7 @@ import pathlib
 import struct
 import sys
 
-def inspect(path):
+def inspect(path, *, allow_sh3e=False):
     b = pathlib.Path(path).read_bytes()
     if len(b) < 52 or b[:7] != b"\x7fELF\x01\x01\x01":
         raise ValueError("not ELF32 little-endian version 1")
@@ -50,17 +50,22 @@ def inspect(path):
         raise ValueError("expected QNX dynamic loader /usr/lib/ldqnx.so.2")
     # 0 means unspecified subtype on some ELF producers, not proof of SH4.
     subtype = flags & 0x1f
-    if subtype not in (0, 9, 16):
+    # The original QNX 6.3 GCC 3.3.5 -m4 profile can link SH3E-marked
+    # output (0x8) when its code/startup only requires an earlier subset.
+    # Explicit opt-in only with compiler provenance; this is NOT proof of
+    # SH4 execution or target ABI compatibility.
+    if subtype not in (0, 9, 16) and not (allow_sh3e and subtype == 8):
         raise ValueError("unexpected SH subtype flag 0x%x" % subtype)
     return f"PASS: ELF32 LE EM_SH, file-backed executable entry=0x{entry:x}, e_flags=0x{flags:x}, subtype=0x{subtype:x}, interpreter={interp[0]}"
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("file", nargs="+")
+    p.add_argument("--allow-sh3e", action="store_true", help="Accept 0x8 only for a documented legacy QNX -m4 build")
     a = p.parse_args()
     for path in a.file:
         try:
-            print(f"{path}: {inspect(path)}")
+            print(f"{path}: {inspect(path, allow_sh3e=a.allow_sh3e)}")
         except (OSError, ValueError, struct.error) as e:
             print(f"{path}: FAIL: {e}", file=sys.stderr)
             return 1

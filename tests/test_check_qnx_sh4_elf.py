@@ -36,6 +36,13 @@ class TestVerifier(unittest.TestCase):
     def test_wrong_class(self):self.run_sample(sample(klass=2),False)
     def test_wrong_loader(self):self.run_sample(sample(loader=b"/lib/ld-linux.so.2\0"),False)
     def test_wrong_sh_subtype(self):self.run_sample(sample(flags=12),False)
+    def test_legacy_sh3e_requires_opt_in(self):
+        self.run_sample(sample(flags=8),False)
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"legacy.elf";p.write_bytes(sample(flags=8))
+            self.assertIn("subtype=0x8",inspect(p,allow_sh3e=True))
+            p.write_bytes(sample(flags=12))
+            with self.assertRaises(ValueError):inspect(p,allow_sh3e=True)
     def test_no_entry(self):self.run_sample(sample(entry=False),False)
     def test_no_exec_segment(self):self.run_sample(sample(execute=False),False)
     def test_no_dynamic(self):self.run_sample(sample(dynamic=False),False)

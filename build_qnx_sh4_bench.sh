@@ -22,29 +22,29 @@ variant=${QNX_SH_VARIANT:-3.3.5,gcc_ntoshle}
 opt=${QNX_OPT:--O2}
 case "$opt" in -O0|-O2) ;; *) echo 'QNX_OPT must be -O0 or -O2' >&2; exit 2;; esac
 echo "QNX optimization: $opt (unverified on target)"
-"$qcc" "-V$variant" -Wc,-std=gnu99 "$opt" -D_QNX_SOURCE \
+"$qcc" "-V$variant" -Wc,-std=gnu99,-m4 "$opt" -D_QNX_SOURCE \
     bench/qnx_abi_smoke.c -o "$work/qnx_abi_smoke"
-python3 tools/check_qnx_sh4_elf.py "$work/qnx_abi_smoke"
-"$qcc" "-V$variant" -Wc,-std=gnu99 "$opt" -D_QNX_SOURCE \
+python3 tools/check_qnx_sh4_elf.py --allow-sh3e "$work/qnx_abi_smoke"
+"$qcc" "-V$variant" -Wc,-std=gnu99,-m4 "$opt" -D_QNX_SOURCE \
     src/mid_frame.c src/mid_validate.c src/mid_bands.c bench/band_bench.c -o "$work/band_bench"
-python3 tools/check_qnx_sh4_elf.py "$work/band_bench"
-"$qcc" "-V$variant" -Wc,-std=gnu99 "$opt" -D_QNX_SOURCE \
+python3 tools/check_qnx_sh4_elf.py --allow-sh3e "$work/band_bench"
+"$qcc" "-V$variant" -Wc,-std=gnu99,-m4 "$opt" -D_QNX_SOURCE \
     src/mid_frame.c src/mid_validate.c src/mid_bands.c src/mid_presenter.c tests/test_mid_presenter.c \
     -o "$work/presenter_mock_test"
-python3 tools/check_qnx_sh4_elf.py "$work/presenter_mock_test"
-"$qcc" "-V$variant" -Wc,-std=gnu99 "$opt" -D_QNX_SOURCE \
+python3 tools/check_qnx_sh4_elf.py --allow-sh3e "$work/presenter_mock_test"
+"$qcc" "-V$variant" -Wc,-std=gnu99,-m4 "$opt" -D_QNX_SOURCE \
     src/mid_frame.c src/mid_validate.c src/mid_frame_fast.c bench/convert_bench.c \
     -o "$work/convert_bench"
-python3 tools/check_qnx_sh4_elf.py "$work/convert_bench"
+python3 tools/check_qnx_sh4_elf.py --allow-sh3e "$work/convert_bench"
 # Optional separate pinned open-source decoder sources. No network.
 case ${1:-} in
     "") ;;
     *) python3 tools/prepare_h264bsd.py "$1" "$work/verified" --mode "${H264BSD_MODE:-patched}"
        decoder="$work/verified/src"
-       "$qcc" "-V$variant" -Wc,-std=gnu99 "$opt" -D_QNX_SOURCE -I"$decoder" \
+       "$qcc" "-V$variant" -Wc,-std=gnu99,-m4 "$opt" -D_QNX_SOURCE -I"$decoder" \
            src/mid_frame.c src/mid_validate.c src/mid_frame_fast.c src/mid_bands.c bench/decode_bench.c "$decoder"/*.c \
            -o "$work/decode_bench"
-       python3 tools/check_qnx_sh4_elf.py "$work/decode_bench" ;;
+       python3 tools/check_qnx_sh4_elf.py --allow-sh3e "$work/decode_bench" ;;
 esac
 mkdir -p build/qnx-sh4
 # Publish only validated local executables and report their hashes; never

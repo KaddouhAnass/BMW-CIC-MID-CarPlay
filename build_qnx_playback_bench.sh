@@ -34,22 +34,22 @@ build_one(){
     mkdir "$dest"
     for f in "$decoder"/*.c; do
         name=$(basename "$f" .c)
-        "$qcc" "-V$variant" -Wc,-std=gnu99 "$opt" -D_QNX_SOURCE -I"$decoder" \
+        "$qcc" "-V$variant" -Wc,-std=gnu99,-m4 "$opt" -D_QNX_SOURCE -I"$decoder" \
             -Dmalloc=r02e_alloc -Dfree=r02e_free -c "$f" -o "$dest/$name.o"
     done
-    "$qcc" "-V$variant" -Wc,-std=gnu99 "$opt" -D_QNX_SOURCE -DMID_REQUIRE_QNX_TARGET \
+    "$qcc" "-V$variant" -Wc,-std=gnu99,-m4 "$opt" -D_QNX_SOURCE -DMID_REQUIRE_QNX_TARGET \
         -I"$decoder" -DR02E_ARENA_SIZE=5242880 \
         src/mid_frame.c src/mid_validate.c src/mid_bands.c src/mid_presenter.c src/mid_playback.c src/mid_posix_clock.c \
         tests/sh4/decoder/arena.c bench/playback_bench.c "$fixture/fixture.c" "$dest/"*.o -o "$dest/playback_bench"
-    "$qcc" "-V$variant" -Wc,-std=gnu99 "$opt" -D_QNX_SOURCE bench/qnx_abi_smoke.c -o "$dest/qnx_abi_smoke"
-    "$qcc" "-V$variant" -Wc,-std=gnu99 "$opt" -D_QNX_SOURCE \
+    "$qcc" "-V$variant" -Wc,-std=gnu99,-m4 "$opt" -D_QNX_SOURCE bench/qnx_abi_smoke.c -o "$dest/qnx_abi_smoke"
+    "$qcc" "-V$variant" -Wc,-std=gnu99,-m4 "$opt" -D_QNX_SOURCE \
         src/mid_frame.c src/mid_validate.c src/mid_bands.c src/mid_presenter.c src/mid_playback.c \
         tests/test_mid_playback.c -o "$dest/playback_mock_test"
-    "$qcc" "-V$variant" -Wc,-std=gnu99 "$opt" -D_QNX_SOURCE \
+    "$qcc" "-V$variant" -Wc,-std=gnu99,-m4 "$opt" -D_QNX_SOURCE \
         src/mid_posix_clock.c tests/test_mid_posix_clock.c -o "$dest/posix_clock_test"
     for name in qnx_abi_smoke playback_mock_test posix_clock_test playback_bench; do
-        python3 tools/check_qnx_sh4_elf.py "$dest/$name"
-        python3 tools/check_qnx_runtime_deps.py "$dest/$name"
+        python3 tools/check_qnx_sh4_elf.py --allow-sh3e "$dest/$name"
+        python3 tools/check_qnx_runtime_deps.py --allow-sh3e "$dest/$name"
         readelf -h -l -d "$dest/$name" > "$dest/$name.readelf.txt"
     done
 }

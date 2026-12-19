@@ -1,0 +1,141 @@
+{
+  "scope": "compile-only; isolated offline legacy Linux i386 VM, original licensed QNX installation; no target execution, vehicle access or firmware",
+  "guest_os": "Debian 3.1 r8 (i386), Linux 2.6.8-4-386",
+  "sdk": "QNX Momentics 6.3.0 SP3, original installer completed",
+  "compiler": "GCC 3.3.5 gcc_ntoshle",
+  "compiler_verbose_observed": [
+    "-m4",
+    "-ml",
+    "-D__QNXNTO__",
+    "-D__SH4__"
+  ],
+  "activation_note": "Installer attempted to open activation GUI/browser; no network activation verified; compiler ran normally without modifying licensing mechanisms.",
+  "input_files_byte_matched": 116,
+  "decoder_source_count": 55,
+  "fixture": {
+    "schema": 1,
+    "fixture": "motion",
+    "width": 800,
+    "height": 480,
+    "fps": 30,
+    "frames": 30,
+    "stream_bytes": 160836,
+    "stream_sha256": "309b4a0ad2eb2e20eb37fa267aedf07eb9175cbd91de0816e5d819913e096aa5",
+    "reference_yuv_sha256": "0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af",
+    "reference_packed_sha256": "e64203a6233850647c78fe5d3381f13bcdcd2c6d798ecaee40e64f8af87b7fa9",
+    "source_sha256": "7c0178b01fbdef4c3dbe59b8cc259faa34fcde00e2b6acf20890b9b603125072"
+  },
+  "compile_status": {
+    "O0": 0,
+    "O2": 0
+  },
+  "artifacts": [
+    {
+      "artifact": "O0/qnx_abi_smoke",
+      "sha256": "c33d522e7965cab26cfd82981ecae9e25caef8d3f4ad1f9f6290964a9748ecb0",
+      "bytes": 5050,
+      "e_flags": "0x8",
+      "subtype": "SH3E (legacy SH4 compiler profile; not SH4 tag)",
+      "elf32_le_em_sh": true,
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "dt_needed": [
+        "libc.so.2"
+      ],
+      "rpath_runpath": false
+    },
+    {
+      "artifact": "O0/playback_mock_test",
+      "sha256": "c10f8a9a7056d683e451d108c2948bc33e4176385e7e86724ecb97e073ad90cf",
+      "bytes": 16097,
+      "e_flags": "0x8",
+      "subtype": "SH3E (legacy SH4 compiler profile; not SH4 tag)",
+      "elf32_le_em_sh": true,
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "dt_needed": [
+        "libc.so.2"
+      ],
+      "rpath_runpath": false
+    },
+    {
+      "artifact": "O0/posix_clock_test",
+      "sha256": "cb6786ddb55f308be4894d1f0248aa8ddd95a18771c69b47c9549440bf626578",
+      "bytes": 20296,
+      "e_flags": "0x9",
+      "subtype": "SH4",
+      "elf32_le_em_sh": true,
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "dt_needed": [
+        "libc.so.2"
+      ],
+      "rpath_runpath": false
+    },
+    {
+      "artifact": "O0/playback_bench",
+      "sha256": "6fa917acbc3a342283d61a3a856f2161dbe6d099950ed1a1bb02b459c306315e",
+      "bytes": 345480,
+      "e_flags": "0x9",
+      "subtype": "SH4",
+      "elf32_le_em_sh": true,
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "dt_needed": [
+        "libc.so.2"
+      ],
+      "rpath_runpath": false
+    },
+    {
+      "artifact": "O2/qnx_abi_smoke",
+      "sha256": "42dc6438c168a7fb8b483c1ed003b112808db870b7f0fb3482f1607d5cc5c0b4",
+      "bytes": 5050,
+      "e_flags": "0x8",
+      "subtype": "SH3E (legacy SH4 compiler profile; not SH4 tag)",
+      "elf32_le_em_sh": true,
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "dt_needed": [
+        "libc.so.2"
+      ],
+      "rpath_runpath": false
+    },
+    {
+      "artifact": "O2/playback_mock_test",
+      "sha256": "d5f6020d4e41ba79811193f155606fa52c796e6f37947a9a6c04a578b97bf839",
+      "bytes": 15007,
+      "e_flags": "0x8",
+      "subtype": "SH3E (legacy SH4 compiler profile; not SH4 tag)",
+      "elf32_le_em_sh": true,
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "dt_needed": [
+        "libc.so.2"
+      ],
+      "rpath_runpath": false
+    },
+    {
+      "artifact": "O2/posix_clock_test",
+      "sha256": "1a775d4e068354087f301520a047034f31b0c1fddc6b93bb17d3f9c16002cf5a",
+      "bytes": 20168,
+      "e_flags": "0x9",
+      "subtype": "SH4",
+      "elf32_le_em_sh": true,
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "dt_needed": [
+        "libc.so.2"
+      ],
+      "rpath_runpath": false
+    },
+    {
+      "artifact": "O2/playback_bench",
+      "sha256": "c2b63eab8ba865b5499ab220369a16735d4aaa492caba7523ff8dd45591b67c9",
+      "bytes": 289671,
+      "e_flags": "0x9",
+      "subtype": "SH4",
+      "elf32_le_em_sh": true,
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "dt_needed": [
+        "libc.so.2"
+      ],
+      "rpath_runpath": false
+    }
+  ],
+  "target_execution": false,
+  "vehicle_compatibility": false,
+  "python_static_tests_passed": 54
+}

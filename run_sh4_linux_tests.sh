@@ -26,11 +26,11 @@ check_elf(){
 }
 for f in src/mid_frame.c src/mid_frame_fast.c src/mid_bands.c src/mid_presenter.c tests/sh4/freestanding_smoke.c; do
     name=$(basename "$f" .c)
-    "$cc" -m4 -ml -mdiv=call-div1 -std=c99 -O2 -ffreestanding -fno-builtin -fno-pie -fno-stack-protector -Wall -Wextra -Werror -c "$f" -o "$w/$name.o"
+    "$cc" -m4 -ml -Wa,--isa=sh4 -mdiv=call-div1 -std=c99 -O2 -ffreestanding -fno-builtin -fno-pie -fno-stack-protector -Wall -Wextra -Werror -c "$f" -o "$w/$name.o"
     printf '\n--- %s base SH4 object ---\n' "$name"
     check_elf "$w/$name.o"
 done
-"$cc" -m4 -ml -fno-pie -c tests/sh4/start.S -o "$w/start.o"
+"$cc" -m4 -ml -Wa,--isa=sh4 -fno-pie -c tests/sh4/start.S -o "$w/start.o"
 readelf -h "$w/start.o" # only the final linked file must be base SH4
 "$cc" -m4 -ml -nostdlib -static -no-pie -Wl,-e,_start "$w/"*.o -lgcc -o "$w/smoke"
 printf '\n--- freestanding base SH4 executable ---\n'

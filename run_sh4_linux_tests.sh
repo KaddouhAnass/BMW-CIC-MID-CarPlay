@@ -15,7 +15,7 @@ case "$opt" in -O0|-O1|-O2|-Os) ;; *) echo "SH4_OPT must be -O0, -O1, -O2 or -Os
 profile=${SH4_PROFILE:-default}
 # Diagnostic flags are explicit, never injected from an arbitrary string.
 case "$profile" in
-    default|frame-O0|validate-O0) set -- ;;
+    default|frame-O0|validate-O0|smoke-O0|only-mid_frame|only-mid_validate|only-mid_frame_fast|only-mid_bands|only-mid_presenter|only-freestanding_smoke) set -- ;;
     no-if-conversion) set -- -fno-if-conversion -fno-if-conversion2 ;;
     no-scheduling) set -- -fno-schedule-insns -fno-schedule-insns2 ;;
     no-gcse) set -- -fno-gcse ;;
@@ -47,6 +47,10 @@ for f in src/mid_frame.c src/mid_validate.c src/mid_frame_fast.c src/mid_bands.c
     file_opt=$opt
     if [ "$profile" = frame-O0 ] && [ "$name" = mid_frame ]; then file_opt=-O0; fi
     if [ "$profile" = validate-O0 ] && [ "$name" = mid_validate ]; then file_opt=-O0; fi
+    if [ "$profile" = smoke-O0 ] && [ "$name" = freestanding_smoke ]; then file_opt=-O0; fi
+    case "$profile" in
+        only-*) if [ "$profile" != "only-$name" ]; then file_opt=-O0; fi ;;
+    esac
     echo "Compile $name: $file_opt $*"
     "$cc" -m4 -ml -Wa,--isa=sh4 -mdiv=call-div1 -std=c99 "$file_opt" "$@" -ffreestanding -fno-builtin -fno-pie -fno-stack-protector -Wall -Wextra -Werror -c "$f" -o "$w/$name.o"
     printf '\n--- %s base SH4 object ---\n' "$name"

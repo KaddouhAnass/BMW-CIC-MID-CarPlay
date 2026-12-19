@@ -32,3 +32,20 @@ jobs:
             sh run_r02c_host_tests.sh
             sh run_sh4_diagnostics.sh
           '
+
+  alternate-sh4:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare Debian Trixie SH4 toolchain
+        shell: bash
+        run: |
+          docker run --rm --network=bridge -v "$GITHUB_WORKSPACE:/work:ro" -w /work debian:trixie-slim sh -ec '
+            apt-get update
+            apt-get install -y --no-install-recommends gcc-sh4-linux-gnu libc6-dev-sh4-cross qemu-user binutils
+            sh run_sh4_diagnostics.sh
+          '

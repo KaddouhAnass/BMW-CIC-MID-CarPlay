@@ -51,3 +51,26 @@ sh run_sh4_diagnostics.sh
 The second command requires Debian-compatible SH4 GCC, binutils and QEMU.
 Actual native compilation requires a properly licensed, compatible QNX SDK host.
 No on-car tests or flashing are part of this checkpoint.
+
+The first shared-validation run ([50541491592](https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50541491592))
+passed -O0, but default -O1/-O2 now stopped at code 24 (band preflight).
+Compiling only the validation helper at -O0 did not resolve it. Size
+optimization and disabling tree TER still stopped at code 22. See the
+[diagnostic log](../evidence/r02d_sh4_diagnostics.log). No conclusion about
+the actual QNX compiler or installed SH4 is justified. Additional per-unit
+optimization experiments and a second GNU/Linux toolchain comparison are
+being added; these are diagnostics, not relaxed correctness gates.
+
+The full [local host regression](../evidence/r02d_host_regression.log) passed
+on the refactored sources: five renderer sanitizer suites, 21 Python unit
+tests, original and patched decoder comparison, and both patched fixtures.
+All 180 sanitized decoded frames were byte-identical to FFmpeg. Local leak
+detection was disabled because this execution environment runs under ptrace;
+ASan and UBSan still failed fast on any reported error.
+
+The independent [host CI run 50541491749](https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50541491749)
+also completed successfully. See [CI excerpts](../evidence/r02d_host_ci.log).
+The generated stream hashes differ from the local machine's (encoder/host
+build and settings can affect synthetic bitstreams), so equality is checked
+against the FFmpeg decode of the exact same stream within each run; the
+unmodified and corrected motion outputs had identical hashes in each environment.

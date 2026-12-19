@@ -1,4 +1,5 @@
 #include "mid_frame_fast.h"
+#include "mid_bounds.h"
 
 /* An unsigned range check combines both clipping directions.
  * Input to quant5 is bounded by the coefficient arithmetic below.
@@ -19,12 +20,6 @@ static inline void write_pixel(uint8_t *d, int l, int r, int g, int b)
     d[1]=(uint8_t)(p>>8);
 }
 
-static int fits(size_t len, size_t pitch, size_t cols, size_t rows)
-{
-    if (!rows || !cols || pitch < cols || len < cols) return 0;
-    return rows==1 || (rows-1)<=(len-cols)/pitch;
-}
-
 int mid_yuv420_to_argb1555_fast(struct mid_plane y, struct mid_plane u,
                                struct mid_plane v, uint8_t *dst,
                                size_t dst_len, size_t dst_pitch,
@@ -38,8 +33,8 @@ int mid_yuv420_to_argb1555_fast(struct mid_plane y, struct mid_plane u,
     if (!y.data || !u.data || !v.data || !dst || !w || !h ||
         (w&1) || (h&1) || w>SIZE_MAX/2 ||
         (matrix!=MID_BT601 && matrix!=MID_BT709)) return -1;
-    if (!fits(y.len,y.pitch,w,h) || !fits(u.len,u.pitch,w/2,h/2) ||
-        !fits(v.len,v.pitch,w/2,h/2) || !fits(dst_len,dst_pitch,w*2,h))
+    if (!mid_buffer_fits(y.len,y.pitch,w,h) || !mid_buffer_fits(u.len,u.pitch,w/2,h/2) ||
+        !mid_buffer_fits(v.len,v.pitch,w/2,h/2) || !mid_buffer_fits(dst_len,dst_pitch,w*2,h))
         return -1;
     if (matrix==MID_BT601) {rv=409;gu=100;gv=208;bu=516;}
     else {rv=459;gu=55;gv=136;bu=541;}

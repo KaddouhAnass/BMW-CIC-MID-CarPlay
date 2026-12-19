@@ -8,3 +8,5 @@ cc=${CC:-cc}
 "$w/test"
 "$cc" -std=c99 -O2 -Wall -Wextra -Werror src/mid_frame.c src/mid_bands.c tests/test_mid_bands.c -o "$w/bands"
 "$w/bands"
+"$cc" -std=c99 -O2 -Wall -Wextra -Werror tests/test_mid_bounds.c -o "$w/bounds"
+"$w/bounds"

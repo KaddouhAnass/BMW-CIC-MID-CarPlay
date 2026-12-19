@@ -1,10 +1,5 @@
 #include "mid_bands.h"
-
-static int fits(size_t len, size_t pitch, size_t cols, size_t rows)
-{
-    if (!rows || !cols || pitch<cols || len<cols) return 0;
-    return rows==1 || rows-1<=(len-cols)/pitch;
-}
+#include "mid_bounds.h"
 
 int mid_validate_bands(struct mid_plane y, struct mid_plane u,
     struct mid_plane v, unsigned width, unsigned height,
@@ -18,10 +13,10 @@ int mid_validate_bands(struct mid_plane y, struct mid_plane u,
         return MID_BAND_INVALID;
     pitch=2*w;
     if (band>h) band=h;
-    if (!fits(y.len,y.pitch,w,h) ||
-        !fits(u.len,u.pitch,w/2,h/2) ||
-        !fits(v.len,v.pitch,w/2,h/2) ||
-        !fits(scratch_len,pitch,pitch,band)) return MID_BAND_INVALID;
+    if (!mid_buffer_fits(y.len,y.pitch,w,h) ||
+        !mid_buffer_fits(u.len,u.pitch,w/2,h/2) ||
+        !mid_buffer_fits(v.len,v.pitch,w/2,h/2) ||
+        !mid_buffer_fits(scratch_len,pitch,pitch,band)) return MID_BAND_INVALID;
     return MID_BAND_OK;
 }
 

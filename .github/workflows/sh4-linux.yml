@@ -7,6 +7,7 @@ name: Portable SH4 Linux architecture checks
       - '.github/workflows/sh4-linux.yml'
       - 'run_sh4_linux_tests.sh'
       - 'run_sh4_diagnostics.sh'
+      - 'run_sh4_cross_emulator.sh'
       - 'src/**'
       - 'tests/**'
       - 'run_r02c_host_tests.sh'
@@ -49,3 +50,14 @@ jobs:
             apt-get install -y --no-install-recommends gcc-sh4-linux-gnu libc6-dev-sh4-cross qemu-user binutils
             sh run_sh4_diagnostics.sh
           '
+
+  cross-emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Cross-run identical optimized binaries under both QEMU versions
+        run: bash run_sh4_cross_emulator.sh

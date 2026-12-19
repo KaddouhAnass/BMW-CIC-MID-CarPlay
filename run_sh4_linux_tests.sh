@@ -64,6 +64,14 @@ check_elf "$w/smoke"
 if readelf -l "$w/smoke" | grep -q 'INTERP'; then
     echo 'FAIL: unexpected dynamic loader'; exit 1
 fi
+# Optional private CI handoff to test the exact ELF with another QEMU.
+# Never exports to the repository or publishes a binary artifact.
+if [ -n "${SH4_EXPORT_BINARY:-}" ]; then
+    if [ -e "$SH4_EXPORT_BINARY" ]; then
+        echo "Refusing existing export path" >&2; exit 2
+    fi
+    cp "$w/smoke" "$SH4_EXPORT_BINARY"
+fi
 if "$qemu" -cpu sh7750r "$w/smoke"; then
     :
 else

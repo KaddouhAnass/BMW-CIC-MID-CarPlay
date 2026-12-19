@@ -30,7 +30,8 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 - [x] Cross-compile and link portable source as base SH4 Linux ELF (not QNX ABI).
 - [x] Pass unoptimized emulated base SH4 correctness smoke (24,576 pixels and staging failure).
 - [x] Pin the decoder source blobs and correct observed signed-shift undefined behavior; retain upstream attribution.
-- [ ] Resolve optimized (-O2) SH4 smoke failure; verify rendered output and compare assembly.
+- [x] Pass default optimized (-O2) Linux SH4 smoke on an alternate toolchain (GCC 14).
+- [ ] Isolate legacy toolchain/emulator failure (older environment still fails); verify native QNX separately.
 - [ ] Capture read-only identification and UIF for the intended unit; redact VIN and other identifiers in public logs.
 - [ ] Establish isolated toolchain and toolchain provenance.
 - [ ] Build the standalone benchmark without proprietary firmware distribution.

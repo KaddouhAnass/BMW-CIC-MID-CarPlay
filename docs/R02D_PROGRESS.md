@@ -74,3 +74,21 @@ The generated stream hashes differ from the local machine's (encoder/host
 build and settings can affect synthetic bitstreams), so equality is checked
 against the FFmpeg decode of the exact same stream within each run; the
 unmodified and corrected motion outputs had identical hashes in each environment.
+
+## Second toolchain — optimized smoke passes
+
+[Actions run 50541708056](https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50541708056)
+used the same source and strict base-SH4 ELF checks in two environments.
+Debian Trixie's GCC 14.2.0 cross compiler passed the smoke for all 22
+profiles, including unmodified default -O0, -O1, -Os and -O2. This is a
+verified optimized **Linux base SH4 emulation** result (24,576 synthetic
+pixels, staging parity/failure and invalid-input checks).
+
+Bookworm's older compiler/emulator pair passed only -O0. Even single
+optimized translation units failed at distinct checks: reference pixels,
+candidate parity, frame preflight, staging parity. The workflow remains
+red for the legacy job; no failed gate has been suppressed. Both compiler
+and emulator versions changed, so the result alone is not proof that the
+compiler alone caused failures. A cross-emulator experiment is prepared
+to run the identical strict -O2 ELFs with each emulator version. No
+executable is published or copied onto a vehicle.

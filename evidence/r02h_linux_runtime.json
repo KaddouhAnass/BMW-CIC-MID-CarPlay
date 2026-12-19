@@ -1,0 +1,50 @@
+{
+  "scope": "static direct dependency and strong versioned import checks only",
+  "results": [
+    {
+      "tool": "qcc",
+      "loader": "/lib/ld-linux.so.2",
+      "direct_libraries": [
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "strong_import_count": 143,
+      "weak_undefined_unchecked": 2,
+      "missing_strong_imports": [],
+      "status": "static_match"
+    },
+    {
+      "tool": "sh-unknown-nto-qnx6.3.0-gcc",
+      "loader": "/lib/ld-linux.so.2",
+      "direct_libraries": [
+        "libc.so.6"
+      ],
+      "strong_import_count": 54,
+      "weak_undefined_unchecked": 1,
+      "missing_strong_imports": [],
+      "status": "static_match"
+    }
+  ],
+  "iso": {
+    "name": "debian-31r8-i386-binary-1.iso",
+    "bytes": 663771136,
+    "sha256": "a3dcb6f186c4b8cacd2f73e97a37f17f017c4b302808ff34b2e397ee0af6dd16",
+    "archive_integrity": "pass",
+    "bootable_iso9660": true
+  },
+  "runtime_package": {
+    "name": "libc6",
+    "version": "2.3.2.ds1-22sarge6",
+    "architecture": "i386",
+    "extracted_locally": true
+  },
+  "independent_native_i386": {
+    "status": "blocked",
+    "errno": 8,
+    "reason": "Exec format error"
+  },
+  "emulator_available": false,
+  "normal_package_install": "blocked: no dpkg frontend lock / root",
+  "sdk_executed": false,
+  "native_qnx_binary_built": false
+}

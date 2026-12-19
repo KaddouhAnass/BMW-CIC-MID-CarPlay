@@ -13,7 +13,9 @@ name: Native benchmark host portability checks
       - 'tests/test_mid_posix_clock.c'
       - 'tests/test_r02g_fixture.py'
       - 'tests/test_qnx_*.py'
+      - 'tests/test_legacy_linux_runtime.py'
       - 'tools/check_qnx_*.py'
+      - 'tools/check_legacy_linux_runtime.py'
       - 'tools/r02g_fixture.py'
       - 'tools/prepare_h264bsd.py'
       - 'third_party/h264bsd/**'
@@ -28,7 +30,9 @@ name: Native benchmark host portability checks
       - 'tests/test_mid_posix_clock.c'
       - 'tests/test_r02g_fixture.py'
       - 'tests/test_qnx_*.py'
+      - 'tests/test_legacy_linux_runtime.py'
       - 'tools/check_qnx_*.py'
+      - 'tools/check_legacy_linux_runtime.py'
       - 'tools/r02g_fixture.py'
       - 'tools/prepare_h264bsd.py'
       - 'third_party/h264bsd/**'
@@ -57,6 +61,7 @@ jobs:
         run: |
           sh -n build_qnx_playback_bench.sh
           python3 -B tests/test_qnx_sdk_layout.py
+          python3 -B tests/test_legacy_linux_runtime.py
           python3 -B tests/test_qnx_runtime_deps.py
           python3 -B tests/test_r02g_fixture.py
           python3 -B tests/test_check_qnx_sh4_elf.py

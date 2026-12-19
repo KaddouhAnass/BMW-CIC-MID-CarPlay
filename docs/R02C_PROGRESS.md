@@ -98,13 +98,35 @@ therefore did not resolve the emulator failure and must not be described
 as having done so. Added finer diagnostic exit codes to isolate initialized
 planes, runtime footprint arithmetic and cross-module validation.
 
-**Verified: Linux base SH4 cross-compilation and linking, and execution
-reaching a failed smoke test. Not verified: successful rendered frame on
-SH4, QNX native ABI or any device FPS.** Never install these Linux test
+### Breakthrough: optimization-sensitive SH4 smoke
+
+Action run 50513988390 passed the new initialized-plane, local arithmetic,
+and cross-module band validation checks before again failing initial
+conversion (exit 11). The disassembly was captured. This narrowed the
+problem but did not establish its root cause.
+
+Action run 50514126118 compared `-O0` and `-O2` using the same explicit
+base-SH4 ISA, freestanding harness and QEMU sh7750r model. **The -O0
+test passed**: the 32-bit little-endian black-frame check, 24,576
+deterministic pixels for both matrices, reference/candidate parity,
+staged frame parity and simulated later-band failure all completed.
+The `-O2` executable still returned 11 on the first conversion.
+The combined workflow is correctly red because one run failed.
+This establishes optimization-sensitive behavior in this particular
+compiler/emulator/test configuration; the cause (compiler code generation,
+undefined behavior, ABI detail or emulation issue) is not proven. The
+unoptimized result is a correctness smoke test, not a performance result.
+See selected exact log lines in `evidence/r02c_sh4_ci.log`.
+
+**Verified: Linux base SH4 cross-compilation, linking, and a successful
+unoptimized emulated renderer smoke. Not verified: optimized SH4 correctness,
+QNX native ABI or any device FPS.** Never install these Linux test
 executables in BMW QNX. See Actions run logs for the full record.
 
 - https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50513631298
 - https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50513792736
+- https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50513988390
+- https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50514126118
 
 Manual equivalent on a compatible disposable Debian Linux VM:
 ```sh
@@ -127,6 +149,8 @@ licensed SDK host is available.
 
 ## Next
 
-Verify the SH4 Linux checks if workflow execution is available; continue
+Isolate the optimized SH4 failure by comparing translation units and
+compiler options; retain -O0 as a correctness baseline, not a performance
+solution. Continue
 pursuing an isolated licensed QNX host for the native ABI. A real GF
 implementation is deferred until exact target ABI and ZUSB are established.

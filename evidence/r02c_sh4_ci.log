@@ -1,0 +1,40 @@
+Selected exact lines from public Actions job 155864715537 (run 50514126118).
+Full run: https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50514126118
+2026-12-19T16:57:42.0616690Z PASS: transactional staging parity, preflight, cancellation at every boundary, reentry, begin/write/commit failure, discard failure latch
+2026-12-19T16:57:42.3221066Z PASS: 80 configurations, full-frame byte parity, padding and scratch guards, invalid geometry, fail-stop sink
+2026-12-19T16:57:42.3623181Z PASS: 20,736 boundary combinations + 100,000 deterministic 32-bit bounds comparisons
+2026-12-19T16:57:42.3643054Z SH4 optimization: -O0
+2026-12-19T16:57:42.3647877Z sh4-linux-gnu-gcc (Debian 12.2.0-13) 12.2.0
+2026-12-19T16:57:42.3680008Z qemu-sh4 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)
+2026-12-19T16:57:42.3865955Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.3891890Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.4041203Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.4066706Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.4205176Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.4227281Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.4352755Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.4377500Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.4557642Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.4584670Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.4641549Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.4684388Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.4707886Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.4899918Z PASS: freestanding Linux base SH4 smoke executed via QEMU (24,576 pixels; parity and staging failure). NOT QNX or target performance.
+2026-12-19T16:57:42.4921394Z SH4 optimization: -O2
+2026-12-19T16:57:42.4926713Z sh4-linux-gnu-gcc (Debian 12.2.0-13) 12.2.0
+2026-12-19T16:57:42.4971576Z qemu-sh4 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)
+2026-12-19T16:57:42.5334548Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.5360427Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.5866594Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.5894361Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.6176264Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.6201135Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.6440525Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.6464489Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.7007222Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.7035150Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.7099631Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.7139096Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.7164613Z   Flags:                             0x9, sh4
+2026-12-19T16:57:42.7233346Z SH4 smoke returned 11 (consult diagnostic exit codes in tests/sh4/freestanding_smoke.c)
+2026-12-19T16:57:45.9595303Z ##[error]Process completed with exit code 11.

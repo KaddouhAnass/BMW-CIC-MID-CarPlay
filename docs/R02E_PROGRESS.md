@@ -99,3 +99,39 @@ R02E_HEAP_MIB=3 R02E_RUN_MODES=band bash run_r02e_decoder_pipeline.sh /absolute/
 These are more stringent heap *capacity* experiments, not total memory
 budgets. A real unit still needs native QNX compatibility, target memory
 limits, target timing and graphics validation.
+
+## Constrained heap results: PASS
+
+[Actions run 50542862507](https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50542862507/job/155954412491)
+passed every gate. The exact same two synthetic 800x480 fixtures, compiled
+and run independently under GCC 14.2.0/QEMU 10.0.13, were exercised in the
+three modes with a 4 MiB capacity (180 frame executions), then band16 only
+with a 3 MiB capacity (60 frame executions). All 240 frame executions
+matched the two byte oracles; total byte comparison 322,560,000 bytes.
+The 4 MiB host sanitizer run also passed all six combinations. The seven
+negative oracle tests passed in both CI invocations.
+
+| Fixture / mode | Fixed heap capacity | Peak requested | Reserved extent high-water | Live after shutdown |
+|---|---:|---:|---:|---:|
+| Motion, full/fast | 4,194,304 B | 3,567,128 B | 3,567,184 B | 0 B |
+| Multislice, full/fast | 4,194,304 B | 3,507,434 B | 3,507,488 B | 0 B |
+| Motion, band16 | 3,145,728 B | 2,824,728 B | 2,824,784 B | 0 B |
+| Multislice, band16 | 3,145,728 B | 2,765,034 B | 2,765,088 B | 0 B |
+
+The band case reached 2.69 MiB peak tracked live allocations in the motion
+fixture, within the fixed 3 MiB arena. The full frame paths reached 3.40 MiB
+under 4 MiB. This does not account for static storage, stack, executable,
+display or iDrive. These are correctness/footprint results for trusted
+fixtures, not actual head-unit FPS, a production heap, or native QNX
+compatibility. There are 60 unique source frames, repeated across modes
+and capacity tests.
+
+- [Constrained SH4 CI log](../evidence/r02e_sh4_constrained.log)
+- [Constrained local host log](../evidence/r02e_host_constrained.log)
+
+R02E integrated Linux SH4 correctness and bounded test-heap gates are
+complete. R02 remains open for the native QNX toolchain and spare-unit
+benchmark. The next offline gate is an integrated decoder-to-transactional
+staging contract with bounded frame lifecycle (drops, cancellation and
+reset), plus reproducible timing instrumentation for future native
+benchmarks. Do not interpret QEMU wall clock as target FPS.

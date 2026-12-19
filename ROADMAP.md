@@ -33,6 +33,8 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 - [x] Pass default optimized (-O2) Linux SH4 smoke on an alternate toolchain (GCC 14).
 - [x] Isolate the legacy failure to the build-toolchain side by running both exact ELFs under both emulator versions.
 - [x] Run the decoder-to-render test on emulated SH4, not only renderer smoke; all three paths passed. See [R02E results](docs/R02E_PROGRESS.md).
+- [x] Verify the integrated decoder with a 4 MiB bounded test heap and low-memory band mode with a 3 MiB bounded test heap.
+- [ ] Integrate decoded-frame lifecycle with transactional staging mock, including drops, cancellation, reset and timing instrumentation (R02F).
 - [ ] Investigate exact legacy compiler/build-component cause if needed; verify native QNX separately.
 - [ ] Capture read-only identification and UIF for the intended unit; redact VIN and other identifiers in public logs.
 - [ ] Establish isolated toolchain and toolchain provenance.

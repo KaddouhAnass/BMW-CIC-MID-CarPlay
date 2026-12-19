@@ -1,0 +1,26 @@
+R02E local host run, ASAN_OPTIONS=detect_leaks=0 (ptrace limitation).
+PASS: 55 pinned h264bsd sources verified; patched; commit=42bcb5d753ad86d84903354bf3c68423c28adb7b
+PASS: bounded arena alignment, reuse, high-water, invalid/double free, overflow and exhaustion
+cc (Debian 14.2.0-19) 14.2.0
+R02E architecture=host
+FIXTURE: motion 160836 compressed bytes
+PASS: reference 30 frames, 17280000 YUV bytes and 23040000 packed bytes exactly match references
+YUV_SHA256=0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af ARGB1555_SHA256=e64203a6233850647c78fe5d3381f13bcdcd2c6d798ecaee40e64f8af87b7fa9
+ARENA mode=reference scratch_bytes=768000 peak_requested_bytes=3627400 reserved_extent_bytes=3627440 capacity_bytes=33554432 allocation_calls=15 live_after_shutdown=0 faults=0
+PASS: fast 30 frames, 17280000 YUV bytes and 23040000 packed bytes exactly match references
+YUV_SHA256=0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af ARGB1555_SHA256=e64203a6233850647c78fe5d3381f13bcdcd2c6d798ecaee40e64f8af87b7fa9
+ARENA mode=fast scratch_bytes=768000 peak_requested_bytes=3627400 reserved_extent_bytes=3627440 capacity_bytes=33554432 allocation_calls=15 live_after_shutdown=0 faults=0
+PASS: band16 30 frames, 17280000 YUV bytes and 23040000 packed bytes exactly match references
+YUV_SHA256=0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af ARGB1555_SHA256=e64203a6233850647c78fe5d3381f13bcdcd2c6d798ecaee40e64f8af87b7fa9
+ARENA mode=band16 scratch_bytes=25600 peak_requested_bytes=2885000 reserved_extent_bytes=2885040 capacity_bytes=33554432 allocation_calls=15 live_after_shutdown=0 faults=0
+FIXTURE: multislice 100190 compressed bytes
+PASS: reference 30 frames, 17280000 YUV bytes and 23040000 packed bytes exactly match references
+YUV_SHA256=960289beab5ba9159ba5c7a876dda9e595f963381210e531029551492f5100e2 ARGB1555_SHA256=97cf0d2e162e1928799b1112f8f369e6fb32b88330484c6b7fe2026f33a48ee2
+ARENA mode=reference scratch_bytes=768000 peak_requested_bytes=3567706 reserved_extent_bytes=3567744 capacity_bytes=33554432 allocation_calls=17 live_after_shutdown=0 faults=0
+PASS: fast 30 frames, 17280000 YUV bytes and 23040000 packed bytes exactly match references
+YUV_SHA256=960289beab5ba9159ba5c7a876dda9e595f963381210e531029551492f5100e2 ARGB1555_SHA256=97cf0d2e162e1928799b1112f8f369e6fb32b88330484c6b7fe2026f33a48ee2
+ARENA mode=fast scratch_bytes=768000 peak_requested_bytes=3567706 reserved_extent_bytes=3567744 capacity_bytes=33554432 allocation_calls=17 live_after_shutdown=0 faults=0
+PASS: band16 30 frames, 17280000 YUV bytes and 23040000 packed bytes exactly match references
+YUV_SHA256=960289beab5ba9159ba5c7a876dda9e595f963381210e531029551492f5100e2 ARGB1555_SHA256=97cf0d2e162e1928799b1112f8f369e6fb32b88330484c6b7fe2026f33a48ee2
+ARENA mode=band16 scratch_bytes=25600 peak_requested_bytes=2825306 reserved_extent_bytes=2825344 capacity_bytes=33554432 allocation_calls=17 live_after_shutdown=0 faults=0
+PASS: R02E host complete: 2 fixtures x 3 modes x 30 frames; no display or QNX operations

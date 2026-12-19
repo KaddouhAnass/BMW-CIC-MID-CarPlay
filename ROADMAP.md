@@ -5,7 +5,7 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 | Gate | Status | Acceptance criterion |
 |---|---|---|
 | R01 — Offline prototype | Completed | Static sample comparison, portable converter, host tests and 90 test-frame decoder reference comparison |
-| R02 — Native SH4 benchmark | In progress (R02G native benchmark recipe and host checks) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
+| R02 — Native SH4 benchmark | In progress (R02G native benchmark recipe and 32/64-bit Linux CI passed) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
 | R03 — Graphics backend | Planned | Verify layer ownership, pixel layout, camera hand-back and normal GF API operation; display a generated frame on a bench unit |
 | R04 — Wired phone transport | Planned, feasibility-dependent | Lawful protocol implementation and successful connection to a real iPhone; handle disconnects |
 | R05 — Input and audio | Planned | Verify controller input, microphone and correctly routed audio; restore original functions |

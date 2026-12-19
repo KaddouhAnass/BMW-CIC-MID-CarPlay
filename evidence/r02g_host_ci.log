@@ -1,0 +1,71 @@
+R02G public GitHub Actions evidence; 2026-12-19
+Commit: bf0bf189c0c62150e42a4b8a95a86139cf1bad7b
+Run: 50545628426; job: 155963030961; conclusion: success
+Public Linux host only; no QNX SDK or target device. Relevant log lines:
+2026-12-19T22:06:12.5227861Z Ran 4 tests in 0.011s
+2026-12-19T22:06:12.5694968Z Ran 5 tests in 0.002s
+2026-12-19T22:06:12.6184117Z Ran 5 tests in 0.003s
+2026-12-19T22:06:12.6193715Z PASS: fixture source matches LOCAL manifest (motion); not an authenticity signature
+2026-12-19T22:06:12.6654858Z Ran 10 tests in 0.002s
+2026-12-19T22:06:12.7152575Z Ran 5 tests in 0.001s
+2026-12-19T22:06:12.7409575Z R02G_HOST i386=0 emulated_i386=0
+2026-12-19T22:06:12.8706266Z PASS: POSIX monotonic clock conversion, checked ranges, bounded real-clock wait
+2026-12-19T22:06:12.9053348Z PASS: 55 pinned h264bsd sources verified; patched; commit=42bcb5d753ad86d84903354bf3c68423c28adb7b
+2026-12-19T22:06:22.0424118Z PASS: generated trusted motion source bundle; 160836 compressed bytes
+2026-12-19T22:06:22.0747949Z PASS: fixture source matches LOCAL manifest (motion); not an authenticity signature
+2026-12-19T22:06:22.9111177Z build_arch=host_non_QNX pointer_bytes=8
+2026-12-19T22:06:22.9111766Z fixture=motion mode=throughput frames=30 presented=30 late=0 clock_resolution_ns=1
+2026-12-19T22:06:22.9112673Z TIMING_NS decode=92894098 drain=13753 staged_present=66440335 admission=0 verify=46150921 wait=0 wall=205530449
+2026-12-19T22:06:22.9113688Z HEAP peak_requested_bytes=4421000 reserved_extent_bytes=4421040 cap_bytes=5242880 surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+2026-12-19T22:06:22.9114462Z PASS: every decoded YUV and visible-front FNV matched the embedded fixture oracle; no actual graphics operations
+2026-12-19T22:06:23.8902904Z build_arch=host_non_QNX pointer_bytes=8
+2026-12-19T22:06:23.8903527Z fixture=motion mode=paced frames=30 presented=30 late=0 clock_resolution_ns=1
+2026-12-19T22:06:23.8904332Z TIMING_NS decode=91519483 drain=25041 staged_present=63023804 admission=22616 verify=45107083 wait=769058650 wall=968833782
+2026-12-19T22:06:23.8905094Z SCHEDULE early_retries=29 late_commits=0 max_commit_lateness_ms=11
+2026-12-19T22:06:23.8905809Z HEAP peak_requested_bytes=4421000 reserved_extent_bytes=4421040 cap_bytes=5242880 surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+2026-12-19T22:06:23.8906459Z PASS: every decoded YUV and visible-front FNV matched the embedded fixture oracle; no actual graphics operations
+2026-12-19T22:06:27.2631937Z PASS: generated trusted multislice source bundle; 100190 compressed bytes
+2026-12-19T22:06:27.2966555Z PASS: fixture source matches LOCAL manifest (multislice); not an authenticity signature
+2026-12-19T22:06:28.0293746Z build_arch=host_non_QNX pointer_bytes=8
+2026-12-19T22:06:28.0294393Z fixture=multislice mode=throughput frames=30 presented=30 late=0 clock_resolution_ns=1
+2026-12-19T22:06:28.0294939Z TIMING_NS decode=86553899 drain=11176 staged_present=65461470 admission=0 verify=46941596 wait=0 wall=199022501
+2026-12-19T22:06:28.0295578Z HEAP peak_requested_bytes=4361306 reserved_extent_bytes=4361344 cap_bytes=5242880 surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+2026-12-19T22:06:28.0296215Z PASS: every decoded YUV and visible-front FNV matched the embedded fixture oracle; no actual graphics operations
+2026-12-19T22:06:29.0086718Z build_arch=host_non_QNX pointer_bytes=8
+2026-12-19T22:06:29.0087241Z fixture=multislice mode=paced frames=30 presented=30 late=0 clock_resolution_ns=1
+2026-12-19T22:06:29.0087796Z TIMING_NS decode=85664564 drain=23024 staged_present=60448704 admission=21261 verify=44219936 wait=778872541 wall=969315366
+2026-12-19T22:06:29.0088266Z SCHEDULE early_retries=29 late_commits=0 max_commit_lateness_ms=11
+2026-12-19T22:06:29.0089184Z HEAP peak_requested_bytes=4361306 reserved_extent_bytes=4361344 cap_bytes=5242880 surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+2026-12-19T22:06:29.0089971Z PASS: every decoded YUV and visible-front FNV matched the embedded fixture oracle; no actual graphics operations
+2026-12-19T22:06:29.0108858Z PASS: R02G POSIX host benchmark, both fixtures and modes; not QNX
+2026-12-19T22:06:29.0573739Z {'status': 'pass', 'returncode': 0}
+2026-12-19T22:06:29.0663818Z R02G_HOST i386=1 emulated_i386=0
+2026-12-19T22:06:29.1428494Z PASS: POSIX monotonic clock conversion, checked ranges, bounded real-clock wait
+2026-12-19T22:06:29.1726781Z PASS: 55 pinned h264bsd sources verified; patched; commit=42bcb5d753ad86d84903354bf3c68423c28adb7b
+2026-12-19T22:06:34.9049307Z PASS: generated trusted motion source bundle; 160836 compressed bytes
+2026-12-19T22:06:34.9376923Z PASS: fixture source matches LOCAL manifest (motion); not an authenticity signature
+2026-12-19T22:06:35.4901226Z build_arch=host_non_QNX pointer_bytes=4
+2026-12-19T22:06:35.4901655Z fixture=motion mode=throughput frames=30 presented=30 late=0 clock_resolution_ns=1
+2026-12-19T22:06:35.4902181Z TIMING_NS decode=35782495 drain=4367 staged_present=36815013 admission=0 verify=44122370 wait=0 wall=116740096
+2026-12-19T22:06:35.4903044Z HEAP peak_requested_bytes=4360728 reserved_extent_bytes=4360784 cap_bytes=5242880 surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+2026-12-19T22:06:35.4903682Z PASS: every decoded YUV and visible-front FNV matched the embedded fixture oracle; no actual graphics operations
+2026-12-19T22:06:36.4611764Z build_arch=host_non_QNX pointer_bytes=4
+2026-12-19T22:06:36.4612321Z fixture=motion mode=paced frames=30 presented=30 late=0 clock_resolution_ns=1
+2026-12-19T22:06:36.4614182Z TIMING_NS decode=41054503 drain=14324 staged_present=38340259 admission=4565 verify=44105120 wait=844735805 wall=968298616
+2026-12-19T22:06:36.4614959Z SCHEDULE early_retries=29 late_commits=0 max_commit_lateness_ms=4
+2026-12-19T22:06:36.4615758Z HEAP peak_requested_bytes=4360728 reserved_extent_bytes=4360784 cap_bytes=5242880 surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+2026-12-19T22:06:36.4616641Z PASS: every decoded YUV and visible-front FNV matched the embedded fixture oracle; no actual graphics operations
+2026-12-19T22:06:39.8527693Z PASS: generated trusted multislice source bundle; 100190 compressed bytes
+2026-12-19T22:06:39.8871902Z PASS: fixture source matches LOCAL manifest (multislice); not an authenticity signature
+2026-12-19T22:06:40.5040249Z build_arch=host_non_QNX pointer_bytes=4
+2026-12-19T22:06:40.5040892Z fixture=multislice mode=throughput frames=30 presented=30 late=0 clock_resolution_ns=1
+2026-12-19T22:06:40.5041695Z TIMING_NS decode=33477799 drain=4776 staged_present=36488532 admission=0 verify=44041675 wait=0 wall=114033888
+2026-12-19T22:06:40.5042860Z HEAP peak_requested_bytes=4301034 reserved_extent_bytes=4301088 cap_bytes=5242880 surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+2026-12-19T22:06:40.5043651Z PASS: every decoded YUV and visible-front FNV matched the embedded fixture oracle; no actual graphics operations
+2026-12-19T22:06:41.4748577Z build_arch=host_non_QNX pointer_bytes=4
+2026-12-19T22:06:41.4749209Z fixture=multislice mode=paced frames=30 presented=30 late=0 clock_resolution_ns=1
+2026-12-19T22:06:41.4749781Z TIMING_NS decode=38036430 drain=14085 staged_present=37790572 admission=4846 verify=44241555 wait=847971592 wall=968103045
+2026-12-19T22:06:41.4750254Z SCHEDULE early_retries=29 late_commits=0 max_commit_lateness_ms=4
+2026-12-19T22:06:41.4750796Z HEAP peak_requested_bytes=4301034 reserved_extent_bytes=4301088 cap_bytes=5242880 surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+2026-12-19T22:06:41.4751453Z PASS: every decoded YUV and visible-front FNV matched the embedded fixture oracle; no actual graphics operations
+2026-12-19T22:06:41.4754241Z PASS: R02G POSIX host benchmark, both fixtures and modes; not QNX

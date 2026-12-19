@@ -88,7 +88,7 @@ playback benchmark. A future authorized isolated spare-target lab must
 validate the actual loader/dependencies, ABI, timing and memory; none of
 these files are flash images. No car transfer/installation is included.
 
-## Results before CI
+## Host test results
 
 Local x86-64 host sanitizer run passed both fixtures in throughput and
 paced modes (120 frame executions). Real-clock adapter and static recipe
@@ -101,5 +101,6 @@ to ptrace; fail-fast ASan/UBSan and arena accounting enabled.
 - [Host benchmark evidence](../evidence/r02g_host_bench.log)
 - [Static SDK host/preflight evidence](../evidence/r02g_qnx_preflight.json)
 
-Public CI will run 64-bit host sanitizer and 32-bit Linux portability
-checks; it receives no proprietary SDK. **32-bit Linux is not native QNX.**
+Public [CI run 50545628426](https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50545628426) passed all static tests, 64-bit ASan/UBSan and 32-bit Linux checks. The independent i386 execution probe passed on the runner; the four 32-bit benchmark executions ran directly (not emulated). All 240 CI frame executions were presented with matching per-frame references, zero late drops and zero live arena allocations at shutdown. The 32-bit peak requested heap was 4,360,728 bytes (motion); the 64-bit peak was 4,421,000 bytes. The timing numbers are Linux runner measurements only. See [CI evidence](../evidence/r02g_host_ci.log). No proprietary SDK was used. **32-bit Linux is not native QNX.**
+
+The native recipe also returned exit 2 on the incomplete private SDK inventory, without producing a build output directory.

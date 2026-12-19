@@ -1,0 +1,2 @@
+PASS: transactional staging parity, preflight, cancellation at every boundary, reentry, begin/write/commit failure, discard failure latch
+PASS: 80 configurations, full-frame byte parity, padding and scratch guards, invalid geometry, fail-stop sink

@@ -1,0 +1,1 @@
+PASS: transactional staging parity, preflight, cancellation at every boundary, reentry, begin/write/commit failure, discard failure latch

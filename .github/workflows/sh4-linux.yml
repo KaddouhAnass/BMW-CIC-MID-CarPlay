@@ -1,0 +1,33 @@
+name: Portable SH4 Linux architecture checks
+"on":
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sh4-linux.yml'
+      - 'run_sh4_linux_tests.sh'
+      - 'src/**'
+      - 'tests/**'
+      - 'run_r02c_host_tests.sh'
+
+permissions:
+  contents: read
+
+jobs:
+  portable-sh4:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source (public code only)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate Linux host and SH4 emulation
+        shell: bash
+        run: |
+          docker run --rm --network=bridge -v "$GITHUB_WORKSPACE:/work:ro" -w /work debian:bookworm-slim sh -ec '
+            apt-get update
+            apt-get install -y --no-install-recommends gcc gcc-sh4-linux-gnu libc6-dev libc6-dev-sh4-cross qemu-user binutils
+            sh run_r02c_host_tests.sh
+            sh run_sh4_linux_tests.sh
+          '

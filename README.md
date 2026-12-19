@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-19): R01 complete — offline host prototype. R02B in progress — low-memory renderer validated on host; native cross-compilation blocked by 32-bit execution environment.**
+**Current status (2026-12-19): R01 complete — offline host prototype. R02C in progress — staging-surface mock validated; Linux SH4 architecture check prepared; native QNX cross-compilation remains blocked.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -11,6 +11,7 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [Roadmap and acceptance gates](ROADMAP.md)
 - [R02A progress and benchmark results](docs/R02_PROGRESS.md)
 - [R02B low-memory rendering and toolchain preflight](docs/R02B_PROGRESS.md)
+- [R02C staging-surface and SH4 architecture check](docs/R02C_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)

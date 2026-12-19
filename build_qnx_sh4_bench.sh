@@ -26,6 +26,10 @@ python3 tools/check_qnx_sh4_elf.py "$work/qnx_abi_smoke"
     src/mid_frame.c src/mid_bands.c bench/band_bench.c -o "$work/band_bench"
 python3 tools/check_qnx_sh4_elf.py "$work/band_bench"
 "$qcc" "-V$variant" -Wc,-std=gnu99 -O2 -D_QNX_SOURCE \
+    src/mid_frame.c src/mid_bands.c src/mid_presenter.c tests/test_mid_presenter.c \
+    -o "$work/presenter_mock_test"
+python3 tools/check_qnx_sh4_elf.py "$work/presenter_mock_test"
+"$qcc" "-V$variant" -Wc,-std=gnu99 -O2 -D_QNX_SOURCE \
     src/mid_frame.c src/mid_frame_fast.c bench/convert_bench.c \
     -o "$work/convert_bench"
 python3 tools/check_qnx_sh4_elf.py "$work/convert_bench"
@@ -45,7 +49,7 @@ mkdir -p build/qnx-sh4
 # Unique output directory prevents stale executables from being mistaken
 # for a successful build of the current sources.
 output=$(mktemp -d build/qnx-sh4/run.XXXXXX)
-for name in qnx_abi_smoke band_bench convert_bench decode_bench; do
+for name in qnx_abi_smoke band_bench presenter_mock_test convert_bench decode_bench; do
     if [ -f "$work/$name" ]; then
         cp "$work/$name" "$output/$name"
         sha256sum "$output/$name"

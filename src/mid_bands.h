@@ -15,6 +15,12 @@ enum mid_band_result {
     MID_BAND_OK = 0, MID_BAND_INVALID = -1, MID_BAND_SINK_FAILED = -2
 };
 
+/* Same geometry/bounds preflight as render, with no sink or writes. */
+int mid_validate_bands(struct mid_plane y, struct mid_plane u,
+    struct mid_plane v, unsigned width, unsigned height,
+    enum mid_matrix matrix, unsigned band_rows, const uint8_t *scratch,
+    size_t scratch_len);
+
 /* Convert a whole YUV420P frame using an even-height scratch band.
  * Validate all geometry and input bounds before invoking the sink.
  * Uses the R01 reference kernel, avoiding per-band LUT initialization.

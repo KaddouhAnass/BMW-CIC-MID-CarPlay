@@ -5,7 +5,7 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 | Gate | Status | Acceptance criterion |
 |---|---|---|
 | R01 — Offline prototype | Completed | Static sample comparison, portable converter, host tests and 90 test-frame decoder reference comparison |
-| R02 — Native SH4 benchmark | In progress (R02B host band renderer tested) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
+| R02 — Native SH4 benchmark | In progress (R02C host staging-surface contract tested) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
 | R03 — Graphics backend | Planned | Verify layer ownership, pixel layout, camera hand-back and normal GF API operation; display a generated frame on a bench unit |
 | R04 — Wired phone transport | Planned, feasibility-dependent | Lawful protocol implementation and successful connection to a real iPhone; handle disconnects |
 | R05 — Input and audio | Planned | Verify controller input, microphone and correctly routed audio; restore original functions |
@@ -26,6 +26,8 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 - [x] Prepare SH4 build recipe and test static ELF validation with synthetic fixtures.
 - [x] Validate scratch-band renderer and decode fixture parity on host; see [R02B results](docs/R02B_PROGRESS.md).
 - [x] Confirm independent i386 execution blocker and add host preflight plus target ABI smoke source.
+- [x] Host-test abstract staging transaction, cancellation and recovery-required latch.
+- [ ] Verify portable code on emulated Linux SH4 (not QNX ABI).
 - [ ] Capture read-only identification and UIF for the intended unit; redact VIN and other identifiers in public logs.
 - [ ] Establish isolated toolchain and toolchain provenance.
 - [ ] Build the standalone benchmark without proprietary firmware distribution.

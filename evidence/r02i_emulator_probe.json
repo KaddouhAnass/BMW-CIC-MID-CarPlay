@@ -1,0 +1,24 @@
+{
+  "emulator": "qemu-i386 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)",
+  "static": {
+    "returncode": 0,
+    "stderr": ""
+  },
+  "dynamic_glibc_2_3_2_sysv_hash": {
+    "returncode": 0,
+    "stderr": ""
+  },
+  "guest_execve": {
+    "returncode": 108,
+    "stderr": ""
+  },
+  "status": "direct_emulation_only_child_enoexec",
+  "scope": "independent Linux i386 probes; no QNX SDK execution",
+  "qemu_package_sha256": "c3e3ba2bd87f8c5b9a5da5ef21b5a3b82d7c63b89dd448d9ddaa4eabc5b6e402",
+  "qemu_package_digest_verified": true,
+  "initial_gnu_hash_only_dynamic_probe_exit": 136,
+  "sysv_hash_retest_exit": 0,
+  "sdk_executed": false,
+  "native_qnx_binary_built": false,
+  "unit_tests_passed": 5
+}

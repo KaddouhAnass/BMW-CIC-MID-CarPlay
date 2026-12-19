@@ -1,0 +1,8 @@
+PASS: 5 BT.601 colors, BT.709 gray, opaque bit, LE packing, padded strides, invalid arguments
+profile=Constrained Baseline
+width=800
+height=480
+pix_fmt=yuv420p
+Host-only: 90 frames 800x480, conversion total 0.093598 seconds, mean 1.040 ms/frame; checksum 11272
+PASS: one 768000-byte ARGB1555 frame saved locally during test
+ASan/UBSan: PASS with leak detection disabled (sandbox ptrace limitation); no allocations in conversion function.

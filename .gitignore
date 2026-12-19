@@ -1,0 +1,23 @@
+# Build products and local test streams
+/build/
+/out/
+*.o
+*.elf
+*.bin
+*.h264
+*.yuv
+*.rgb
+*.argb1555
+# Local third-party packages, BMW/QNX artifacts and private diagnostic logs
+/vendor/
+/private/
+/firmware/
+/sdk/
+*.iso
+*.zip
+*.0pb
+*.0pa
+*.prg
+*.trc
+*.pdf
+.env

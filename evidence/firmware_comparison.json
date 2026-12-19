@@ -1,0 +1,293 @@
+{
+  "firmware": "9283251A.0pb",
+  "build": "CICMid_1107_Release B1107-501-1123L Build 27, rev 66473",
+  "scope": "STATIC RESEARCH ONLY. No patch, no executable profile.",
+  "fingerprint_counts": {
+    "AA_total": 47,
+    "AA_resolved": 47,
+    "CP_direct_resolved": 22,
+    "CP_full_context_matches": 24
+  },
+  "hmi_symbols": {
+    "MID": {
+      "total_named_dynamic_symbols_including_imports": 16624,
+      "hmi_sha256": "9980fff2906ca25084a7156aa00593825b7b4dbf008b5135b235e797a5a5ef01"
+    },
+    "HIGH_9283422A": {
+      "total_named_dynamic_symbols_including_imports": 20087,
+      "hmi_sha256": "c7c7682f5303694d34aec691f5c79297569251b6fe9bd1edbb9040349d427d62"
+    },
+    "HIGH_9283426A": {
+      "total_named_dynamic_symbols_including_imports": 20179,
+      "hmi_sha256": "e81accf922c376cf77515caf77833ef0646abfe03f60b9b226b52fe5bfe2e36c"
+    }
+  },
+  "same_revision_common_dynamic_symbols": 16614,
+  "fingerprints": [
+    {
+      "upstream_high": "0x8201c58",
+      "mid_candidate": "0x81b2d00",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x820cbe0",
+      "mid_candidate": "0x81bd65c",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x82c2148",
+      "mid_candidate": "0x826ce8c",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "full AA anchor mapping and known relative distance",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x82c2268",
+      "mid_candidate": "0x826cfac",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "full AA anchor mapping and known relative distance",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8ae34e4",
+      "mid_candidate": "0x89f0d6c",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8aec82c",
+      "mid_candidate": "0x89fa148",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8aecd98",
+      "mid_candidate": "0x8a094cc",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8aecdf4",
+      "mid_candidate": "0x8a09528",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8af0210",
+      "mid_candidate": "0x8a4280c",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8af0278",
+      "mid_candidate": "0x8a42874",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8b9d1b0",
+      "mid_candidate": "0x8aa8a28",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8b9d308",
+      "mid_candidate": "0x8aa8b80",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8b9d460",
+      "mid_candidate": "0x8aa8cd8",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8d1a2fc",
+      "mid_candidate": "0x8c164c4",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8d1ae64",
+      "mid_candidate": "0x8c1702c",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8d1b368",
+      "mid_candidate": "0x8c17530",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8d1b450",
+      "mid_candidate": "0x8c17618",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8d1ef70",
+      "mid_candidate": "0x8c1b138",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8d1f8c4",
+      "mid_candidate": "0x8c1ba8c",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8d5c528",
+      "mid_candidate": "0x8c585d0",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8d5f9a4",
+      "mid_candidate": "0x8c5ba4c",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8d5fce4",
+      "mid_candidate": "0x8c5bd8c",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8d6ebbc",
+      "mid_candidate": "0x8c6a9cc",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    },
+    {
+      "upstream_high": "0x8d6ed6c",
+      "mid_candidate": "0x8c6ab7c",
+      "masked_signature_matches": true,
+      "same_revision_high_signature_matches": true,
+      "evidence": "24-signature scan plus full AA map",
+      "runtime_verified": false
+    }
+  ],
+  "shared_libraries": {
+    "boot/usr/lib/libgf.so.1": {
+      "bytes": 103677,
+      "different_bytes": 2,
+      "all_differences_only_elf_p_paddr": true,
+      "mid_sha256": "6434e3742f3fbe524a7a70c0dff40de8f57b8b8ae268b9ed7d97224e190c7f5b",
+      "high_sha256": "d963af0f80995cded6a050275b9df06bd1e0f77c56f26bbe177bf7b37a10294a"
+    },
+    "boot/lib/dll/dspipc-dra300.so": {
+      "bytes": 86016,
+      "different_bytes": 4,
+      "all_differences_only_elf_p_paddr": true,
+      "mid_sha256": "9996711c608b9a958cd094a1bef2f50e73889add63b469d1e1bba8fea4c0308f",
+      "high_sha256": "0756a3e464ef08c2dfdc961fad6fbd340c61fb8ba5d4a96ad14f08bc6caf0a4f"
+    },
+    "root/lib/libdspipc.so": {
+      "bytes": 24576,
+      "different_bytes": 6,
+      "all_differences_only_elf_p_paddr": true,
+      "mid_sha256": "f644cdc4d7af4b79a143882bd970aa3522be7097564b44fb025cae4b49c27b31",
+      "high_sha256": "56c3a5bba405aa0ac893d9fc1f5436cff83332945a7fcbaa5a13e6e062b91695"
+    },
+    "root/sbin/io-usb": {
+      "bytes": 122923,
+      "different_bytes": 2,
+      "all_differences_only_elf_p_paddr": true,
+      "mid_sha256": "745d6f60b0f4964777ed4e35d5d99aeea373756c9f01d28d45f33472e31e0d4d",
+      "high_sha256": "1a6d27ef29f5f9a27ec1fe1cedef704b170d48ee308c556990ace3a19e17e941"
+    },
+    "root/lib/libusbdi.so.2": {
+      "bytes": 48079,
+      "different_bytes": 6,
+      "all_differences_only_elf_p_paddr": true,
+      "mid_sha256": "f448d913601e97cb70f18cf99ac7e98282bd36f8fd459b5984bf69dbff81a103",
+      "high_sha256": "b52aeb480be1441d9ac57d6809b35592d2bdc354a954a5a5dbf26b3ba89a117d"
+    }
+  },
+  "layer_manager_vtable": {
+    "MID": {
+      "vtable_plus_8": "0x8f61284",
+      "slots": {
+        "0": "0x8a0982c",
+        "14": "0x8a4280c",
+        "15": "0x8a42874",
+        "18": "0x8a09bb0"
+      }
+    },
+    "HIGH_9283422A": {
+      "vtable_plus_8": "0x91fdfac",
+      "slots": {
+        "0": "0x8aed0f8",
+        "14": "0x8af0210",
+        "15": "0x8af0278",
+        "18": "0x8aed47c"
+      }
+    }
+  },
+  "optional_key_hooks": {
+    "0x8ba0bb0": "0x8aac3d8",
+    "0x8ba0b60": "0x8aac388",
+    "0x8b935dc": "0x8a9fa10",
+    "0x8b9358c": "0x8a9f9c0"
+  },
+  "optional_key_hook_errors": [],
+  "holdout": {
+    "camera_layer_26_counter_high": "0x091fda28",
+    "naive_global_shift_mid": "0x08f6067c",
+    "naive_candidate_rejected": "lies in different layout data near animation tracks",
+    "local_RTTI_neighbour_candidate": "0x08f60888",
+    "warning": "matches relative placement between CGfxLabel RTTI and CGfxL6ToolTip vtable; semantic identity unproven. Must not be pinned or read as a camera flag.",
+    "connection_master_member_offsets": "unverified on MID",
+    "layer_selection_and_capture_handback": "unverified on MID"
+  }
+}

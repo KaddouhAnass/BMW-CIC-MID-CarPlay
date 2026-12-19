@@ -1,0 +1,4 @@
+h264bsd host-only: 90 frames, decode 1.303 ms/frame, conversion 1.237 ms/frame
+PASS: all 90 h264bsd frames byte-identical to FFmpeg YUV420P reference
+Decoded stream SHA256: 03d77c856d09dcfd014385cd613c67b5234e77f4f995d6a0dafaabfff7799d4f
+PASS: decoder-to-ARGB1555 offline path. No QNX graphics operations.

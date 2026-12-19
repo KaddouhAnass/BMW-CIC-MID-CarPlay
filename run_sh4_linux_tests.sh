@@ -10,6 +10,9 @@ ulimit -c 0
 cc=${SH4_CC:-sh4-linux-gnu-gcc}
 qemu=${SH4_QEMU:-qemu-sh4}
 export LC_ALL=C
+opt=${SH4_OPT:--O0}
+case "$opt" in -O0|-O2) ;; *) echo "SH4_OPT must be -O0 or -O2" >&2; exit 2;; esac
+echo "SH4 optimization: $opt"
 command -v "$cc" >/dev/null
 command -v "$qemu" >/dev/null
 command -v readelf >/dev/null
@@ -26,7 +29,7 @@ check_elf(){
 }
 for f in src/mid_frame.c src/mid_frame_fast.c src/mid_bands.c src/mid_presenter.c tests/sh4/freestanding_smoke.c; do
     name=$(basename "$f" .c)
-    "$cc" -m4 -ml -Wa,--isa=sh4 -mdiv=call-div1 -std=c99 -O2 -ffreestanding -fno-builtin -fno-pie -fno-stack-protector -Wall -Wextra -Werror -c "$f" -o "$w/$name.o"
+    "$cc" -m4 -ml -Wa,--isa=sh4 -mdiv=call-div1 -std=c99 "$opt" -ffreestanding -fno-builtin -fno-pie -fno-stack-protector -Wall -Wextra -Werror -c "$f" -o "$w/$name.o"
     printf '\n--- %s base SH4 object ---\n' "$name"
     check_elf "$w/$name.o"
 done

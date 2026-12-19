@@ -29,5 +29,6 @@ jobs:
             apt-get update
             apt-get install -y --no-install-recommends gcc gcc-sh4-linux-gnu libc6-dev libc6-dev-sh4-cross qemu-user binutils
             sh run_r02c_host_tests.sh
-            sh run_sh4_linux_tests.sh
+            SH4_OPT=-O0 sh run_sh4_linux_tests.sh
+            SH4_OPT=-O2 sh run_sh4_linux_tests.sh
           '

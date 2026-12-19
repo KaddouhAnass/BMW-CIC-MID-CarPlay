@@ -1,0 +1,4 @@
+Host x86-64 GCC 14.2.0, -O1 -g -fsanitize=address,undefined.
+Leak detection disabled (sandbox limitation).
+PASS: padded pitches, untouched padding and invalid input checks
+PASS: all 33,554,432 Y/U/V/matrix pixel combinations equal R01 reference

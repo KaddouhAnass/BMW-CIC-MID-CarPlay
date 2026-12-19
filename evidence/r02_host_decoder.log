@@ -1,0 +1,11 @@
+kernel=reference frames=90 compressed_bytes=467524 output_buffer_bytes=768000
+build_arch=x86-64 host
+decode_ms_per_frame=0.988 drain_ms_per_frame=0.000 convert_ms_per_frame=1.123 hash_ms_per_frame=1.537 wall_ms_per_frame=3.649
+yuv_fnv1a32=117964b3 argb1555_fnv1a32=e754699f
+PASS: expected synthetic frame count; no display operations
+kernel=candidate frames=90 compressed_bytes=467524 output_buffer_bytes=768000
+build_arch=x86-64 host
+decode_ms_per_frame=1.082 drain_ms_per_frame=0.000 convert_ms_per_frame=1.085 hash_ms_per_frame=1.626 wall_ms_per_frame=3.793
+yuv_fnv1a32=117964b3 argb1555_fnv1a32=e754699f
+PASS: expected synthetic frame count; no display operations
+PASS: both packed-output hashes match; decoded YUV hash matches FFmpeg (117964b3)

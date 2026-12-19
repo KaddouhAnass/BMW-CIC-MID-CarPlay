@@ -1,0 +1,16 @@
+PASS: padded pitches, untouched padding and invalid input checks
+PASS: all 33,554,432 Y/U/V/matrix pixel combinations equal R01 reference
+Conversion only; x86-64 host; 800x480; 80 iterations per sample
+BT.601 round 1: reference 3.508 ms, candidate 3.611 ms
+BT.601 round 2: reference 3.479 ms, candidate 3.424 ms
+BT.601 round 3: reference 3.461 ms, candidate 3.424 ms
+BT.601 round 4: reference 3.541 ms, candidate 3.423 ms
+BT.601 round 5: reference 4.038 ms, candidate 3.759 ms
+BT.601 best: reference 3.461 ms candidate 3.423 ms ratio 1.011x; FNV1a32=1db5950c
+BT.709 round 1: reference 3.668 ms, candidate 3.444 ms
+BT.709 round 2: reference 3.685 ms, candidate 3.486 ms
+BT.709 round 3: reference 4.341 ms, candidate 3.474 ms
+BT.709 round 4: reference 3.963 ms, candidate 3.598 ms
+BT.709 round 5: reference 3.714 ms, candidate 3.489 ms
+BT.709 best: reference 3.668 ms candidate 3.444 ms ratio 1.065x; FNV1a32=d0d16fd3
+PASS: both kernels produce identical output; no decode/display timing

@@ -5,7 +5,7 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 | Gate | Status | Acceptance criterion |
 |---|---|---|
 | R01 — Offline prototype | Completed | Static sample comparison, portable converter, host tests and 90 test-frame decoder reference comparison |
-| R02 — Native SH4 benchmark | Next | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
+| R02 — Native SH4 benchmark | In progress (R02A host benchmark tested) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
 | R03 — Graphics backend | Planned | Verify layer ownership, pixel layout, camera hand-back and normal GF API operation; display a generated frame on a bench unit |
 | R04 — Wired phone transport | Planned, feasibility-dependent | Lawful protocol implementation and successful connection to a real iPhone; handle disconnects |
 | R05 — Input and audio | Planned | Verify controller input, microphone and correctly routed audio; restore original functions |
@@ -22,6 +22,8 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 
 ## R02 definition of done
 
+- [x] Prepare standalone benchmark source and validate both kernels on host; see [R02A results](docs/R02_PROGRESS.md).
+- [x] Prepare SH4 build recipe and test static ELF validation with synthetic fixtures.
 - [ ] Capture read-only identification and UIF for the intended unit; redact VIN and other identifiers in public logs.
 - [ ] Establish isolated toolchain and toolchain provenance.
 - [ ] Build the standalone benchmark without proprietary firmware distribution.
@@ -29,4 +31,4 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 - [ ] Measure actual target decode and conversion throughput on a spare bench head unit.
 - [ ] Publish benchmark conditions, failure cases and conclusions, including any negative results.
 
-R02 does not modify HmiMain or flash firmware. If feasibility is disproven, record that result instead of promising CarPlay.
+The ZUSB is deferred for offline work, but remains a hard target-validation gate. R02 does not modify HmiMain or flash firmware. If feasibility is disproven, record that result instead of promising CarPlay.

@@ -1,0 +1,38 @@
+{
+  "scope": "Static inspection only; no SDK payload redistribution or tool execution",
+  "iso_sha256": "352133207c95d849695b1cb6c00d77a87858560d3a13d8723a4a3f204ba42488",
+  "jar_posix_cksum": 1443687459,
+  "jar_size": 455388133,
+  "jar_cksum_matches_manifest": true,
+  "selected_files_index_md5_matched": {
+    "host/linux/x86/etc/qcc/gcc/3.3.5/gcc_ntoshle.conf": "8c855a857a56bcc19714c463fec3deea",
+    "host/linux/x86/usr/bin/qcc": "5857d99473460f0bae6aedacbd47af37",
+    "host/linux/x86/usr/bin/sh-unknown-nto-qnx6.3.0-gcc": "c606c22207c924c4db728f3b1fbcce4c",
+    "target/qnx6/usr/include/stdint.h": "f3cc81009cafb029d8ae19825fd3aca7",
+    "target/qnx6/usr/include/time.h": "a039183e8be5d1a5b76f77a14b85c427",
+    "target/qnx6/usr/include/sys/platform.h": "d5dac85c9b63dd0e51b5fb375f02a663"
+  },
+  "compiler": {
+    "version": "3.3.5",
+    "variant": "gcc_ntoshle",
+    "target_cpu": "SH4",
+    "target_endian": "little",
+    "target_interpreter": "/usr/lib/ldqnx.so.2"
+  },
+  "host_qcc": {
+    "elf": "ELF32 LE i386",
+    "interpreter": "/lib/ld-linux.so.2",
+    "needed": [
+      "libpthread.so.0",
+      "libc.so.6"
+    ],
+    "interpreter_available": false
+  },
+  "header_observations": {
+    "stdint_has_SIZE_MAX": true,
+    "CLOCK_MONOTONIC_requires_QNX_extension": true,
+    "gf_header_set_verified": false
+  },
+  "native_output_built": false,
+  "reason": "missing 32-bit host runtime; SDK license/environment and target ABI require verification"
+}

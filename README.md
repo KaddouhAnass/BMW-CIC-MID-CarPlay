@@ -1,0 +1,198 @@
+# BMW CIC MID — Native CarPlay feasibility research
+
+An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
+
+**Current status (2026-12-19): R01 complete — offline host prototype. R02 next — cross-compilation and target feasibility.**
+
+The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
+
+- [Roadmap and acceptance gates](ROADMAP.md)
+- [How to help and reproduce findings](CONTRIBUTING.md)
+- [Static comparison evidence](evidence/firmware_comparison.json)
+- [Host conversion test log](evidence/host_test.log)
+- [Host decoder test log](evidence/decoder_test.log)
+- Related upstream discussion: https://github.com/wdijahah/bmw-cic-mmi/issues/40
+
+
+**NOT FLASHABLE. This archive contains no firmware, installer, device-writing code,
+Apple authentication material, proprietary BMW binaries, or QNX SDK files.**
+It is a development checkpoint for an owner-authorized CIC MID investigation.
+Do NOT put it on a vehicle USB port or attempt to install it.
+
+## 1. Findings from the supplied firmware
+
+Both CIC HIGH packages were independently unpacked from the user's ZIP.
+The reference MID package was extracted earlier.
+
+| Sample | HMI release | Build | Source revision |
+|---|---|---:|---|
+| 9283251A.0pb (MID) | B1107-501-1123L | 27 | 66473 |
+| 9283422A.0pb (HIGH) | B1107-501-1123L | 32 | 66473 |
+| 9283426A.0pb (HIGH) | B1203-490-1143A | 72 | 66393 |
+
+The first two HmiMain images share the exact source revision, but are not
+the same executable. MID has 16,624 named dynamic symbols (including imports).
+16,614 of those names also occur in the same-revision HIGH build (99.94%).
+This is a symbol-name overlap, not a claim of binary or runtime equivalence.
+
+For five libraries, the full byte comparison showed equal file lengths
+and differences only in ELF program-header physical load addresses:
+
+| Shared component | Different bytes |
+|---|---:|
+| libgf.so.1 | 2 |
+| dspipc-dra300.so | 4 |
+| libdspipc.so | 6 |
+| io-usb | 2 |
+| libusbdi.so.2 | 6 |
+
+This is much stronger than merely finding similarly named components.
+The graphics framework, audio IPC driver and USB host software are the
+same code in the samples after accounting for those physical load addresses.
+It does NOT prove that the downstream FPGA driver, physical USB wiring,
+DRA300 DSP firmware, audio source routing, or driver instance is identical.
+
+MID starts a DRA300 driver targeting the Harman/Becker Xilinx PCI device
+10EE:7538; HIGH targets 10EE:7534 and separately starts the DM642 video DSP.
+The HIGH root image includes the DM642 driver and video writer; the MID
+boot configuration does not start a DM642 and those components are absent
+from the extracted MID images. Generic DM642 strings in shared binaries
+are not evidence of active hardware. The full physical board of the user's
+car has not been inspected.
+
+MID display config: 800x480, 60 Hz, ARGB1555, FPGA16, blitter=1, vlayers=3.
+HIGH 800x480 config: ARGB8888, Carmine driver, separate video/capture path.
+The MID bitstream's IDCODE targets Xilinx Spartan-3E XC3S1600E.
+This is the supplied firmware's target, not verification of the user's board.
+
+## 2. HMI profile progress
+
+The full upstream AA fingerprint set resolved all 47 entries in the MID
+image. The CP-only scan resolved 22 of 24 directly; the remaining two
+were resolved as static candidates using the larger AA anchor set and
+the known relative instruction positions in the same-revision HIGH.
+All 24 masked signatures were checked against both images.
+The same-revision HIGH profile generator resolves the upstream base addresses
+with zero data shift. The MID layer-manager vtable slots 14 and 15 resolve to
+the mapped functions, and slot 18 has matching relative placement to slot 0.
+Optional skip-key hooks resolved using named vtables and a getter signature.
+
+**Important:** the camera/layer ownership counter is not semantically
+verified. The naive data shift points into unrelated animation layout data.
+A candidate with the same placement near named RTTI/vtable objects is
+recorded only for investigation, not as a confirmed variable. The proxy
+member offsets, displayable IDs, safe layer ownership and camera hand-back
+remain unresolved. Accordingly, NO profile patch is emitted or enabled.
+
+Machine-readable static research evidence, including SHA-256 hashes and
+candidate addresses, is in evidence/firmware_comparison.json.
+It is deliberately not an upstream-compatible configuration file.
+
+## 3. Working offline video prototype
+
+The portable C module converts limited-range, 8-bit planar YUV420P to
+little-endian ARGB1555 with opaque alpha, using BT.601 or BT.709 coefficients.
+It handles separate pitch/size for each plane and destination and rejects
+odd sizes, unsupported matrix values and insufficient footprints.
+It performs no allocation, device access or hardware writes.
+Buffer overlap is not supported. Calling code must own all buffers.
+
+The supplied MID configuration uses ARGB1555; whether the intended display
+layer accepts this layout, whether a hardware YUV path is faster, and
+whether the display manager permits safe surface ownership need target probes.
+
+Two independent host tests were completed:
+
+- FFmpeg constrained-baseline generated H.264 test stream, 800x480 at
+  30 fps, 90 frames. All 90 frames converted; a frame is 768,000 bytes.
+- h264bsd portable C decoder at commit
+  42bcb5d753ad86d84903354bf3c68423c28adb7b.
+  All 90 decoded YUV420P frames were bit-identical to FFmpeg reference.
+  The first output frame was converted and saved in the MID pixel format
+  during the test.
+- Unit tests verified color bars, neutral gray, alpha, little-endian packing,
+  independent pitches, and rejection of invalid arguments.
+- ASan/UBSan passed the unit tests with leak detection disabled because
+  the sandbox runs under ptrace. This does not establish decoder safety.
+
+The tested decoder is a candidate for Constrained Baseline/CAVLC streams.
+Actual iPhone codec negotiation, Main/High profiles, full-range input,
+cropped dimensions, buffer pressure, SPS/PPS changes, network packet
+reassembly, frame dropping and malformed-stream handling are NOT validated.
+The offline test adapter accepts only the trusted generated 800x480
+Baseline test stream. It is not an untrusted-input decoder service.
+
+Observed host decoder mean 1.303 ms/frame; conversion mean 1.237 ms/frame.
+Host CPU: AMD EPYC 9V74 (x86-64). These timings do NOT predict SH4 FPS.
+A target benchmark must measure CPU load, decode latency, conversion,
+memory transfer, display flip and responsiveness under iDrive load.
+
+At 800x480, tightly packed YUV420P contributes 576,000 bytes/frame;
+ARGB1555 contributes 768,000 bytes/frame (23.04 MB/s at 30 fps for
+output alone). These are theoretical byte counts, not measured bus speed.
+
+## 4. Run tests on a Linux PC
+
+Requirements: POSIX shell, C compiler, FFmpeg with libx264, ffprobe, Python 3
+(for the independent decoder test), Git (if fetching dependency).
+No BMW/QNX firmware or Apple credentials are necessary for host tests.
+
+    ./run_host_tests.sh
+
+For the standalone candidate decoder test:
+Obtain https://github.com/oneam/h264bsd from its source repository
+and check out commit 42bcb5d753ad86d84903354bf3c68423c28adb7b.
+Then supply the absolute directory path:
+
+    ./run_decoder_test.sh /absolute/path/to/h264bsd
+
+The external project is Apache-2.0 (AOSP-derived decoder) and MIT
+(additional wrapper code). The dependency's full source and licences
+are not redistributed here; use its original repository and terms.
+All 55 C/header blobs used in the test matched the pinned tree's Git hashes.
+The original h264bsd library is a candidate, not a security-audited
+production decoder.
+
+## 5. QNX cross-compilation status
+
+The supplied QNX Momentics 6.3.0 SP3 Linux ISO contained the 6.3.2A
+Core OS and GNU SH toolchain. The main JAR checksum matched the ISO's
+checksum manifest. Payloads were unpacked for analysis and individually
+matched their index MD5 values. These checks validate consistency, not
+publisher authenticity or the user's license. Only use SDK resources
+under a valid license. The SDK is not bundled or redistributed.
+
+The extracted GNU compiler/assembler/linker are 32-bit x86 executables
+depending on /lib/ld-linux.so.2 (glibc i386), missing in this workspace.
+No QNX target object, executable, device probe or installer has been built.
+An isolated compatible 32-bit Linux build environment with the licensed
+SDK and its target headers is required. The legacy SDK had graphics
+driver headers, but the exact libgf development header set was not found
+in its manifests. The existing MID ELF libgf exports the needed candidate
+surface/layer functions, which is separate from ABI validation.
+
+## 6. Next development gates
+
+1. Identify actual head unit ZUSB and HMI build with read-only diagnostics.
+2. Reproduce the exact HMI sample and verify all private HMI members,
+   counter semantics, layer ownership, displayable IDs and camera hand-back.
+3. Use an isolated licensed SDK environment to cross-compile a standalone
+   benchmark. Verify endian order, target compiler compatibility,
+   and decoder memory/CPU usage on a spare/bench CIC MID.
+4. Implement and test a MID-only GF display backend with normal layer
+   API calls, no Carmine PCI register access, explicit ownership checks,
+   and guaranteed hand-back. Abort on any incompatible device/format.
+5. Integrate phone negotiation, wired transport, input and audio only
+   after the display/decoder gates pass. Confirm lawful MFi implementation
+   and real iPhone compatibility. Verify all failure paths, including a
+   disconnected phone and restoration of factory functions.
+6. Establish recovery and rollback on a spare unit and independently
+   validate it before any in-car use.
+
+Sources:
+- Upstream project: https://github.com/wdijahah/bmw-cic-mmi
+- Candidate portable decoder: https://github.com/oneam/h264bsd
+- QNX legacy graphics driver documentation:
+  https://www.qnx.com/developers/docs/6.3.0SP3/ddk_en/graphics/writing.html
+- Xilinx UG332 (Spartan-3 generation FPGA identification)
+- Supplied firmware and SDK archives (not included).

@@ -31,7 +31,9 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 - [x] Pass unoptimized emulated base SH4 correctness smoke (24,576 pixels and staging failure).
 - [x] Pin the decoder source blobs and correct observed signed-shift undefined behavior; retain upstream attribution.
 - [x] Pass default optimized (-O2) Linux SH4 smoke on an alternate toolchain (GCC 14).
-- [ ] Isolate legacy toolchain/emulator failure (older environment still fails); verify native QNX separately.
+- [x] Isolate the legacy failure to the build-toolchain side by running both exact ELFs under both emulator versions.
+- [ ] Run the decoder-to-render test on emulated SH4, not only renderer smoke.
+- [ ] Investigate exact legacy compiler/build-component cause if needed; verify native QNX separately.
 - [ ] Capture read-only identification and UIF for the intended unit; redact VIN and other identifiers in public logs.
 - [ ] Establish isolated toolchain and toolchain provenance.
 - [ ] Build the standalone benchmark without proprietary firmware distribution.

@@ -1,0 +1,13 @@
+Cross-emulator Actions run 50541897962, job 155951426060, commit e075d2bc153bb38a354196d6bf263b8a61422f3a
+2026-12-19T21:28:09.2395918Z sh4-linux-gnu-gcc (Debian 12.2.0-13) 12.2.0
+2026-12-19T21:28:09.2439536Z qemu-sh4 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)
+2026-12-19T21:28:09.5851986Z 7cd350bdbbdd2510985010045ac6561c5cd090d013a6b8bb278e05c2b758c2f1  /probe/bookworm.elf
+2026-12-19T21:28:09.5858932Z SH4_CROSS native_pair compiler=bookworm emulator=bookworm exit=24
+2026-12-19T21:28:18.8128254Z sh4-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
+2026-12-19T21:28:18.8147567Z qemu-sh4 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+2026-12-19T21:28:19.1844234Z 4a63ad757a6186fdc59a8fca0355d6dcc2ee439014baa567cbc034813d4a103d  /probe/trixie.elf
+2026-12-19T21:28:19.1846359Z SH4_CROSS native_pair compiler=trixie emulator=trixie exit=0
+2026-12-19T21:28:19.1887835Z SH4_CROSS mixed_pair compiler=bookworm emulator=trixie exit=24
+2026-12-19T21:28:23.8326112Z qemu-sh4 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)
+2026-12-19T21:28:23.8351107Z 4a63ad757a6186fdc59a8fca0355d6dcc2ee439014baa567cbc034813d4a103d  /probe/trixie.elf
+2026-12-19T21:28:23.8501353Z SH4_CROSS mixed_pair compiler=trixie emulator=bookworm exit=0

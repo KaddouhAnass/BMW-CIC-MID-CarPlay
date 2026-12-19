@@ -92,3 +92,29 @@ and emulator versions changed, so the result alone is not proof that the
 compiler alone caused failures. A cross-emulator experiment is prepared
 to run the identical strict -O2 ELFs with each emulator version. No
 executable is published or copied onto a vehicle.
+
+## Identical binary cross-emulator comparison
+
+[Actions run 50541897962, cross-emulator job](https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/50541897962/job/155951426060)
+built strict base-SH4, little-endian, freestanding Linux ELFs at default -O2
+using the same source. No dynamic loader; both checked ELF flags 0x9.
+Each exact executable was then run under both QEMU versions.
+
+| Build toolchain | QEMU 7.2.22 | QEMU 10.0.13 |
+|---|---|---|
+| Bookworm GCC 12.2.0 | FAIL (24) | FAIL (24) |
+| Trixie GCC 14.2.0 | PASS (0) | PASS (0) |
+
+The result follows the build toolchain, **not** the emulator version.
+The SHA256 values, version strings and individual exit codes are retained
+in [r02d_cross_emulator.log](../evidence/r02d_cross_emulator.log). This narrows
+the failure to the build-toolchain side (compiler, assembler, linker,
+compiler runtime or their interaction); it does not prove a particular
+GCC optimization bug or the ancient native QNX compiler's behavior.
+Use the experimentally passing GCC 14 path for further Linux SH4 research.
+The old failing optimization gate is retained transparently.
+
+Next: prepare a freestanding SH4 decoder-to-render test on synthetic footage,
+then obtain a compatible licensed QNX build host. Neither step needs the
+installed ZUSB yet; it remains necessary for target-specific ABI and graphics
+validation. No proprietary code or generated ELF is redistributed.

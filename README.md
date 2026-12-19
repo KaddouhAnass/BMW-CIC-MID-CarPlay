@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-19): R01 complete — offline host prototype. R02C in progress — staging-surface mock validated; Linux base SH4 unoptimized emulated smoke passed; optimized smoke fails; native QNX cross-compilation remains blocked.**
+**Current status (2026-12-19): R01 complete — offline host prototype. R02D in progress — pinned decoder hardening, portable regression and SH4 optimization investigation; native QNX cross-compilation remains blocked.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -12,6 +12,7 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [R02A progress and benchmark results](docs/R02_PROGRESS.md)
 - [R02B low-memory rendering and toolchain preflight](docs/R02B_PROGRESS.md)
 - [R02C staging-surface and SH4 architecture check](docs/R02C_PROGRESS.md)
+- [R02D reliability and reproducibility](docs/R02D_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)
@@ -153,9 +154,13 @@ Then supply the absolute directory path:
     ./run_decoder_test.sh /absolute/path/to/h264bsd
 
 The external project is Apache-2.0 (AOSP-derived decoder) and MIT
-(additional wrapper code). The dependency's full source and licences
-are not redistributed here; use its original repository and terms.
-All 55 C/header blobs used in the test matched the pinned tree's Git hashes.
+(additional wrapper code). The dependency's full source is not redistributed here; the upstream notices
+and Apache-2.0 text are retained in [third_party/h264bsd](third_party/h264bsd/README.md).
+R02D verifies all 55 source blobs at build time. Tests default to the local
+seven-site signed-shift correction. Use H264BSD_MODE=upstream for the
+unmodified reference. Full offline regression:
+
+    ./run_r02d_host_tests.sh /absolute/path/to/h264bsd
 The original h264bsd library is a candidate, not a security-audited
 production decoder.
 

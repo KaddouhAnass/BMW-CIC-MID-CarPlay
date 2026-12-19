@@ -21,3 +21,7 @@
 *.trc
 *.pdf
 .env
+
+# Temporary CI checkout; never commit upstream source
+/upstream-h264bsd/
+__pycache__/

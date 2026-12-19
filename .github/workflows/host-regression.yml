@@ -1,0 +1,48 @@
+name: Offline host regression
+"on":
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/host-regression.yml'
+      - 'run_*.sh'
+      - 'src/**'
+      - 'tests/**'
+      - 'bench/**'
+      - 'tools/**'
+      - 'third_party/**'
+  pull_request:
+    paths:
+      - '.github/workflows/host-regression.yml'
+      - 'run_*.sh'
+      - 'src/**'
+      - 'tests/**'
+      - 'bench/**'
+      - 'tools/**'
+      - 'third_party/**'
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out project
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Obtain exact public decoder source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: oneam/h264bsd
+          ref: 42bcb5d753ad86d84903354bf3c68423c28adb7b
+          path: upstream-h264bsd
+          persist-credentials: false
+      - name: Install host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc libc6-dev ffmpeg python3
+      - name: Run the entire offline regression
+        run: sh run_r02d_host_tests.sh "$GITHUB_WORKSPACE/upstream-h264bsd"

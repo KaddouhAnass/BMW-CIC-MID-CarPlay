@@ -15,13 +15,16 @@ case "$opt" in -O0|-O1|-O2|-Os) ;; *) echo "SH4_OPT must be -O0, -O1, -O2 or -Os
 profile=${SH4_PROFILE:-default}
 # Diagnostic flags are explicit, never injected from an arbitrary string.
 case "$profile" in
-    default|frame-O0) set -- ;;
+    default|frame-O0|validate-O0) set -- ;;
     no-if-conversion) set -- -fno-if-conversion -fno-if-conversion2 ;;
     no-scheduling) set -- -fno-schedule-insns -fno-schedule-insns2 ;;
     no-gcse) set -- -fno-gcse ;;
     no-ter) set -- -fno-tree-ter ;;
     no-delay-slot) set -- -fno-delayed-branch ;;
     no-inline) set -- -fno-inline ;;
+    no-dom) set -- -fno-tree-dominator-opts ;;
+    no-forwprop) set -- -fno-tree-forwprop ;;
+    no-expensive) set -- -fno-expensive-optimizations ;;
     *) echo "unknown SH4_PROFILE: $profile" >&2; exit 2 ;;
 esac
 echo "SH4 optimization: $opt; diagnostic profile: $profile"
@@ -39,10 +42,11 @@ check_elf(){
     printf '%s\n' "$headers" | grep -E 'Machine:.*(SuperH|Renesas)'
     printf '%s\n' "$headers" | grep -E 'Flags:.*0x9, sh4[[:space:]]*$'
 }
-for f in src/mid_frame.c src/mid_frame_fast.c src/mid_bands.c src/mid_presenter.c tests/sh4/freestanding_smoke.c; do
+for f in src/mid_frame.c src/mid_validate.c src/mid_frame_fast.c src/mid_bands.c src/mid_presenter.c tests/sh4/freestanding_smoke.c; do
     name=$(basename "$f" .c)
     file_opt=$opt
     if [ "$profile" = frame-O0 ] && [ "$name" = mid_frame ]; then file_opt=-O0; fi
+    if [ "$profile" = validate-O0 ] && [ "$name" = mid_validate ]; then file_opt=-O0; fi
     echo "Compile $name: $file_opt $*"
     "$cc" -m4 -ml -Wa,--isa=sh4 -mdiv=call-div1 -std=c99 "$file_opt" "$@" -ffreestanding -fno-builtin -fno-pie -fno-stack-protector -Wall -Wextra -Werror -c "$f" -o "$w/$name.o"
     printf '\n--- %s base SH4 object ---\n' "$name"

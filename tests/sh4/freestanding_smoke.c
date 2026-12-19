@@ -68,6 +68,16 @@ int smoke_main(void){
     memset(ydata,16,sizeof ydata);memset(udata,128,sizeof udata);memset(vdata,128,sizeof vdata);
     if(mid_yuv420_to_argb1555(y,u,v,a,sizeof a,W*2,W,H,MID_BT601))return 11;
     for(k=0;k<N;k++)if(a[k*2]!=0||a[k*2+1]!=0x80)return 12;
+    /* Invalid inputs must not write even a single byte. */
+    {
+        struct mid_plane bad=y;
+        bad.len--;
+        if(mid_yuv420_to_argb1555(bad,u,v,a,sizeof a,W*2,W,H,MID_BT601)!=-1)return 25;
+        if(mid_yuv420_to_argb1555_fast(y,u,v,a,sizeof a-1,W*2,W,H,MID_BT601)!=-1)return 26;
+        if(mid_yuv420_to_argb1555(y,u,v,a,sizeof a,W*2,W,H,(enum mid_matrix)2)!=-1)return 27;
+        for(k=0;k<N;k++)if(a[k*2]!=0||a[k*2+1]!=0x80)return 28;
+    }
+
     /* 256 deterministic frames per matrix; 24,576 packed pixels. */
     for(m=0;m<2;m++)for(j=0;j<256;j++){
         for(k=0;k<N;k++){seed=1664525u*seed+1013904223u;ydata[k]=(uint8_t)(seed>>24);}

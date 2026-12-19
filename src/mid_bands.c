@@ -1,5 +1,5 @@
 #include "mid_bands.h"
-#include "mid_bounds.h"
+#include "mid_validate.h"
 
 int mid_validate_bands(struct mid_plane y, struct mid_plane u,
     struct mid_plane v, unsigned width, unsigned height,
@@ -7,16 +7,12 @@ int mid_validate_bands(struct mid_plane y, struct mid_plane u,
     size_t scratch_len)
 {
     size_t w=width,h=height,band=band_rows,pitch;
-    if (!y.data || !u.data || !v.data || !scratch ||
-        !w || !h || !band || (w&1) || (h&1) || (band&1) ||
-        w>SIZE_MAX/2 || (matrix!=MID_BT601 && matrix!=MID_BT709))
-        return MID_BAND_INVALID;
+    if (mid_validate_planes(&y,&u,&v,w,h,matrix) ||
+        !band || (band&1)) return MID_BAND_INVALID;
     pitch=2*w;
     if (band>h) band=h;
-    if (!mid_buffer_fits(y.len,y.pitch,w,h) ||
-        !mid_buffer_fits(u.len,u.pitch,w/2,h/2) ||
-        !mid_buffer_fits(v.len,v.pitch,w/2,h/2) ||
-        !mid_buffer_fits(scratch_len,pitch,pitch,band)) return MID_BAND_INVALID;
+    if (mid_validate_output(scratch,scratch_len,pitch,w,band))
+        return MID_BAND_INVALID;
     return MID_BAND_OK;
 }
 

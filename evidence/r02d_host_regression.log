@@ -1,0 +1,52 @@
+R02D full local regression, shared validation helper, ASAN_OPTIONS=detect_leaks=0 (ptrace limitation). ASan and UBSan fail-fast enabled.
+PASS: 5 BT.601 colors, BT.709 gray, opaque bit, LE packing, padded strides, invalid arguments
+PASS: one 768000-byte ARGB1555 frame saved locally during test
+PASS: padded pitches, untouched padding and invalid input checks
+PASS: all 33,554,432 Y/U/V/matrix pixel combinations equal R01 reference
+PASS: both kernels produce identical output; no decode/display timing
+PASS: 80 configurations, full-frame byte parity, padding and scratch guards, invalid geometry, fail-stop sink
+PASS: all band hashes match full frame; no display, copy or decoder timing
+Ran 10 tests in 0.001s
+OK
+Ran 5 tests in 0.001s
+OK
+PASS: transactional staging parity, preflight, cancellation at every boundary, reentry, begin/write/commit failure, discard failure latch
+PASS: 80 configurations, full-frame byte parity, padding and scratch guards, invalid geometry, fail-stop sink
+PASS: 20,736 boundary combinations + 100,000 deterministic 32-bit bounds comparisons
+Ran 6 tests in 0.001s
+OK
+PASS: 5 BT.601 colors, BT.709 gray, opaque bit, LE packing, padded strides, invalid arguments
+SANITIZER PASS: mid_frame
+PASS: padded pitches, untouched padding and invalid input checks
+PASS: all 33,554,432 Y/U/V/matrix pixel combinations equal R01 reference
+SANITIZER PASS: mid_frame_fast
+PASS: 80 configurations, full-frame byte parity, padding and scratch guards, invalid geometry, fail-stop sink
+SANITIZER PASS: mid_bands
+PASS: transactional staging parity, preflight, cancellation at every boundary, reentry, begin/write/commit failure, discard failure latch
+SANITIZER PASS: mid_presenter
+PASS: 20,736 boundary combinations + 100,000 deterministic 32-bit bounds comparisons
+SANITIZER PASS: mid_bounds
+PASS: 55 pinned h264bsd sources verified; upstream; commit=42bcb5d753ad86d84903354bf3c68423c28adb7b
+Fixture: motion; sanitizer: 0
+PASS: all 90 h264bsd frames byte-identical to FFmpeg YUV420P reference
+Decoded stream SHA256: 03d77c856d09dcfd014385cd613c67b5234e77f4f995d6a0dafaabfff7799d4f
+PASS: decoder-to-ARGB1555 offline path. No QNX graphics operations.
+PASS: 55 pinned h264bsd sources verified; patched; commit=42bcb5d753ad86d84903354bf3c68423c28adb7b
+Fixture: motion; sanitizer: 1
+PASS: all 90 h264bsd frames byte-identical to FFmpeg YUV420P reference
+Decoded stream SHA256: 03d77c856d09dcfd014385cd613c67b5234e77f4f995d6a0dafaabfff7799d4f
+PASS: decoder-to-ARGB1555 offline path. No QNX graphics operations.
+PASS: 55 pinned h264bsd sources verified; patched; commit=42bcb5d753ad86d84903354bf3c68423c28adb7b
+Fixture: multislice; sanitizer: 1
+PASS: all 90 h264bsd frames byte-identical to FFmpeg YUV420P reference
+Decoded stream SHA256: 942be12731f1da0c0e7615353ce6a6efe3df1ef2ac1a3695ab437efa48c097a8
+PASS: decoder-to-ARGB1555 offline path. No QNX graphics operations.
+PASS: 55 pinned h264bsd sources verified; patched; commit=42bcb5d753ad86d84903354bf3c68423c28adb7b
+yuv_fnv1a32=117964b3 argb1555_fnv1a32=e754699f
+PASS: expected synthetic frame count; no display operations
+yuv_fnv1a32=117964b3 argb1555_fnv1a32=e754699f
+PASS: expected synthetic frame count; no display operations
+yuv_fnv1a32=117964b3 argb1555_fnv1a32=e754699f
+PASS: expected synthetic frame count; no display operations
+PASS: all three packed-output hashes match; decoded YUV hash matches FFmpeg (117964b3)
+PASS: complete R02D offline host regression

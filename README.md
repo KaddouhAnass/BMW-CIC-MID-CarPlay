@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-20): R01 complete — offline host prototype. R02M — five bounded playback profiles passed both synthetic fixtures on host, ten native SH4 QNX variants linked and statically matched the reference libc, 4.5 MiB full-surface candidate, 6.3.2-lineage graphics evidence. Actual target execution/FPS, GF ownership and vehicle compatibility remain unverified.**
+**Current status (2026-12-20): R01 complete — offline host prototype. R02M ten native SH4 builds linked, 4.5 MiB full-surface candidate. R02N — direct graphics ABI audit identified a missing base-SDK FFB function; isolated 6.3.2A upgrade blocked by obsolete JVM requirement. Target execution/FPS, GF ownership and vehicle compatibility remain unverified.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -22,6 +22,7 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [R02K native QNX compile-only milestone](docs/R02K_PROGRESS.md)
 - [R02L reference firmware dynamic-contract audit](docs/R02L_PROGRESS.md)
 - [R02M bounded playback profiles and graphics evidence](docs/R02M_PROGRESS.md)
+- [R02N graphics ABI audit and upgrade preflight](docs/R02N_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)

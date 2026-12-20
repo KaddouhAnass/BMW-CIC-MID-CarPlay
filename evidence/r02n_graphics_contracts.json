@@ -1,0 +1,568 @@
+{
+  "date": "2026-12-20",
+  "direct_contracts": [
+    {
+      "consumer": "mid-libgf.so.1",
+      "counts": {
+        "present": 45
+      },
+      "exceptions": [],
+      "providers": [
+        "mid-libc.so.2"
+      ],
+      "relocation_types": [
+        163,
+        164,
+        165
+      ],
+      "requirements": 45,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "consumer": "mid-libgf.so.1",
+      "counts": {
+        "present": 45
+      },
+      "exceptions": [],
+      "providers": [
+        "sdk-libc.so.2"
+      ],
+      "relocation_types": [
+        163,
+        164,
+        165
+      ],
+      "requirements": 45,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "consumer": "mid-libffb.so.2",
+      "counts": {
+        "present": 4
+      },
+      "exceptions": [],
+      "providers": [
+        "mid-libc.so.2"
+      ],
+      "relocation_types": [
+        1,
+        163,
+        164,
+        165
+      ],
+      "requirements": 4,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "consumer": "mid-libffb.so.2",
+      "counts": {
+        "present": 4
+      },
+      "exceptions": [],
+      "providers": [
+        "sdk-libc.so.2"
+      ],
+      "relocation_types": [
+        1,
+        163,
+        164,
+        165
+      ],
+      "requirements": 4,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "consumer": "mid-devg-fpga.so",
+      "counts": {
+        "ambiguous": 3,
+        "present": 85
+      },
+      "exceptions": [
+        {
+          "candidates": [
+            {
+              "bind": 1,
+              "kind": 1,
+              "provider": "libffb.so.2",
+              "size": 8
+            },
+            {
+              "bind": 1,
+              "kind": 1,
+              "provider": "libc.so.2",
+              "size": 8
+            }
+          ],
+          "copy_bytes": null,
+          "kind": 1,
+          "name": "__fpscr_values",
+          "status": "ambiguous",
+          "weak": false
+        },
+        {
+          "candidates": [
+            {
+              "bind": 1,
+              "kind": 2,
+              "provider": "libffb.so.2",
+              "size": 14
+            },
+            {
+              "bind": 1,
+              "kind": 2,
+              "provider": "libc.so.2",
+              "size": 14
+            }
+          ],
+          "copy_bytes": null,
+          "kind": 2,
+          "name": "__sdivsi3_i4",
+          "status": "ambiguous",
+          "weak": false
+        },
+        {
+          "candidates": [
+            {
+              "bind": 1,
+              "kind": 2,
+              "provider": "libffb.so.2",
+              "size": 48
+            },
+            {
+              "bind": 1,
+              "kind": 2,
+              "provider": "libc.so.2",
+              "size": 48
+            }
+          ],
+          "copy_bytes": null,
+          "kind": 2,
+          "name": "__udivsi3_i4",
+          "status": "ambiguous",
+          "weak": false
+        }
+      ],
+      "providers": [
+        "mid-libc.so.2",
+        "mid-libffb.so.2"
+      ],
+      "relocation_types": [
+        163,
+        164,
+        165
+      ],
+      "requirements": 88,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "consumer": "mid-devg-fpga.so",
+      "counts": {
+        "ambiguous": 2,
+        "missing": 1,
+        "present": 85
+      },
+      "exceptions": [
+        {
+          "candidates": [
+            {
+              "bind": 1,
+              "kind": 2,
+              "provider": "libffb.so.2",
+              "size": 14
+            },
+            {
+              "bind": 1,
+              "kind": 2,
+              "provider": "libc.so.2",
+              "size": 14
+            }
+          ],
+          "copy_bytes": null,
+          "kind": 2,
+          "name": "__sdivsi3_i4",
+          "status": "ambiguous",
+          "weak": false
+        },
+        {
+          "candidates": [
+            {
+              "bind": 1,
+              "kind": 2,
+              "provider": "libffb.so.2",
+              "size": 48
+            },
+            {
+              "bind": 1,
+              "kind": 2,
+              "provider": "libc.so.2",
+              "size": 48
+            }
+          ],
+          "copy_bytes": null,
+          "kind": 2,
+          "name": "__udivsi3_i4",
+          "status": "ambiguous",
+          "weak": false
+        },
+        {
+          "candidates": [],
+          "copy_bytes": null,
+          "kind": 2,
+          "name": "ffb_ctx_blend_pixels",
+          "status": "missing",
+          "weak": false
+        }
+      ],
+      "providers": [
+        "mid-libc.so.2",
+        "sdk-libffb.so.2"
+      ],
+      "relocation_types": [
+        163,
+        164,
+        165
+      ],
+      "requirements": 88,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "consumer": "mid-devg-fpga.so",
+      "counts": {
+        "ambiguous": 3,
+        "present": 85
+      },
+      "exceptions": [
+        {
+          "candidates": [
+            {
+              "bind": 1,
+              "kind": 1,
+              "provider": "libffb.so.2",
+              "size": 8
+            },
+            {
+              "bind": 1,
+              "kind": 1,
+              "provider": "libc.so.2",
+              "size": 8
+            }
+          ],
+          "copy_bytes": null,
+          "kind": 1,
+          "name": "__fpscr_values",
+          "status": "ambiguous",
+          "weak": false
+        },
+        {
+          "candidates": [
+            {
+              "bind": 1,
+              "kind": 2,
+              "provider": "libffb.so.2",
+              "size": 14
+            },
+            {
+              "bind": 1,
+              "kind": 2,
+              "provider": "libc.so.2",
+              "size": 14
+            }
+          ],
+          "copy_bytes": null,
+          "kind": 2,
+          "name": "__sdivsi3_i4",
+          "status": "ambiguous",
+          "weak": false
+        },
+        {
+          "candidates": [
+            {
+              "bind": 1,
+              "kind": 2,
+              "provider": "libffb.so.2",
+              "size": 48
+            },
+            {
+              "bind": 1,
+              "kind": 2,
+              "provider": "libc.so.2",
+              "size": 48
+            }
+          ],
+          "copy_bytes": null,
+          "kind": 2,
+          "name": "__udivsi3_i4",
+          "status": "ambiguous",
+          "weak": false
+        }
+      ],
+      "providers": [
+        "sdk-libc.so.2",
+        "mid-libffb.so.2"
+      ],
+      "relocation_types": [
+        163,
+        164,
+        165
+      ],
+      "requirements": 88,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "consumer": "mid-devg-fpga.so",
+      "counts": {
+        "ambiguous": 2,
+        "missing": 1,
+        "present": 85
+      },
+      "exceptions": [
+        {
+          "candidates": [
+            {
+              "bind": 1,
+              "kind": 2,
+              "provider": "libffb.so.2",
+              "size": 14
+            },
+            {
+              "bind": 1,
+              "kind": 2,
+              "provider": "libc.so.2",
+              "size": 14
+            }
+          ],
+          "copy_bytes": null,
+          "kind": 2,
+          "name": "__sdivsi3_i4",
+          "status": "ambiguous",
+          "weak": false
+        },
+        {
+          "candidates": [
+            {
+              "bind": 1,
+              "kind": 2,
+              "provider": "libffb.so.2",
+              "size": 48
+            },
+            {
+              "bind": 1,
+              "kind": 2,
+              "provider": "libc.so.2",
+              "size": 48
+            }
+          ],
+          "copy_bytes": null,
+          "kind": 2,
+          "name": "__udivsi3_i4",
+          "status": "ambiguous",
+          "weak": false
+        },
+        {
+          "candidates": [],
+          "copy_bytes": null,
+          "kind": 2,
+          "name": "ffb_ctx_blend_pixels",
+          "status": "missing",
+          "weak": false
+        }
+      ],
+      "providers": [
+        "sdk-libc.so.2",
+        "sdk-libffb.so.2"
+      ],
+      "relocation_types": [
+        163,
+        164,
+        165
+      ],
+      "requirements": 88,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "consumer": "mid-io-display",
+      "counts": {
+        "present": 108
+      },
+      "exceptions": [],
+      "providers": [
+        "mid-libc.so.2"
+      ],
+      "relocation_types": [
+        162,
+        164
+      ],
+      "requirements": 108,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "consumer": "mid-io-display",
+      "counts": {
+        "present": 108
+      },
+      "exceptions": [],
+      "providers": [
+        "sdk-libc.so.2"
+      ],
+      "relocation_types": [
+        162,
+        164
+      ],
+      "requirements": 108,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "consumer": "sdk-libffb.so.2",
+      "counts": {
+        "present": 3
+      },
+      "exceptions": [],
+      "providers": [
+        "mid-libc.so.2"
+      ],
+      "relocation_types": [
+        1,
+        163,
+        164,
+        165
+      ],
+      "requirements": 3,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "consumer": "sdk-libffb.so.2",
+      "counts": {
+        "present": 3
+      },
+      "exceptions": [],
+      "providers": [
+        "sdk-libc.so.2"
+      ],
+      "relocation_types": [
+        1,
+        163,
+        164,
+        165
+      ],
+      "requirements": 3,
+      "runtime_compatibility_verified": false
+    }
+  ],
+  "export_comparisons": [
+    {
+      "candidate": "sdk-libc.so.2",
+      "candidate_exports": 1704,
+      "counts": {
+        "candidate_only": 18,
+        "kind_mismatch": 1,
+        "name_kind_object_size_match": 1685,
+        "reference_only": 31
+      },
+      "reference": "mid-libc.so.2",
+      "reference_exports": 1717,
+      "runtime_compatibility_verified": false
+    },
+    {
+      "candidate": "sdk-libffb.so.2",
+      "candidate_exports": 128,
+      "counts": {
+        "name_kind_object_size_match": 128,
+        "reference_only": 17
+      },
+      "reference": "mid-libffb.so.2",
+      "reference_exports": 145,
+      "runtime_compatibility_verified": false
+    }
+  ],
+  "independent_readelf_missing_sdk_ffb_function_confirmed": true,
+  "independent_readelf_undefined_inventory_match": true,
+  "libraries": {
+    "mid-devg-fpga.so": {
+      "flags": "0x9",
+      "needed": [
+        "libffb.so.2",
+        "libc.so.2"
+      ],
+      "sha256": "fca2552bc036666d3851b99e1efb8fc0375f5b65bb91ba8f2f57bd7c7901feee",
+      "soname": "devg-fpga.so"
+    },
+    "mid-io-display": {
+      "flags": "0x9",
+      "needed": [
+        "libc.so.2"
+      ],
+      "sha256": "2be13652e127de9ab307bf0263da4d79c5b443948c84c092546948f04a0765ab",
+      "soname": null
+    },
+    "mid-libc.so.2": {
+      "flags": "0x9",
+      "needed": [],
+      "sha256": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+      "soname": "libc.so.2"
+    },
+    "mid-libffb.so.2": {
+      "flags": "0x9",
+      "needed": [
+        "libc.so.2"
+      ],
+      "sha256": "1f7e761c979adb2dba3214ca24eb46ade4f11e770f6448cf3e024f1b9ac495e9",
+      "soname": "libffb.so.2"
+    },
+    "mid-libgf.so.1": {
+      "flags": "0x9",
+      "needed": [
+        "libc.so.2"
+      ],
+      "sha256": "6434e3742f3fbe524a7a70c0dff40de8f57b8b8ae268b9ed7d97224e190c7f5b",
+      "soname": "libgf.so.1"
+    },
+    "sdk-libc.so.2": {
+      "flags": "0x9",
+      "needed": [],
+      "sha256": "843ab61e88db84d3767546c098b5d8a3bed9844302e8d0356edc9a7b761d8261",
+      "soname": "libc.so.2"
+    },
+    "sdk-libffb.so.2": {
+      "flags": "0x9",
+      "needed": [
+        "libc.so.2"
+      ],
+      "sha256": "503b715d700e491498d74a298493eb91be5d4d6df9976d6f6f3bd4af8f6ae410",
+      "soname": "libffb.so.2"
+    }
+  },
+  "previous_r02m_ci": {
+    "failed_job": "portable-sh4",
+    "failed_step": "Validate Linux host and SH4 emulation",
+    "failed_workflows": 1,
+    "job_logs_available": false,
+    "native_benchmark_host_portability": "success",
+    "success_workflows": 4
+  },
+  "python_tests": {
+    "new_tests": 13,
+    "passed": 79,
+    "total": 79
+  },
+  "scope": "offline compile SDK copy plus static direct dependency inventory; no target execution",
+  "stage": "R02N",
+  "status": "partial_upgrade_blocked_static_abi_audit_completed",
+  "upgrade": {
+    "candidate_runtime": "Sun J2RE 1.4.2_19 Linux i586",
+    "candidate_upgrade_media_sha256": "14c935151d8e6735a31e9af57e3b9d139ad085fba67019fed1e9a1823275e67e",
+    "guest_shutdown_clean": true,
+    "installer_attempts": [
+      "normal console",
+      "explicit -is:javahome with bundled JRE"
+    ],
+    "installer_result": "A suitable JVM could not be found",
+    "isolated_network_disabled": true,
+    "jdk_version": "1.5.0-b64",
+    "official_requirements": "Sun JVM; JRE 1.5 unsupported",
+    "original_vm_after_sha256_match": true,
+    "original_vm_before_and_copy_sha256_match": true,
+    "sdk_qconfig_version": "6.3.0 SP3",
+    "source": "https://www.qnx.com/developers/articles/inst_2022_1.html",
+    "upgrade_installed": false
+  }
+}

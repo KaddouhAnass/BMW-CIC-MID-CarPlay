@@ -5,7 +5,7 @@ Status: 2026-12-20. Completion is by evidence, not percentage or predicted dates
 | Gate | Status | Acceptance criterion |
 |---|---|---|
 | R01 — Offline prototype | Completed | Static sample comparison, portable converter, host tests and 90 test-frame decoder reference comparison |
-| R02 — Native SH4 benchmark | In progress (R02M bounded profiles compiled and reference ABI matched; target runtime pending) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
+| R02 — Native SH4 benchmark | In progress (R02N graphics contract checked; 6.3.2A SDK upgrade awaits compatible JVM; target runtime pending) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
 | R03 — Graphics backend | Planned | Verify layer ownership, pixel layout, camera hand-back and normal GF API operation; display a generated frame on a bench unit |
 | R04 — Wired phone transport | Planned, feasibility-dependent | Lawful protocol implementation and successful connection to a real iPhone; handle disconnects |
 | R05 — Input and audio | Planned | Verify controller input, microphone and correctly routed audio; restore original functions |
@@ -46,6 +46,8 @@ Status: 2026-12-20. Completion is by evidence, not percentage or predicted dates
 - [x] Compile and link standalone benchmark at -O0 and -O2; independently verify ELF and dynamic dependencies; publish digest evidence only.
 - [x] Verify reference libc dynamic symbol kinds, hash lookups and COPY object sizes across all eight binaries; see [R02L](docs/R02L_PROGRESS.md).
 - [x] Test reduced full-surface and digest-only memory profiles against two synthetic oracles, link ten optimized QNX SH4 variants and recheck reference imports (R02M).
+- [x] Audit direct GF/FFB/FPGA dependencies and compare SDK exports; identify the missing base-SDK FFB function (R02N).
+- [ ] Resume isolated 6.3.2A upgrade with original compatible Sun JVM, then repeat native and graphics ABI checks.
 - [ ] Evaluate the supplied 6.3.2A Core OS upgrade separately and match GF client headers with the reference 6.3.2-lineage library.
 - [ ] Verify actual target ABI, endianness, memory footprint and reproducible output on trusted synthetic media.
 - [ ] Measure actual target decode and conversion throughput on a spare bench head unit.

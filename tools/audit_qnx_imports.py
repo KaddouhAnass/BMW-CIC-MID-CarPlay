@@ -154,6 +154,11 @@ class Elf:
 def requirements(exe):
     if exe.kind!=2 or exe.interpreters!=['/usr/lib/ldqnx.so.2'] or exe.needed!=['libc.so.2']:
         raise ValueError('not the expected single-libc QNX executable')
+    return symbol_requirements(exe)
+
+
+def symbol_requirements(exe, *, shared=False):
+    """Shared relocation inventory; strict executable envelope stays in requirements()."""
     if exe.versions or any(t in exe.tags for t in (15,29)):
         raise ValueError('unsupported symbol versions or runtime search path')
     req={}
@@ -172,10 +177,12 @@ def requirements(exe):
     for i,kind in exe.relocations():
         reloc_types.add(kind)
         if kind==162: # R_SH_COPY: symbol is defined in exe but supplied by libc.
+            if shared:
+                raise ValueError('COPY relocation in shared-object contract')
             if not i or not exe.symbols[i]['defined'] or exe.symbols[i]['kind']!=1 or not exe.symbols[i]['size']:
                 raise ValueError('invalid COPY relocation')
             add(i,copy=True)
-        elif kind in (163,164): # GLOB_DAT/JMP_SLOT
+        elif kind in (163,164) or (shared and kind==1): # GLOB_DAT/JMP_SLOT; shared DIR32
             if not i:
                 raise ValueError('missing relocation symbol')
             if not exe.symbols[i]['defined']:

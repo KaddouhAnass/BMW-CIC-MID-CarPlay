@@ -1,0 +1,2037 @@
+{
+  "scope": "host x86_64 normal GCC 14.2 -O2, sanitizer -O1 ASan/UBSan leak detection disabled; no target performance inference",
+  "host_cpu": "AMD EPYC 9V74",
+  "fixture_generator": "FFmpeg 7.1.6",
+  "repeated_run_order": "alternating forward/reverse, three normal throughput repetitions per profile; one sanitizer throughput and one paced per profile; wall timing includes verification and waits",
+  "summary": [
+    {
+      "fixture": "motion",
+      "profile": "baseline",
+      "heap_bytes": {
+        "peak_requested": 4421000,
+        "reserved": 4421040,
+        "cap": 5242880,
+        "mock_surface": 1536000,
+        "scratch": 25600,
+        "live_after_shutdown": 0
+      },
+      "median_staged_present_ns": 35533939,
+      "median_wall_ns": 116505324
+    },
+    {
+      "fixture": "motion",
+      "profile": "full_ref",
+      "heap_bytes": {
+        "peak_requested": 4421000,
+        "reserved": 4421040,
+        "cap": 4718592,
+        "mock_surface": 1536000,
+        "scratch": 25600,
+        "live_after_shutdown": 0
+      },
+      "median_staged_present_ns": 37772203,
+      "median_wall_ns": 124373362
+    },
+    {
+      "fixture": "motion",
+      "profile": "full_lut",
+      "heap_bytes": {
+        "peak_requested": 4421000,
+        "reserved": 4421040,
+        "cap": 4718592,
+        "mock_surface": 1536000,
+        "scratch": 25600,
+        "live_after_shutdown": 0
+      },
+      "median_staged_present_ns": 29607129,
+      "median_wall_ns": 109917686
+    },
+    {
+      "fixture": "motion",
+      "profile": "digest_ref",
+      "heap_bytes": {
+        "peak_requested": 2885000,
+        "reserved": 2885040,
+        "cap": 3145728,
+        "mock_surface": 0,
+        "scratch": 25600,
+        "live_after_shutdown": 0
+      },
+      "median_staged_present_ns": 57395404,
+      "median_wall_ns": 107005589
+    },
+    {
+      "fixture": "motion",
+      "profile": "digest_lut",
+      "heap_bytes": {
+        "peak_requested": 2885000,
+        "reserved": 2885040,
+        "cap": 3145728,
+        "mock_surface": 0,
+        "scratch": 25600,
+        "live_after_shutdown": 0
+      },
+      "median_staged_present_ns": 52200757,
+      "median_wall_ns": 103471492
+    },
+    {
+      "fixture": "multislice",
+      "profile": "baseline",
+      "heap_bytes": {
+        "peak_requested": 4361306,
+        "reserved": 4361344,
+        "cap": 5242880,
+        "mock_surface": 1536000,
+        "scratch": 25600,
+        "live_after_shutdown": 0
+      },
+      "median_staged_present_ns": 32586349,
+      "median_wall_ns": 106236963
+    },
+    {
+      "fixture": "multislice",
+      "profile": "full_ref",
+      "heap_bytes": {
+        "peak_requested": 4361306,
+        "reserved": 4361344,
+        "cap": 4718592,
+        "mock_surface": 1536000,
+        "scratch": 25600,
+        "live_after_shutdown": 0
+      },
+      "median_staged_present_ns": 32312026,
+      "median_wall_ns": 107573647
+    },
+    {
+      "fixture": "multislice",
+      "profile": "full_lut",
+      "heap_bytes": {
+        "peak_requested": 4361306,
+        "reserved": 4361344,
+        "cap": 4718592,
+        "mock_surface": 1536000,
+        "scratch": 25600,
+        "live_after_shutdown": 0
+      },
+      "median_staged_present_ns": 26358312,
+      "median_wall_ns": 100815863
+    },
+    {
+      "fixture": "multislice",
+      "profile": "digest_ref",
+      "heap_bytes": {
+        "peak_requested": 2825306,
+        "reserved": 2825344,
+        "cap": 3145728,
+        "mock_surface": 0,
+        "scratch": 25600,
+        "live_after_shutdown": 0
+      },
+      "median_staged_present_ns": 58213418,
+      "median_wall_ns": 105218699
+    },
+    {
+      "fixture": "multislice",
+      "profile": "digest_lut",
+      "heap_bytes": {
+        "peak_requested": 2825306,
+        "reserved": 2825344,
+        "cap": 3145728,
+        "mock_surface": 0,
+        "scratch": 25600,
+        "live_after_shutdown": 0
+      },
+      "median_staged_present_ns": 55765082,
+      "median_wall_ns": 106138835
+    }
+  ],
+  "results": {
+    "normal": {
+      "runs": [
+        {
+          "fixture": "motion",
+          "profile": "baseline",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 5242880,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 33311193,
+            "drain": 21592,
+            "staged_present": 35533939,
+            "admission": 0,
+            "verify": 47626831,
+            "wait": 0,
+            "wall": 116505324
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "full_ref",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 31271865,
+            "drain": 3463,
+            "staged_present": 33746925,
+            "admission": 0,
+            "verify": 45980164,
+            "wait": 0,
+            "wall": 111013568
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "full_lut",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 32688830,
+            "drain": 4562,
+            "staged_present": 27517921,
+            "admission": 0,
+            "verify": 49184249,
+            "wait": 0,
+            "wall": 109407808
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "digest_ref",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2885000,
+            "reserved": 2885040,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 30081125,
+            "drain": 4586,
+            "staged_present": 57395404,
+            "admission": 0,
+            "verify": 19514429,
+            "wait": 0,
+            "wall": 107005589
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "digest_lut",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2885000,
+            "reserved": 2885040,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 31285307,
+            "drain": 4316,
+            "staged_present": 52200757,
+            "admission": 0,
+            "verify": 19971749,
+            "wait": 0,
+            "wall": 103471492
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "digest_lut",
+          "repetition": "2",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2885000,
+            "reserved": 2885040,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 36098984,
+            "drain": 4384,
+            "staged_present": 56817707,
+            "admission": 0,
+            "verify": 20835798,
+            "wait": 0,
+            "wall": 113766607
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "digest_ref",
+          "repetition": "2",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2885000,
+            "reserved": 2885040,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 33009447,
+            "drain": 6952,
+            "staged_present": 63057298,
+            "admission": 0,
+            "verify": 20041198,
+            "wait": 0,
+            "wall": 116127254
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "full_lut",
+          "repetition": "2",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 35671166,
+            "drain": 7438,
+            "staged_present": 29618455,
+            "admission": 0,
+            "verify": 47752648,
+            "wait": 0,
+            "wall": 113063172
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "full_ref",
+          "repetition": "2",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 40551269,
+            "drain": 5579,
+            "staged_present": 44662387,
+            "admission": 0,
+            "verify": 46484586,
+            "wait": 0,
+            "wall": 131721285
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "baseline",
+          "repetition": "2",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 5242880,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 33559801,
+            "drain": 4684,
+            "staged_present": 33783254,
+            "admission": 0,
+            "verify": 46915220,
+            "wait": 0,
+            "wall": 114275323
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "baseline",
+          "repetition": "3",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 5242880,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 36620324,
+            "drain": 5282,
+            "staged_present": 36935794,
+            "admission": 0,
+            "verify": 47848578,
+            "wait": 0,
+            "wall": 121424337
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "full_ref",
+          "repetition": "3",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 37622304,
+            "drain": 5806,
+            "staged_present": 37772203,
+            "admission": 0,
+            "verify": 48959901,
+            "wait": 0,
+            "wall": 124373362
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "full_lut",
+          "repetition": "3",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 33906128,
+            "drain": 4372,
+            "staged_present": 29607129,
+            "admission": 0,
+            "verify": 46388252,
+            "wait": 0,
+            "wall": 109917686
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "digest_ref",
+          "repetition": "3",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2885000,
+            "reserved": 2885040,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 29888490,
+            "drain": 3589,
+            "staged_present": 57228703,
+            "admission": 0,
+            "verify": 19273123,
+            "wait": 0,
+            "wall": 106404812
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "digest_lut",
+          "repetition": "3",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2885000,
+            "reserved": 2885040,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 28896286,
+            "drain": 3228,
+            "staged_present": 50177686,
+            "admission": 0,
+            "verify": 19354577,
+            "wait": 0,
+            "wall": 98441161
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "baseline",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 5242880,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 36218311,
+            "drain": 15833,
+            "staged_present": 34429267,
+            "admission": 3288,
+            "verify": 47113114,
+            "wait": 850627258,
+            "wall": 968443811
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "full_ref",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 36356971,
+            "drain": 17936,
+            "staged_present": 35940624,
+            "admission": 3956,
+            "verify": 46949278,
+            "wait": 848989974,
+            "wall": 968295178
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "full_lut",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 38124382,
+            "drain": 18577,
+            "staged_present": 29684473,
+            "admission": 4895,
+            "verify": 46811279,
+            "wait": 852807188,
+            "wall": 967475731
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "digest_ref",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2885000,
+            "reserved": 2885040,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 38778941,
+            "drain": 21645,
+            "staged_present": 62342681,
+            "admission": 3947,
+            "verify": 22319796,
+            "wait": 843567957,
+            "wall": 967194217
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "digest_lut",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2885000,
+            "reserved": 2885040,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 38108119,
+            "drain": 12860,
+            "staged_present": 54529410,
+            "admission": 3492,
+            "verify": 19885988,
+            "wait": 854854432,
+            "wall": 967424255
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "baseline",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 5242880,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 29086370,
+            "drain": 4816,
+            "staged_present": 33417421,
+            "admission": 0,
+            "verify": 48240102,
+            "wait": 0,
+            "wall": 110763875
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "full_ref",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 32382661,
+            "drain": 4524,
+            "staged_present": 33694428,
+            "admission": 0,
+            "verify": 54649337,
+            "wait": 0,
+            "wall": 120746389
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "full_lut",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 39449745,
+            "drain": 4746,
+            "staged_present": 32751138,
+            "admission": 0,
+            "verify": 50366904,
+            "wait": 0,
+            "wall": 122635186
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "digest_ref",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2825306,
+            "reserved": 2825344,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 42157070,
+            "drain": 5101,
+            "staged_present": 64473542,
+            "admission": 0,
+            "verify": 21611171,
+            "wait": 0,
+            "wall": 128261194
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "digest_lut",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2825306,
+            "reserved": 2825344,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 26941092,
+            "drain": 4421,
+            "staged_present": 53022699,
+            "admission": 0,
+            "verify": 19723415,
+            "wait": 0,
+            "wall": 99705020
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "digest_lut",
+          "repetition": "2",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2825306,
+            "reserved": 2825344,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 29652497,
+            "drain": 4854,
+            "staged_present": 55765082,
+            "admission": 0,
+            "verify": 20703067,
+            "wait": 0,
+            "wall": 106138835
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "digest_ref",
+          "repetition": "2",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2825306,
+            "reserved": 2825344,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 27109747,
+            "drain": 5701,
+            "staged_present": 58213418,
+            "admission": 0,
+            "verify": 19876745,
+            "wait": 0,
+            "wall": 105218699
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "full_lut",
+          "repetition": "2",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 27612027,
+            "drain": 4277,
+            "staged_present": 25769613,
+            "admission": 0,
+            "verify": 45475123,
+            "wait": 0,
+            "wall": 98875098
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "full_ref",
+          "repetition": "2",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 27602634,
+            "drain": 4406,
+            "staged_present": 32312026,
+            "admission": 0,
+            "verify": 47639873,
+            "wait": 0,
+            "wall": 107573647
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "baseline",
+          "repetition": "2",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 5242880,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 26267526,
+            "drain": 3344,
+            "staged_present": 31093750,
+            "admission": 0,
+            "verify": 44982904,
+            "wait": 0,
+            "wall": 102361553
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "baseline",
+          "repetition": "3",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 5242880,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 27208794,
+            "drain": 4517,
+            "staged_present": 32586349,
+            "admission": 0,
+            "verify": 46423356,
+            "wait": 0,
+            "wall": 106236963
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "full_ref",
+          "repetition": "3",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 26383692,
+            "drain": 4036,
+            "staged_present": 31582400,
+            "admission": 0,
+            "verify": 45211054,
+            "wait": 0,
+            "wall": 103193617
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "full_lut",
+          "repetition": "3",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 27768412,
+            "drain": 4250,
+            "staged_present": 26358312,
+            "admission": 0,
+            "verify": 46671912,
+            "wait": 0,
+            "wall": 100815863
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "digest_ref",
+          "repetition": "3",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2825306,
+            "reserved": 2825344,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 26567961,
+            "drain": 4036,
+            "staged_present": 56531155,
+            "admission": 0,
+            "verify": 19259455,
+            "wait": 0,
+            "wall": 102375293
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "digest_lut",
+          "repetition": "3",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2825306,
+            "reserved": 2825344,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 30077888,
+            "drain": 5698,
+            "staged_present": 57364751,
+            "admission": 0,
+            "verify": 21988729,
+            "wait": 0,
+            "wall": 109507111
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "baseline",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 5242880,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 39920364,
+            "drain": 217659,
+            "staged_present": 39779506,
+            "admission": 4027,
+            "verify": 47696700,
+            "wait": 840658969,
+            "wall": 968475383
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "full_ref",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 41266391,
+            "drain": 24538,
+            "staged_present": 37656197,
+            "admission": 4677,
+            "verify": 59021106,
+            "wait": 830184615,
+            "wall": 968297860
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "full_lut",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 68479228,
+            "drain": 121453,
+            "staged_present": 31619613,
+            "admission": 4164,
+            "verify": 49926799,
+            "wait": 817459224,
+            "wall": 967667576
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "digest_ref",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2825306,
+            "reserved": 2825344,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 34707304,
+            "drain": 70096,
+            "staged_present": 62017525,
+            "admission": 3423,
+            "verify": 19998598,
+            "wait": 851257718,
+            "wall": 968101637
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "digest_lut",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2825306,
+            "reserved": 2825344,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 39401099,
+            "drain": 98506,
+            "staged_present": 57995253,
+            "admission": 3568,
+            "verify": 20376231,
+            "wait": 850625248,
+            "wall": 968537420
+          }
+        }
+      ],
+      "decoded_frames": 1200,
+      "presented_frames": 1200,
+      "late_drops": 0,
+      "late_commits": 0
+    },
+    "sanitizer": {
+      "runs": [
+        {
+          "fixture": "motion",
+          "profile": "baseline",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 5242880,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 84586576,
+            "drain": 14129,
+            "staged_present": 62425700,
+            "admission": 0,
+            "verify": 45510648,
+            "wait": 0,
+            "wall": 192569799
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "full_ref",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 92766801,
+            "drain": 29163,
+            "staged_present": 61210615,
+            "admission": 0,
+            "verify": 46582253,
+            "wait": 0,
+            "wall": 200620669
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "full_lut",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 95284613,
+            "drain": 19375,
+            "staged_present": 85079385,
+            "admission": 0,
+            "verify": 48293808,
+            "wait": 0,
+            "wall": 228716846
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "digest_ref",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2885000,
+            "reserved": 2885040,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 82559840,
+            "drain": 15612,
+            "staged_present": 85596524,
+            "admission": 0,
+            "verify": 19047752,
+            "wait": 0,
+            "wall": 187249030
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "digest_lut",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2885000,
+            "reserved": 2885040,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 92211233,
+            "drain": 19119,
+            "staged_present": 109546442,
+            "admission": 0,
+            "verify": 20207719,
+            "wait": 0,
+            "wall": 222023202
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "baseline",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 5242880,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 94723069,
+            "drain": 33603,
+            "staged_present": 64932473,
+            "admission": 19822,
+            "verify": 47486001,
+            "wait": 761152015,
+            "wall": 968451071
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "full_ref",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 88477825,
+            "drain": 24033,
+            "staged_present": 62812314,
+            "admission": 17765,
+            "verify": 46589680,
+            "wait": 770958840,
+            "wall": 968971881
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "full_lut",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4421000,
+            "reserved": 4421040,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 91643806,
+            "drain": 27841,
+            "staged_present": 90097879,
+            "admission": 16926,
+            "verify": 45497777,
+            "wait": 742115417,
+            "wall": 969493281
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "digest_ref",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2885000,
+            "reserved": 2885040,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 89806923,
+            "drain": 25975,
+            "staged_present": 86057251,
+            "admission": 15706,
+            "verify": 19435184,
+            "wait": 773763442,
+            "wall": 969185222
+          }
+        },
+        {
+          "fixture": "motion",
+          "profile": "digest_lut",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2885000,
+            "reserved": 2885040,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 91112318,
+            "drain": 138989,
+            "staged_present": 110151368,
+            "admission": 18087,
+            "verify": 20191966,
+            "wait": 747790018,
+            "wall": 969668592
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "baseline",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 5242880,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 87173333,
+            "drain": 12667,
+            "staged_present": 64903180,
+            "admission": 0,
+            "verify": 47565898,
+            "wait": 0,
+            "wall": 199782679
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "full_ref",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 83528035,
+            "drain": 12491,
+            "staged_present": 64360900,
+            "admission": 0,
+            "verify": 48142486,
+            "wait": 0,
+            "wall": 196097302
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "full_lut",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 85380690,
+            "drain": 13033,
+            "staged_present": 84447527,
+            "admission": 0,
+            "verify": 47995342,
+            "wait": 0,
+            "wall": 217888256
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "digest_ref",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2825306,
+            "reserved": 2825344,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 91232073,
+            "drain": 12801,
+            "staged_present": 93331088,
+            "admission": 0,
+            "verify": 19859229,
+            "wait": 0,
+            "wall": 204488549
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "digest_lut",
+          "repetition": "1",
+          "mode": "throughput",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": null,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2825306,
+            "reserved": 2825344,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 89850769,
+            "drain": 11566,
+            "staged_present": 110097161,
+            "admission": 0,
+            "verify": 20097186,
+            "wait": 0,
+            "wall": 220115082
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "baseline",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 5242880,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 95767091,
+            "drain": 24920,
+            "staged_present": 70896636,
+            "admission": 23917,
+            "verify": 51991416,
+            "wait": 751162797,
+            "wall": 969955609
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "full_ref",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 89724622,
+            "drain": 149053,
+            "staged_present": 71209221,
+            "admission": 23345,
+            "verify": 48379138,
+            "wait": 759207620,
+            "wall": 968858349
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "full_lut",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "two_pixel_surfaces",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 4361306,
+            "reserved": 4361344,
+            "cap": 4718592,
+            "mock_surface": 1536000,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 87751119,
+            "drain": 26257,
+            "staged_present": 86383114,
+            "admission": 22813,
+            "verify": 47588652,
+            "wait": 747982497,
+            "wall": 969820934
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "digest_ref",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 0,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "reference",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2825306,
+            "reserved": 2825344,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 91635964,
+            "drain": 104240,
+            "staged_present": 93196200,
+            "admission": 20984,
+            "verify": 21390354,
+            "wait": 763171665,
+            "wall": 969672447
+          }
+        },
+        {
+          "fixture": "multislice",
+          "profile": "digest_lut",
+          "repetition": "paced",
+          "mode": "paced",
+          "decoded_frames": 30,
+          "presented": 30,
+          "late_drops": 0,
+          "late_commits": 1,
+          "clock_resolution_ns": 1,
+          "sink": "digest_only",
+          "converter": "lut",
+          "band_rows": 16,
+          "heap_bytes": {
+            "peak_requested": 2825306,
+            "reserved": 2825344,
+            "cap": 3145728,
+            "mock_surface": 0,
+            "scratch": 25600,
+            "live_after_shutdown": 0
+          },
+          "timing_ns": {
+            "decode": 90120755,
+            "drain": 27353,
+            "staged_present": 107469196,
+            "admission": 21876,
+            "verify": 20085655,
+            "wait": 751825550,
+            "wall": 969622711
+          }
+        }
+      ],
+      "decoded_frames": 600,
+      "presented_frames": 600,
+      "late_drops": 0,
+      "late_commits": 1
+    }
+  },
+  "upstream_compiler_warnings": "GCC warns about potentially uninitialized picture-order-count values in pinned decoder. Synthetic runs pass; arbitrary input safety unvalidated.",
+  "python_static_tests_passed": 66,
+  "presenter_and_playback_regression_both_converters": true,
+  "legacy_r02g_regression": {
+    "passed": true,
+    "multislice_paced_presented": 19,
+    "multislice_paced_late_drops": 11,
+    "multislice_paced_late_commits": 1,
+    "multislice_paced_max_lateness_ms": 253,
+    "scope": "separate regression run, not the profile comparison"
+  }
+}

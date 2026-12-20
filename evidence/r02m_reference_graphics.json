@@ -1,0 +1,50 @@
+{
+  "scope": "reference boot image, static inventory only; no hardware programming, graphics calls, physical board attestation or performance measurements",
+  "reference_libc_embedded_version": "632-1539",
+  "sdk_libc_embedded_version": "6.3.0SP2",
+  "reference_gf_embedded_version": "632-1862",
+  "reference_io_display_embedded_version": "630SP2-1517",
+  "reference_fpga_driver_embedded_qnx_version": "632",
+  "reference_fpga_driver_embedded_gcc_version": "3.4.4",
+  "driver": {
+    "sha256": "fca2552bc036666d3851b99e1efb8fc0375f5b65bb91ba8f2f57bd7c7901feee",
+    "flags": "0x9",
+    "soname": "devg-fpga.so",
+    "needed": [
+      "libffb.so.2",
+      "libc.so.2"
+    ],
+    "selected_hash_reachable_functions": {
+      "devg_get_corefuncs": true,
+      "devg_get_contextfuncs": true,
+      "devg_get_memfuncs": true,
+      "devg_get_modefuncs": true,
+      "fpga_core_blit1": true,
+      "fpga_core_blit2": true,
+      "fpga_blitter_copy": true,
+      "fpga_blitter_blend": true,
+      "fpga_blitter_fill": true
+    }
+  },
+  "io_display": {
+    "sha256": "2be13652e127de9ab307bf0263da4d79c5b443948c84c092546948f04a0765ab",
+    "needed": [
+      "libc.so.2"
+    ]
+  },
+  "reference_narrow_display_config_sha256": "a1ac6c636b36d37e17e16d5cb653c95640a0a5334b0c90061d76099fc46cbfa2",
+  "reference_display_mode": {
+    "format": "ARGB1555",
+    "refresh_hz": 60,
+    "blitter_config": 1,
+    "configured_video_layers": 3
+  },
+  "core_os_upgrade_in_supplied_iso": {
+    "filename": "NTOCORE_6_3_2A_20062751738_.BIN",
+    "size": 20550424,
+    "sha256": "14c935151d8e6735a31e9af57e3b9d139ad085fba67019fed1e9a1823275e67e",
+    "installed": false
+  },
+  "graphics_tdk_headers_matching_exact_reference": false,
+  "real_hardware_acceleration_verified": false
+}

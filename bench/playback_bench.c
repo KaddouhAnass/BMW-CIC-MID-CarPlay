@@ -1,5 +1,6 @@
 /* Native-lab READY source, NOT a flash image. Only an embedded synthetic
- * stream can be decoded. Two RAM mock surfaces, no device/GF or vehicle I/O.
+ * stream can be decoded. Two RAM mock surfaces by default; optional
+ * digest-only sink retains no pixels. No device/GF or vehicle I/O.
  * Throughput isolates decode/drain/staged conversion/hash timing; paced
  * uses actual POSIX monotonic clock and bounded waits with R02F scheduler. */
 #define _POSIX_C_SOURCE 200112L
@@ -28,7 +29,13 @@ typedef char size32[(sizeof(size_t)==4)?1:-1];
 #define H 480u
 #define N (W*H)
 #define PACKED (N*2u)
-#define BAND 16u
+#ifndef MID_BENCH_BAND
+#define MID_BENCH_BAND 16u
+#endif
+#if MID_BENCH_BAND < 2 || MID_BENCH_BAND > 480 || (MID_BENCH_BAND & 1)
+#error MID_BENCH_BAND must be even and between 2 and 480
+#endif
+#define BAND MID_BENCH_BAND
 #define FRAMES 30u
 #define NS_PER_MS UINT64_C(1000000)
 #define MAX_INPUT (8u*1024u*1024u)
@@ -36,12 +43,22 @@ extern const uint8_t r02g_fixture[];
 extern const size_t r02g_fixture_len;
 extern const uint32_t r02g_yuv_fnv[FRAMES],r02g_packed_fnv[FRAMES];
 extern const char r02g_fixture_name[];
+#ifdef MID_BENCH_DIGEST_ONLY
+#include "../src/mid_digest_sink.h"
+#define MOCK_SURFACE_BYTES 0u
+#else
+#define MOCK_SURFACE_BYTES (2u*PACKED)
 struct mock {
     uint8_t *front,*stage;
     unsigned owned,next,commits;
 };
+#endif
 struct bench {
+#ifdef MID_BENCH_DIGEST_ONLY
+    struct mid_digest_sink m;
+#else
     struct mock m;
+#endif
     struct mid_presenter presenter;
     struct mid_playback playback;
     uint8_t *scratch;
@@ -65,6 +82,7 @@ static int elapsed(uint64_t start,uint64_t *sum)
     if(d>UINT64_MAX-*sum)return -1;
     *sum+=d;return 0;
 }
+#ifndef MID_BENCH_DIGEST_ONLY
 static int begin(void *ctx,unsigned w,unsigned h)
 {
     struct mock *m=ctx;
@@ -91,6 +109,17 @@ static int abort_frame(void *ctx)
     m->owned=0;return 0;
 }
 static const struct mid_surface_ops ops={begin,write_rows,commit,abort_frame,0};
+#else
+#define ops mid_digest_ops
+#endif
+static uint32_t visible_hash(void)
+{
+#ifdef MID_BENCH_DIGEST_ONLY
+    return b.m.front_digest;
+#else
+    return hash32(b.m.front,PACKED);
+#endif
+}
 static int present(u8 *p)
 {
     uint64_t start,pts=(uint64_t)b.frames*1000u/30u;
@@ -123,7 +152,7 @@ static int present(u8 *p)
     else return 47;
     if(b.m.owned||b.m.commits!=b.presented||b.presenter.blocked)return 48;
     if(mid_posix_now_ns(&start))return 49;
-    h=hash32(b.m.front,PACKED);
+    h=visible_hash();
     if(elapsed(start,&b.hash_ns)||h!=b.front_hash)return 50;
     b.frames++;
     return 0;
@@ -160,9 +189,25 @@ static int report(uint64_t resolution)
     if(b.paced)printf("SCHEDULE early_retries=%llu late_commits=%llu max_commit_lateness_ms=%llu\n",
         (unsigned long long)b.playback.stats.early,(unsigned long long)b.playback.stats.late_commits,
         (unsigned long long)b.playback.stats.max_commit_lateness_ms);
+    printf("PROFILE sink=%s converter=%s band_rows=%u\n",
+#ifdef MID_BENCH_DIGEST_ONLY
+        "digest_only",
+#else
+        "two_pixel_surfaces",
+#endif
+#ifdef MID_BAND_FAST
+        "lut",
+#else
+        "reference",
+#endif
+        BAND);
     printf("HEAP peak_requested_bytes=%lu reserved_extent_bytes=%lu cap_bytes=%lu surfaces_bytes=%u scratch_bytes=%u live_after_shutdown=%lu\n",
-        (unsigned long)a.peak_live,(unsigned long)a.reserved,(unsigned long)a.capacity,2u*PACKED,W*2u*BAND,(unsigned long)a.live);
+        (unsigned long)a.peak_live,(unsigned long)a.reserved,(unsigned long)a.capacity,MOCK_SURFACE_BYTES,W*2u*BAND,(unsigned long)a.live);
+#ifdef MID_BENCH_DIGEST_ONLY
+    puts("PASS: every decoded YUV and committed band digest matched fixture oracle; no retained pixels or graphics operations");
+#else
     puts("PASS: every decoded YUV and visible-front FNV matched the embedded fixture oracle; no actual graphics operations");
+#endif
     return 0;
 }
 int main(int argc,char **argv)
@@ -179,9 +224,14 @@ int main(int argc,char **argv)
     if(!r02g_fixture_len||r02g_fixture_len>MAX_INPUT)return 11;
     if(clock_getres(CLOCK_MONOTONIC,&res)||mid_timespec_ns(&res,&resolution)||!resolution)return 10;
     b.scratch=r02e_alloc(W*2u*BAND);bytes=r02e_alloc(r02g_fixture_len+64);
+#ifdef MID_BENCH_DIGEST_ONLY
+    if(!b.scratch||!bytes||mid_digest_init(&b.m,W,H,0xa5)){rc=12;goto cleanup;}
+    b.front_hash=visible_hash();
+#else
     b.m.front=r02e_alloc(PACKED);b.m.stage=r02e_alloc(PACKED);
     if(!b.scratch||!bytes||!b.m.front||!b.m.stage){rc=12;goto cleanup;}
-    memset(b.m.front,0xa5,PACKED);b.front_hash=hash32(b.m.front,PACKED);
+    memset(b.m.front,0xa5,PACKED);b.front_hash=visible_hash();
+#endif
     memcpy(bytes,r02g_fixture,r02g_fixture_len);memset(bytes+r02g_fixture_len,0,64);
     if(mid_presenter_init(&b.presenter,&ops,&b.m)||
        mid_playback_init(&b.playback,&b.presenter,mid_posix_clock_ms,0,12)){rc=19;goto cleanup;}
@@ -216,7 +266,10 @@ int main(int argc,char **argv)
        b.playback.stats.timed_attempts!=b.presented)))rc=18;
 cleanup:
     if(initialized)h264bsdShutdown(&decoder);
-    r02e_free(bytes);r02e_free(b.scratch);r02e_free(b.m.front);r02e_free(b.m.stage);
+    r02e_free(bytes);r02e_free(b.scratch);
+#ifndef MID_BENCH_DIGEST_ONLY
+    r02e_free(b.m.front);r02e_free(b.m.stage);
+#endif
     if(rc){fprintf(stderr,"FAIL: playback benchmark exit=%d frames=%u\n",rc,b.frames);return rc;}
     return report(resolution);
 }

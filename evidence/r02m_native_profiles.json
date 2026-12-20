@@ -1,0 +1,157 @@
+{
+  "sdk": "original QNX Momentics 6.3.0 SP3, GCC 3.3.5, gcc_ntoshle -m4 -O2",
+  "scope": "compile-only, no QNX target execution",
+  "guest_input_files_verified": 122,
+  "fixtures": {
+    "motion": {
+      "schema": 1,
+      "fixture": "motion",
+      "width": 800,
+      "height": 480,
+      "fps": 30,
+      "frames": 30,
+      "stream_bytes": 160836,
+      "stream_sha256": "309b4a0ad2eb2e20eb37fa267aedf07eb9175cbd91de0816e5d819913e096aa5",
+      "reference_yuv_sha256": "0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af",
+      "reference_packed_sha256": "e64203a6233850647c78fe5d3381f13bcdcd2c6d798ecaee40e64f8af87b7fa9",
+      "source_sha256": "7c0178b01fbdef4c3dbe59b8cc259faa34fcde00e2b6acf20890b9b603125072"
+    },
+    "multislice": {
+      "schema": 1,
+      "fixture": "multislice",
+      "width": 800,
+      "height": 480,
+      "fps": 30,
+      "frames": 30,
+      "stream_bytes": 100190,
+      "stream_sha256": "bec28a4a5131b19b40c9abb90b6df116372e8e17691c918c9a18c24e26c31f47",
+      "reference_yuv_sha256": "960289beab5ba9159ba5c7a876dda9e595f963381210e531029551492f5100e2",
+      "reference_packed_sha256": "97cf0d2e162e1928799b1112f8f369e6fb32b88330484c6b7fe2026f33a48ee2",
+      "source_sha256": "7f6195c41196c3f7e10dfddc9b54135e02da1289bc93f22d0fa9900d9960273e"
+    }
+  },
+  "artifacts": [
+    {
+      "artifact": "motion/baseline",
+      "sha256": "64d610e1c3e95a089ebca0b4e30fcc8d1ace0095671106f8758484c546ac32e4",
+      "bytes": 292402,
+      "flags": "0x9",
+      "pt_load_mem_bytes": 5513788,
+      "pt_load_zero_fill_bytes": 5250836,
+      "reference_libc_requirements": 16,
+      "all_reference_symbols_matched": true,
+      "all_sdk_symbols_matched": true,
+      "runtime_verified": false
+    },
+    {
+      "artifact": "motion/full_ref",
+      "sha256": "7ee8b299c16e65118ba4f7b607361348f39d652eb6567c12b468928479fb55a4",
+      "bytes": 292402,
+      "flags": "0x9",
+      "pt_load_mem_bytes": 4989500,
+      "pt_load_zero_fill_bytes": 4726548,
+      "reference_libc_requirements": 16,
+      "all_reference_symbols_matched": true,
+      "all_sdk_symbols_matched": true,
+      "runtime_verified": false
+    },
+    {
+      "artifact": "motion/full_lut",
+      "sha256": "bed3091189f439682770fb0abf71b5020e83226d6ab191f932d289f9e605af0c",
+      "bytes": 292386,
+      "flags": "0x9",
+      "pt_load_mem_bytes": 4989484,
+      "pt_load_zero_fill_bytes": 4726540,
+      "reference_libc_requirements": 16,
+      "all_reference_symbols_matched": true,
+      "all_sdk_symbols_matched": true,
+      "runtime_verified": false
+    },
+    {
+      "artifact": "motion/digest_ref",
+      "sha256": "79f2724ead2bf2f19d422c1b98a263c2199567e6c3053ad1325a78daaaac0c5d",
+      "bytes": 291891,
+      "flags": "0x9",
+      "pt_load_mem_bytes": 3416228,
+      "pt_load_zero_fill_bytes": 3153688,
+      "reference_libc_requirements": 16,
+      "all_reference_symbols_matched": true,
+      "all_sdk_symbols_matched": true,
+      "runtime_verified": false
+    },
+    {
+      "artifact": "motion/digest_lut",
+      "sha256": "542d3e8c6315d8b8055ddb5d80c6ffe6bb62b1626e6fb6faf7042f5291bad097",
+      "bytes": 291891,
+      "flags": "0x9",
+      "pt_load_mem_bytes": 3416228,
+      "pt_load_zero_fill_bytes": 3153696,
+      "reference_libc_requirements": 16,
+      "all_reference_symbols_matched": true,
+      "all_sdk_symbols_matched": true,
+      "runtime_verified": false
+    },
+    {
+      "artifact": "multislice/baseline",
+      "sha256": "2a02c7c812b197088c777c3b106039d2bfea1489f60b07318c43f3050d1c16fe",
+      "bytes": 231762,
+      "flags": "0x9",
+      "pt_load_mem_bytes": 5453148,
+      "pt_load_zero_fill_bytes": 5250836,
+      "reference_libc_requirements": 16,
+      "all_reference_symbols_matched": true,
+      "all_sdk_symbols_matched": true,
+      "runtime_verified": false
+    },
+    {
+      "artifact": "multislice/full_ref",
+      "sha256": "68e597a3e9433f2b08d7fab92b83e4b42834b45f6b1eae79367e0db1fbe3aac5",
+      "bytes": 231762,
+      "flags": "0x9",
+      "pt_load_mem_bytes": 4928860,
+      "pt_load_zero_fill_bytes": 4726548,
+      "reference_libc_requirements": 16,
+      "all_reference_symbols_matched": true,
+      "all_sdk_symbols_matched": true,
+      "runtime_verified": false
+    },
+    {
+      "artifact": "multislice/full_lut",
+      "sha256": "ff272fe0483d6e180a4c21f61737a86d021b65abc9aa0a7458542fb1da8cea8e",
+      "bytes": 231746,
+      "flags": "0x9",
+      "pt_load_mem_bytes": 4928844,
+      "pt_load_zero_fill_bytes": 4726540,
+      "reference_libc_requirements": 16,
+      "all_reference_symbols_matched": true,
+      "all_sdk_symbols_matched": true,
+      "runtime_verified": false
+    },
+    {
+      "artifact": "multislice/digest_ref",
+      "sha256": "1a8a2db3e232c2795e3e744bcb2ff5c01c0db79b175c90465cf872079c004832",
+      "bytes": 231251,
+      "flags": "0x9",
+      "pt_load_mem_bytes": 3355588,
+      "pt_load_zero_fill_bytes": 3153688,
+      "reference_libc_requirements": 16,
+      "all_reference_symbols_matched": true,
+      "all_sdk_symbols_matched": true,
+      "runtime_verified": false
+    },
+    {
+      "artifact": "multislice/digest_lut",
+      "sha256": "51e7a67ac371636b170ff2fbd951dcdd629aa323f419db4f6afe2b8145cbe4d8",
+      "bytes": 231251,
+      "flags": "0x9",
+      "pt_load_mem_bytes": 3355588,
+      "pt_load_zero_fill_bytes": 3153696,
+      "reference_libc_requirements": 16,
+      "all_reference_symbols_matched": true,
+      "all_sdk_symbols_matched": true,
+      "runtime_verified": false
+    }
+  ],
+  "reference_libc_sha256": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+  "target_execution": false
+}

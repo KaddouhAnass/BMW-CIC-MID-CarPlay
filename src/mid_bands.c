@@ -1,5 +1,11 @@
 #include "mid_bands.h"
 #include "mid_validate.h"
+#ifdef MID_BAND_FAST
+#include "mid_frame_fast.h"
+#define BAND_CONVERTER mid_yuv420_to_argb1555_fast
+#else
+#define BAND_CONVERTER mid_yuv420_to_argb1555
+#endif
 
 int mid_validate_bands(struct mid_plane y, struct mid_plane u,
     struct mid_plane v, unsigned width, unsigned height,
@@ -32,7 +38,7 @@ int mid_render_bands(struct mid_plane y, struct mid_plane u,
         struct mid_plane a={y.data+yo,y.len-yo,y.pitch};
         struct mid_plane b={u.data+uo,u.len-uo,u.pitch};
         struct mid_plane c={v.data+vo,v.len-vo,v.pitch};
-        if (mid_yuv420_to_argb1555(a,b,c,scratch,scratch_len,pitch,
+        if (BAND_CONVERTER(a,b,c,scratch,scratch_len,pitch,
             width,(unsigned)rows,matrix)) return MID_BAND_INVALID;
         if (sink(context,(unsigned)row,(unsigned)rows,scratch,pitch))
             return MID_BAND_SINK_FAILED;

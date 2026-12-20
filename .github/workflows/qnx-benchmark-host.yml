@@ -6,6 +6,9 @@ name: Native benchmark host portability checks
     paths:
       - '.github/workflows/qnx-benchmark-host.yml'
       - 'run_r02g_host_bench.sh'
+      - 'run_r02m_profiles.sh'
+      - 'build_qnx_r02m_profiles_guest.sh'
+      - 'tests/test_mid_digest_sink.c'
       - 'prepare_r02g_fixture.sh'
       - 'build_qnx_playback_bench.sh'
       - 'bench/playback_bench.c'
@@ -27,6 +30,9 @@ name: Native benchmark host portability checks
     paths:
       - '.github/workflows/qnx-benchmark-host.yml'
       - 'run_r02g_host_bench.sh'
+      - 'run_r02m_profiles.sh'
+      - 'build_qnx_r02m_profiles_guest.sh'
+      - 'tests/test_mid_digest_sink.c'
       - 'prepare_r02g_fixture.sh'
       - 'build_qnx_playback_bench.sh'
       - 'bench/playback_bench.c'
@@ -68,6 +74,8 @@ jobs:
       - name: Static and host recipe checks
         run: |
           sh -n build_qnx_playback_bench.sh
+          sh -n build_qnx_r02m_profiles_guest.sh
+          bash -n run_r02m_profiles.sh
           python3 -B tests/test_qnx_sdk_layout.py
           python3 -B tests/test_legacy_linux_runtime.py
           python3 -B tests/test_legacy_i386_emulator.py
@@ -85,4 +93,14 @@ jobs:
             R02G_I386=1 bash run_r02g_host_bench.sh "$GITHUB_WORKSPACE/upstream-h264bsd"
           else
             R02G_I386=1 R02G_I386_EMULATE=1 bash run_r02g_host_bench.sh "$GITHUB_WORKSPACE/upstream-h264bsd"
+          fi
+      - name: R02M bounded profiles 64-bit sanitizer
+        run: R02M_SANITIZE=1 R02M_REPEATS=1 bash run_r02m_profiles.sh "$GITHUB_WORKSPACE/upstream-h264bsd"
+      - name: R02M bounded profiles 32-bit Linux ABI (not QNX)
+        shell: bash
+        run: |
+          if python3 -B -c 'from tools.probe_qnx_host import probe_i386; import sys; r=probe_i386(); print(r); sys.exit(r["status"]!="pass")'; then
+            R02M_I386=1 R02M_REPEATS=1 bash run_r02m_profiles.sh "$GITHUB_WORKSPACE/upstream-h264bsd"
+          else
+            R02M_I386=1 R02M_I386_EMULATE=1 R02M_REPEATS=1 bash run_r02m_profiles.sh "$GITHUB_WORKSPACE/upstream-h264bsd"
           fi

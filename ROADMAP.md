@@ -1,11 +1,11 @@
 # Roadmap
 
-Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates.
+Status: 2026-12-20. Completion is by evidence, not percentage or predicted dates.
 
 | Gate | Status | Acceptance criterion |
 |---|---|---|
 | R01 — Offline prototype | Completed | Static sample comparison, portable converter, host tests and 90 test-frame decoder reference comparison |
-| R02 — Native SH4 benchmark | In progress (R02K native QNX benchmark compiled and statically verified; target runtime pending) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
+| R02 — Native SH4 benchmark | In progress (R02L native symbol/relocation contract matches reference boot libc; target runtime pending) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
 | R03 — Graphics backend | Planned | Verify layer ownership, pixel layout, camera hand-back and normal GF API operation; display a generated frame on a bench unit |
 | R04 — Wired phone transport | Planned, feasibility-dependent | Lawful protocol implementation and successful connection to a real iPhone; handle disconnects |
 | R05 — Input and audio | Planned | Verify controller input, microphone and correctly routed audio; restore original functions |
@@ -44,7 +44,8 @@ Status: 2026-12-19. Completion is by evidence, not percentage or predicted dates
 - [ ] Capture read-only identification and UIF for the intended unit; redact VIN and other identifiers in public logs.
 - [x] Establish isolated toolchain and toolchain provenance (R02J/R02K).
 - [x] Compile and link standalone benchmark at -O0 and -O2; independently verify ELF and dynamic dependencies; publish digest evidence only.
-- [ ] Verify target ABI, endianness, memory footprint and reproducible output on trusted synthetic media.
+- [x] Verify reference libc dynamic symbol kinds, hash lookups and COPY object sizes across all eight binaries; see [R02L](docs/R02L_PROGRESS.md).
+- [ ] Verify actual target ABI, endianness, memory footprint and reproducible output on trusted synthetic media.
 - [ ] Measure actual target decode and conversion throughput on a spare bench head unit.
 - [ ] Publish benchmark conditions, failure cases and conclusions, including any negative results.
 

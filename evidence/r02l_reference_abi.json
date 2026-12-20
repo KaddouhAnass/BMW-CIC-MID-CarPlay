@@ -1,0 +1,356 @@
+{
+  "scope": "static reference firmware ABI audit; no execution, no car access, no flash",
+  "reference_filename": "9283251A.0pb",
+  "reference_build": "B1107-501-1123L Build 27 rev 66473 (R01)",
+  "firmware_sha256": "3841339655f1f5339715effa6fae8cf8f0dd1d0e3a3865ad853bddd74ce15c3a",
+  "boot_ifs_sha256": "7a0e2666971ad096d5a14896f68bb436c9428350afdecd2eb4ab7d81575d2e3d",
+  "boot_uncompressed_sha256": "1b8d28c89f7e26aeaa643d5d999fcb70a8928487533d72e5a33de579fe9b5364",
+  "extraction": "original QNX Momentics dumpifs -u and basename extraction; cross-checked extracted file against uncompressed listed offsets; R01 GF digest matched",
+  "loader_symlink": "/usr/lib/ldqnx.so.2 -> /proc/boot/libc.so.2",
+  "mid_libc": {
+    "sha256": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+    "bytes": 421888,
+    "elf_flags": "0x9",
+    "soname": "libc.so.2",
+    "dt_needed": [],
+    "symbol_version_tags": false
+  },
+  "sdk_libc": {
+    "sha256": "843ab61e88db84d3767546c098b5d8a3bed9844302e8d0356edc9a7b761d8261",
+    "bytes": 520431,
+    "elf_flags": "0x9",
+    "soname": "libc.so.2",
+    "symbol_version_tags": false
+  },
+  "artifacts": [
+    {
+      "artifact": "O0/playback_bench",
+      "sha256": "6fa917acbc3a342283d61a3a856f2161dbe6d099950ed1a1bb02b459c306315e",
+      "elf_flags": "0x9",
+      "requirements": 16,
+      "all_matched_mid": true,
+      "all_matched_sdk": true,
+      "readelf_cross_check": true,
+      "relocations": [
+        162,
+        164
+      ],
+      "copy_objects": [
+        {
+          "name": "_Stderr",
+          "executable_bytes": 80,
+          "mid_provider_bytes": [
+            80
+          ]
+        },
+        {
+          "name": "errno",
+          "executable_bytes": 4,
+          "mid_provider_bytes": [
+            4
+          ]
+        }
+      ],
+      "needed_names": [
+        "_Stderr",
+        "__get_errno_ptr",
+        "_init_libc",
+        "atexit",
+        "clock_getres",
+        "clock_gettime",
+        "errno",
+        "exit",
+        "fprintf",
+        "fputs",
+        "memcpy",
+        "memset",
+        "nanosleep",
+        "printf",
+        "puts",
+        "strcmp"
+      ],
+      "pt_load_mem_bytes": 5567196,
+      "pt_load_zero_fill_bytes": 5250836
+    },
+    {
+      "artifact": "O0/playback_mock_test",
+      "sha256": "c10f8a9a7056d683e451d108c2948bc33e4176385e7e86724ecb97e073ad90cf",
+      "elf_flags": "0x8",
+      "requirements": 7,
+      "all_matched_mid": true,
+      "all_matched_sdk": true,
+      "readelf_cross_check": true,
+      "relocations": [
+        162,
+        164
+      ],
+      "copy_objects": [
+        {
+          "name": "errno",
+          "executable_bytes": 4,
+          "mid_provider_bytes": [
+            4
+          ]
+        }
+      ],
+      "needed_names": [
+        "__assert",
+        "_init_libc",
+        "atexit",
+        "errno",
+        "exit",
+        "memset",
+        "puts"
+      ],
+      "pt_load_mem_bytes": 11248,
+      "pt_load_zero_fill_bytes": 44
+    },
+    {
+      "artifact": "O0/posix_clock_test",
+      "sha256": "cb6786ddb55f308be4894d1f0248aa8ddd95a18771c69b47c9549440bf626578",
+      "elf_flags": "0x9",
+      "requirements": 9,
+      "all_matched_mid": true,
+      "all_matched_sdk": true,
+      "readelf_cross_check": true,
+      "relocations": [
+        162,
+        164
+      ],
+      "copy_objects": [
+        {
+          "name": "errno",
+          "executable_bytes": 4,
+          "mid_provider_bytes": [
+            4
+          ]
+        }
+      ],
+      "needed_names": [
+        "__assert",
+        "__get_errno_ptr",
+        "_init_libc",
+        "atexit",
+        "clock_gettime",
+        "errno",
+        "exit",
+        "nanosleep",
+        "puts"
+      ],
+      "pt_load_mem_bytes": 5764,
+      "pt_load_zero_fill_bytes": 4
+    },
+    {
+      "artifact": "O0/qnx_abi_smoke",
+      "sha256": "c33d522e7965cab26cfd82981ecae9e25caef8d3f4ad1f9f6290964a9748ecb0",
+      "elf_flags": "0x8",
+      "requirements": 6,
+      "all_matched_mid": true,
+      "all_matched_sdk": true,
+      "readelf_cross_check": true,
+      "relocations": [
+        162,
+        164
+      ],
+      "copy_objects": [
+        {
+          "name": "errno",
+          "executable_bytes": 4,
+          "mid_provider_bytes": [
+            4
+          ]
+        }
+      ],
+      "needed_names": [
+        "_init_libc",
+        "atexit",
+        "clock_gettime",
+        "errno",
+        "exit",
+        "puts"
+      ],
+      "pt_load_mem_bytes": 1752,
+      "pt_load_zero_fill_bytes": 4
+    },
+    {
+      "artifact": "O2/playback_bench",
+      "sha256": "c2b63eab8ba865b5499ab220369a16735d4aaa492caba7523ff8dd45591b67c9",
+      "elf_flags": "0x9",
+      "requirements": 16,
+      "all_matched_mid": true,
+      "all_matched_sdk": true,
+      "readelf_cross_check": true,
+      "relocations": [
+        162,
+        164
+      ],
+      "copy_objects": [
+        {
+          "name": "_Stderr",
+          "executable_bytes": 80,
+          "mid_provider_bytes": [
+            80
+          ]
+        },
+        {
+          "name": "errno",
+          "executable_bytes": 4,
+          "mid_provider_bytes": [
+            4
+          ]
+        }
+      ],
+      "needed_names": [
+        "_Stderr",
+        "__get_errno_ptr",
+        "_init_libc",
+        "atexit",
+        "clock_getres",
+        "clock_gettime",
+        "errno",
+        "exit",
+        "fprintf",
+        "fwrite",
+        "memcpy",
+        "memset",
+        "nanosleep",
+        "printf",
+        "puts",
+        "strcmp"
+      ],
+      "pt_load_mem_bytes": 5511452,
+      "pt_load_zero_fill_bytes": 5250836
+    },
+    {
+      "artifact": "O2/playback_mock_test",
+      "sha256": "d5f6020d4e41ba79811193f155606fa52c796e6f37947a9a6c04a578b97bf839",
+      "elf_flags": "0x8",
+      "requirements": 7,
+      "all_matched_mid": true,
+      "all_matched_sdk": true,
+      "readelf_cross_check": true,
+      "relocations": [
+        162,
+        164
+      ],
+      "copy_objects": [
+        {
+          "name": "errno",
+          "executable_bytes": 4,
+          "mid_provider_bytes": [
+            4
+          ]
+        }
+      ],
+      "needed_names": [
+        "__assert",
+        "_init_libc",
+        "atexit",
+        "errno",
+        "exit",
+        "memset",
+        "puts"
+      ],
+      "pt_load_mem_bytes": 10224,
+      "pt_load_zero_fill_bytes": 44
+    },
+    {
+      "artifact": "O2/posix_clock_test",
+      "sha256": "1a775d4e068354087f301520a047034f31b0c1fddc6b93bb17d3f9c16002cf5a",
+      "elf_flags": "0x9",
+      "requirements": 9,
+      "all_matched_mid": true,
+      "all_matched_sdk": true,
+      "readelf_cross_check": true,
+      "relocations": [
+        162,
+        164
+      ],
+      "copy_objects": [
+        {
+          "name": "errno",
+          "executable_bytes": 4,
+          "mid_provider_bytes": [
+            4
+          ]
+        }
+      ],
+      "needed_names": [
+        "__assert",
+        "__get_errno_ptr",
+        "_init_libc",
+        "atexit",
+        "clock_gettime",
+        "errno",
+        "exit",
+        "nanosleep",
+        "puts"
+      ],
+      "pt_load_mem_bytes": 5636,
+      "pt_load_zero_fill_bytes": 4
+    },
+    {
+      "artifact": "O2/qnx_abi_smoke",
+      "sha256": "42dc6438c168a7fb8b483c1ed003b112808db870b7f0fb3482f1607d5cc5c0b4",
+      "elf_flags": "0x8",
+      "requirements": 6,
+      "all_matched_mid": true,
+      "all_matched_sdk": true,
+      "readelf_cross_check": true,
+      "relocations": [
+        162,
+        164
+      ],
+      "copy_objects": [
+        {
+          "name": "errno",
+          "executable_bytes": 4,
+          "mid_provider_bytes": [
+            4
+          ]
+        }
+      ],
+      "needed_names": [
+        "_init_libc",
+        "atexit",
+        "clock_gettime",
+        "errno",
+        "exit",
+        "puts"
+      ],
+      "pt_load_mem_bytes": 1752,
+      "pt_load_zero_fill_bytes": 4
+    }
+  ],
+  "libgf": {
+    "sha256": "6434e3742f3fbe524a7a70c0dff40de8f57b8b8ae268b9ed7d97224e190c7f5b",
+    "matches_r01": true,
+    "soname": "libgf.so.1",
+    "elf_flags": "0x9",
+    "dt_needed": [
+      "libc.so.2"
+    ],
+    "selected_callable_exports": {
+      "gf_dev_attach": true,
+      "gf_display_query": true,
+      "gf_layer_query": true,
+      "gf_layer_choose_format": true,
+      "gf_surface_create": true,
+      "gf_surface_get_info": true,
+      "gf_draw_blit2": true,
+      "gf_draw_finish": true,
+      "gf_display_wait_vsync": true,
+      "gf_layer_update": true,
+      "gf_layer_query_state": true,
+      "gf_layer_detach": true
+    },
+    "matching_gf_headers_and_signatures_verified": false,
+    "hardware_acceleration_verified": false
+  },
+  "target_runtime_verified": false,
+  "actual_vehicle_firmware_verified": false,
+  "native_binary_count": 8,
+  "static_symbol_matches": 76,
+  "python_static_tests_passed": 66,
+  "distinct_required_symbol_names": 18
+}

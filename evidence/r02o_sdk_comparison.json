@@ -1,0 +1,492 @@
+{
+  "date": "2026-12-20",
+  "graphics": {
+    "consumers": {
+      "mid-devg-fpga.so+reference-ffb": {
+        "counts": {
+          "ambiguous": 3,
+          "present": 85
+        },
+        "unresolved": [
+          {
+            "name": "__fpscr_values",
+            "status": "ambiguous"
+          },
+          {
+            "name": "__sdivsi3_i4",
+            "status": "ambiguous"
+          },
+          {
+            "name": "__udivsi3_i4",
+            "status": "ambiguous"
+          }
+        ]
+      },
+      "mid-devg-fpga.so+sdk-ffb": {
+        "counts": {
+          "ambiguous": 2,
+          "missing": 1,
+          "present": 85
+        },
+        "unresolved": [
+          {
+            "name": "__sdivsi3_i4",
+            "status": "ambiguous"
+          },
+          {
+            "name": "__udivsi3_i4",
+            "status": "ambiguous"
+          },
+          {
+            "name": "ffb_ctx_blend_pixels",
+            "status": "missing"
+          }
+        ]
+      },
+      "mid-io-display": {
+        "counts": {
+          "present": 108
+        },
+        "unresolved": []
+      },
+      "mid-libffb.so.2": {
+        "counts": {
+          "present": 4
+        },
+        "unresolved": []
+      },
+      "mid-libgf.so.1": {
+        "counts": {
+          "present": 45
+        },
+        "unresolved": []
+      }
+    },
+    "ffb_export_counts": {
+      "name_kind_object_size_match": 128,
+      "reference_only": 17
+    },
+    "ffb_matches_sp3_bytes": true,
+    "ffb_sha256": "503b715d700e491498d74a298493eb91be5d4d6df9976d6f6f3bd4af8f6ae410",
+    "reference_ffb_sha256": "1f7e761c979adb2dba3214ca24eb46ade4f11e770f6448cf3e024f1b9ac495e9"
+  },
+  "guest": {
+    "base": "6.3.0 SP3",
+    "build": "3.3.5,gcc_ntoshle -m4 -O2",
+    "clean_verification_shutdown": true,
+    "compile_log_link_records": 10,
+    "installer": "6.3.2A",
+    "jre": "1.4.2_19-b04",
+    "network_disabled": true,
+    "online_activation_verified": false,
+    "qconfig_package_version_after_restart": "6.3.2",
+    "sdk_gf_header_and_library_found": false,
+    "verified_staged_input_files": 122
+  },
+  "host_regression": "passed, leak detection disabled",
+  "libc": {
+    "current": {
+      "candidate_exports": 1733,
+      "candidate_sha256": "32e2684e250faf84160fe624655cf4465ac89114e914e8e4a421947ad72136c9",
+      "counts": {
+        "candidate_only": 17,
+        "kind_mismatch": 1,
+        "name_kind_object_size_match": 1715,
+        "reference_only": 1
+      },
+      "reference_exports": 1717,
+      "reference_gaps": [
+        {
+          "name": "__malloc_mmap_flags",
+          "status": "reference_only"
+        },
+        {
+          "name": "__movstrSI12_i4",
+          "status": "kind_mismatch"
+        }
+      ],
+      "reference_sha256": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+      "runtime_compatibility_verified": false
+    },
+    "previous": {
+      "candidate_exports": 1704,
+      "candidate_sha256": "843ab61e88db84d3767546c098b5d8a3bed9844302e8d0356edc9a7b761d8261",
+      "counts": {
+        "candidate_only": 18,
+        "kind_mismatch": 1,
+        "name_kind_object_size_match": 1685,
+        "reference_only": 31
+      },
+      "reference_exports": 1717,
+      "reference_gaps": [
+        {
+          "name": "SchedCtl",
+          "status": "reference_only"
+        },
+        {
+          "name": "SchedCtl_r",
+          "status": "reference_only"
+        },
+        {
+          "name": "__Tzset",
+          "status": "reference_only"
+        },
+        {
+          "name": "__getset_thread_name",
+          "status": "reference_only"
+        },
+        {
+          "name": "__ldd_deregister_eh",
+          "status": "reference_only"
+        },
+        {
+          "name": "__ldd_register_eh",
+          "status": "reference_only"
+        },
+        {
+          "name": "__movstrSI12_i4",
+          "status": "kind_mismatch"
+        },
+        {
+          "name": "_aio_cb",
+          "status": "reference_only"
+        },
+        {
+          "name": "_aio_clean_up",
+          "status": "reference_only"
+        },
+        {
+          "name": "_aio_destroy",
+          "status": "reference_only"
+        },
+        {
+          "name": "_aio_init",
+          "status": "reference_only"
+        },
+        {
+          "name": "_aio_insert",
+          "status": "reference_only"
+        },
+        {
+          "name": "_aio_insert_prio",
+          "status": "reference_only"
+        },
+        {
+          "name": "_iofunc_open",
+          "status": "reference_only"
+        },
+        {
+          "name": "_mmap2",
+          "status": "reference_only"
+        },
+        {
+          "name": "_select_rearm_all",
+          "status": "reference_only"
+        },
+        {
+          "name": "_select_rearm_how",
+          "status": "reference_only"
+        },
+        {
+          "name": "aio_read64",
+          "status": "reference_only"
+        },
+        {
+          "name": "aio_write64",
+          "status": "reference_only"
+        },
+        {
+          "name": "fchdir",
+          "status": "reference_only"
+        },
+        {
+          "name": "getgrouplist",
+          "status": "reference_only"
+        },
+        {
+          "name": "iofunc_notify_remove_strict",
+          "status": "reference_only"
+        },
+        {
+          "name": "iofunc_notify_trigger_strict",
+          "status": "reference_only"
+        },
+        {
+          "name": "lio_listio64",
+          "status": "reference_only"
+        },
+        {
+          "name": "munmap_flags",
+          "status": "reference_only"
+        },
+        {
+          "name": "pthread_attr_getstack",
+          "status": "reference_only"
+        },
+        {
+          "name": "pthread_attr_getstackprealloc",
+          "status": "reference_only"
+        },
+        {
+          "name": "pthread_attr_setstack",
+          "status": "reference_only"
+        },
+        {
+          "name": "pthread_attr_setstackprealloc",
+          "status": "reference_only"
+        },
+        {
+          "name": "pthread_getname_np",
+          "status": "reference_only"
+        },
+        {
+          "name": "pthread_setname_np",
+          "status": "reference_only"
+        },
+        {
+          "name": "select_rearm",
+          "status": "reference_only"
+        }
+      ],
+      "reference_sha256": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+      "runtime_compatibility_verified": false
+    }
+  },
+  "profiles": [
+    {
+      "artifact": "motion/baseline",
+      "current": {
+        "bytes": 292532,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 5513820,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "8c9f581151f21d959d28c3053d3200a06a016843e4b9c3742a5d4630dd01dffd"
+      },
+      "load_delta_bytes": 32,
+      "previous": {
+        "bytes": 292402,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 5513788,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "64d610e1c3e95a089ebca0b4e30fcc8d1ace0095671106f8758484c546ac32e4"
+      },
+      "same_requirements": true
+    },
+    {
+      "artifact": "motion/full_ref",
+      "current": {
+        "bytes": 292532,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 4989532,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "3cbdc01af33ecf5cb5f80c6954116f2a6977c596faba88dd025f2db35f7cd17e"
+      },
+      "load_delta_bytes": 32,
+      "previous": {
+        "bytes": 292402,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 4989500,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "7ee8b299c16e65118ba4f7b607361348f39d652eb6567c12b468928479fb55a4"
+      },
+      "same_requirements": true
+    },
+    {
+      "artifact": "motion/full_lut",
+      "current": {
+        "bytes": 292516,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 4989516,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "7ac2ab153cddd320688a798d44ac591ee0d577bf48a99ccb5e5dc28ef9467a8d"
+      },
+      "load_delta_bytes": 32,
+      "previous": {
+        "bytes": 292386,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 4989484,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "bed3091189f439682770fb0abf71b5020e83226d6ab191f932d289f9e605af0c"
+      },
+      "same_requirements": true
+    },
+    {
+      "artifact": "motion/digest_ref",
+      "current": {
+        "bytes": 292021,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 3416260,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "a2d59610849fdec31d20232b2e7fd0f80234a030e05d2f1c2603ed32941c8519"
+      },
+      "load_delta_bytes": 32,
+      "previous": {
+        "bytes": 291891,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 3416228,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "79f2724ead2bf2f19d422c1b98a263c2199567e6c3053ad1325a78daaaac0c5d"
+      },
+      "same_requirements": true
+    },
+    {
+      "artifact": "motion/digest_lut",
+      "current": {
+        "bytes": 292005,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 3416244,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "42a76b138ec62264530d89513bb5bb9f68e57bf4d51550b1a7d1d5aa60f49bf5"
+      },
+      "load_delta_bytes": 16,
+      "previous": {
+        "bytes": 291891,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 3416228,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "542d3e8c6315d8b8055ddb5d80c6ffe6bb62b1626e6fb6faf7042f5291bad097"
+      },
+      "same_requirements": true
+    },
+    {
+      "artifact": "multislice/baseline",
+      "current": {
+        "bytes": 231892,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 5453180,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "dfd01f8b712bb816d7bd725aac6cde4186fc649239a98cda1abce7331ec284c0"
+      },
+      "load_delta_bytes": 32,
+      "previous": {
+        "bytes": 231762,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 5453148,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "2a02c7c812b197088c777c3b106039d2bfea1489f60b07318c43f3050d1c16fe"
+      },
+      "same_requirements": true
+    },
+    {
+      "artifact": "multislice/full_ref",
+      "current": {
+        "bytes": 231892,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 4928892,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "01b7c68ec97aa5f282bff3770c236c0b2a6eefec93db5cee94b8df6c916f4018"
+      },
+      "load_delta_bytes": 32,
+      "previous": {
+        "bytes": 231762,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 4928860,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "68e597a3e9433f2b08d7fab92b83e4b42834b45f6b1eae79367e0db1fbe3aac5"
+      },
+      "same_requirements": true
+    },
+    {
+      "artifact": "multislice/full_lut",
+      "current": {
+        "bytes": 231876,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 4928876,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "b58e1ee472a0048c479e13cfe4b76674e89b9d7ba81e2397b33cf0e18079b58d"
+      },
+      "load_delta_bytes": 32,
+      "previous": {
+        "bytes": 231746,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 4928844,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "ff272fe0483d6e180a4c21f61737a86d021b65abc9aa0a7458542fb1da8cea8e"
+      },
+      "same_requirements": true
+    },
+    {
+      "artifact": "multislice/digest_ref",
+      "current": {
+        "bytes": 231381,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 3355620,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "48d16b3829fe13e00e9d96270fc5a5c0f9830fc1df27f59543ca512a42569d68"
+      },
+      "load_delta_bytes": 32,
+      "previous": {
+        "bytes": 231251,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 3355588,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "1a8a2db3e232c2795e3e744bcb2ff5c01c0db79b175c90465cf872079c004832"
+      },
+      "same_requirements": true
+    },
+    {
+      "artifact": "multislice/digest_lut",
+      "current": {
+        "bytes": 231365,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 3355604,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "bc37e3761575b245b8e65f5dd1034623a0bfcc235ff1ae1d7abae556febe0733"
+      },
+      "load_delta_bytes": 16,
+      "previous": {
+        "bytes": 231251,
+        "flags": "0x9",
+        "pt_load_mem_bytes": 3355588,
+        "reference_matches": true,
+        "required_count": 16,
+        "sdk_matches": true,
+        "sha256": "51e7a67ac371636b170ff2fbd951dcdd629aa323f419db4f6afe2b8145cbe4d8"
+      },
+      "same_requirements": true
+    }
+  ],
+  "python_tests": 87,
+  "reference_firmware_confirmed_in_vehicle": false,
+  "stage": "R02O",
+  "static_checks_passed": true,
+  "target_execution_verified": false
+}

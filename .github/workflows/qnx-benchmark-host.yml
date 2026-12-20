@@ -21,6 +21,8 @@ name: Native benchmark host portability checks
       - 'tools/check_qnx_*.py'
       - 'tools/audit_qnx_imports.py'
       - 'tools/audit_qnx_shared.py'
+      - 'tools/compare_qnx_profiles.py'
+      - 'tests/test_compare_qnx_profiles.py'
       - 'tests/test_audit_qnx_shared.py'
       - 'tests/test_audit_qnx_imports.py'
       - 'tools/check_legacy_linux_runtime.py'
@@ -47,6 +49,8 @@ name: Native benchmark host portability checks
       - 'tools/check_qnx_*.py'
       - 'tools/audit_qnx_imports.py'
       - 'tools/audit_qnx_shared.py'
+      - 'tools/compare_qnx_profiles.py'
+      - 'tests/test_compare_qnx_profiles.py'
       - 'tests/test_audit_qnx_shared.py'
       - 'tests/test_audit_qnx_imports.py'
       - 'tools/check_legacy_linux_runtime.py'
@@ -86,6 +90,7 @@ jobs:
           python3 -B tests/test_qnx_runtime_deps.py
           python3 -B tests/test_audit_qnx_imports.py
           python3 -B tests/test_audit_qnx_shared.py
+          python3 -B tests/test_compare_qnx_profiles.py
           python3 -B tests/test_r02g_fixture.py
           python3 -B tests/test_check_qnx_sh4_elf.py
           python3 -B tests/test_probe_qnx_host.py

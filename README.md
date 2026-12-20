@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-20): R01 complete — offline host prototype. R02M ten native SH4 builds linked, 4.5 MiB full-surface candidate. R02N — direct graphics ABI audit identified a missing base-SDK FFB function; isolated 6.3.2A upgrade blocked by obsolete JVM requirement. Target execution/FPS, GF ownership and vehicle compatibility remain unverified.**
+**Current status (2026-12-20) — R02O. All ten native QNX SH4 benchmark variants linked after the Core OS 6.3.2A upgrade. Their direct libc requirements matched the reference firmware. Graphics client headers and target execution remain open.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -23,6 +23,7 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [R02L reference firmware dynamic-contract audit](docs/R02L_PROGRESS.md)
 - [R02M bounded playback profiles and graphics evidence](docs/R02M_PROGRESS.md)
 - [R02N graphics ABI audit and upgrade preflight](docs/R02N_PROGRESS.md)
+- [R02O upgraded SH4 builds and SDK comparison](docs/R02O_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)
@@ -183,20 +184,17 @@ matched their index MD5 values. These checks validate consistency, not
 publisher authenticity or the user's license. Only use SDK resources
 under a valid license. The SDK is not bundled or redistributed.
 
-The extracted GNU compiler/assembler/linker are 32-bit x86 executables
-depending on /lib/ld-linux.so.2 (glibc i386), missing in this workspace.
-An independent static i386 test was also rejected with ENOEXEC here.
-No QNX target object, executable, device probe or installer has been built.
-An isolated compatible 32-bit Linux build environment with the licensed
-SDK and its target headers is required. The legacy SDK had graphics
-driver headers, but the exact libgf development header set was not found
-in its manifests. The existing MID ELF libgf exports the needed candidate
-surface/layer functions, which is separate from ABI validation.
+The licensed 32-bit Linux compiler ran in an isolated Debian VM. After the
+Core OS upgrade, all ten benchmarks rebuilt with the same import contracts.
+The reference GF library exports candidate surface and layer functions.
+A client build needs compatible GF headers and link libraries. The SDK FFB
+helper still lacks one function used by the reference FPGA driver.
+See [R02O](docs/R02O_PROGRESS.md) for measurements and limitations.
 
 ## 6. Next development gates
 
-1. Prepare an isolated licensed SDK environment, pass the i386 host
-   preflight and cross-compile standalone benchmarks.
+1. Match authorized GF client headers and SH4 link libraries, then compare
+   the resulting client imports against the reference GF library.
 2. Identify the intended head unit ZUSB and HMI build with read-only
    diagnostics before hardware-specific experiments.
 3. Reproduce the exact HMI sample and verify target ABI, endian order,

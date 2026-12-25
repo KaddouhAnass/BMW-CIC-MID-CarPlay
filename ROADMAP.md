@@ -1,11 +1,11 @@
 # Roadmap
 
-Status: 2026-12-20. Completion is by evidence, not percentage or predicted dates.
+Status: 2026-12-25. Completion is by evidence, not percentage or predicted dates.
 
 | Gate | Status | Acceptance criterion |
 |---|---|---|
 | R01 — Offline prototype | Completed | Static sample comparison, portable converter, host tests and 90 test-frame decoder reference comparison |
-| R02 — Native SH4 benchmark | In progress (R02O ten upgraded builds linked, target runtime pending) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
+| R02 — Native SH4 benchmark | In progress (R02P candidate GF header screened; graphics link and target runtime pending) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
 | R03 — Graphics backend | Planned | Verify layer ownership, pixel layout, camera hand-back and normal GF API operation; display a generated frame on a bench unit |
 | R04 — Wired phone transport | Planned, feasibility-dependent | Lawful protocol implementation and successful connection to a real iPhone; handle disconnects |
 | R05 — Input and audio | Planned | Verify controller input, microphone and correctly routed audio; restore original functions |
@@ -16,7 +16,7 @@ Status: 2026-12-20. Completion is by evidence, not percentage or predicted dates
 
 - Actual installed head-unit ZUSB and build are not yet known. Reference images are **not** confirmed matches.
 - Legacy QNX compiler now runs inside the private Debian i386 VM. The current modern host still rejects direct static i386 ELF execution. Online SDK activation status is not verified.
-- Exact graphics SDK headers / ABI, layer ownership and camera hand-back are not validated.
+- A reconstructed GF header passed 32-bit host layout checks. Its SH4 ABI, graphics link compatibility, layer ownership and camera hand-back remain unverified. Original authorized GF headers and link library would assist the comparison.
 - Software H.264 decoding may be too slow on the SH4 CPU. No target FPS can be stated yet.
 - Real iPhone transport, codec negotiation and authorization are unimplemented.
 
@@ -48,7 +48,8 @@ Status: 2026-12-20. Completion is by evidence, not percentage or predicted dates
 - [x] Test reduced full-surface and digest-only memory profiles against two synthetic oracles, link ten optimized QNX SH4 variants and recheck reference imports (R02M).
 - [x] Audit direct GF/FFB/FPGA dependencies and compare SDK exports; identify the missing base-SDK FFB function (R02N).
 - [x] Install Core OS 6.3.2A in isolation, rebuild ten profiles and recheck libc and graphics imports (R02O).
-- [ ] Match the GF client headers and SH4 link library with the reference 6.3.2-lineage library.
+- [x] Inventory additional reference inputs and screen a reconstructed GF header with 32-bit host layout checks (R02P).
+- [ ] Match the GF client headers and SH4 link library with the reference 6.3.2-lineage library; verify candidate declarations and private link compatibility.
 - [ ] Verify actual target ABI, endianness, memory footprint and reproducible output on trusted synthetic media.
 - [ ] Measure actual target decode and conversion throughput on a spare bench head unit.
 - [ ] Publish benchmark conditions, failure cases and conclusions, including any negative results.

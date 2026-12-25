@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-20) — R02O. All ten native QNX SH4 benchmark variants linked after the Core OS 6.3.2A upgrade. Their direct libc requirements matched the reference firmware. Graphics client headers and target execution remain open.**
+**Current status (2026-12-25) — R02P (partial). R02O linked all ten native QNX SH4 benchmark variants with matching reference libc import contracts. A reconstructed GF header now passes ten 32-bit host layout checks, and the additional E89 archive matches the MID reference. SH4 graphics ABI, linking and target execution remain unverified.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -24,6 +24,7 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [R02M bounded playback profiles and graphics evidence](docs/R02M_PROGRESS.md)
 - [R02N graphics ABI audit and upgrade preflight](docs/R02N_PROGRESS.md)
 - [R02O upgraded SH4 builds and SDK comparison](docs/R02O_PROGRESS.md)
+- [R02P graphics header candidates and reference inventory](docs/R02P_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)
@@ -187,14 +188,21 @@ under a valid license. The SDK is not bundled or redistributed.
 The licensed 32-bit Linux compiler ran in an isolated Debian VM. After the
 Core OS upgrade, all ten benchmarks rebuilt with the same import contracts.
 The reference GF library exports candidate surface and layer functions.
-A client build needs compatible GF headers and link libraries. The SDK FFB
-helper still lacks one function used by the reference FPGA driver.
-See [R02O](docs/R02O_PROGRESS.md) for measurements and limitations.
+A privately supplied reconstructed GF header passed ten layout assertions
+on a 32-bit i386 host in R02P. It is incomplete and has not been built
+with the SH4 toolchain or validated against the MID ABI. An original,
+authorized GF header set and matching link library would help; the
+existing MID reference runtime is also a candidate private link provider.
+The SDK FFB helper still lacks one function used by the reference FPGA
+driver, which the reference FFB runtime already exports.
+See [R02O](docs/R02O_PROGRESS.md) and [R02P](docs/R02P_PROGRESS.md).
 
 ## 6. Next development gates
 
-1. Match authorized GF client headers and SH4 link libraries, then compare
-   the resulting client imports against the reference GF library.
+1. Validate the GF header candidate, establish a compatible private SH4
+   link library, and compare the resulting client imports against the
+   reference GF library. Authorized original graphics development files
+   are welcome for comparison.
 2. Identify the intended head unit ZUSB and HMI build with read-only
    diagnostics before hardware-specific experiments.
 3. Reproduce the exact HMI sample and verify target ABI, endian order,

@@ -1,0 +1,30 @@
+name: R02V guarded graphics policy
+on:
+  push:
+    paths:
+      - 'src/mid_gf_guard.*'
+      - 'tests/test_mid_gf_guard.c'
+      - 'tests/test_probe_gf*.py'
+      - 'tools/probe_gf*.py'
+      - 'tools/audit_*.py'
+      - 'run_r02v_guard_tests.sh'
+      - '.github/workflows/r02v-guard.yml'
+  pull_request:
+    paths:
+      - 'src/mid_gf_guard.*'
+      - 'tests/test_mid_gf_guard.c'
+      - 'tests/test_probe_gf*.py'
+      - 'tools/probe_gf*.py'
+      - 'tools/audit_*.py'
+      - 'run_r02v_guard_tests.sh'
+      - '.github/workflows/r02v-guard.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guard policy and probe-envelope regression
+        run: bash run_r02v_guard_tests.sh

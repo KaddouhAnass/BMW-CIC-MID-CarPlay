@@ -1,0 +1,385 @@
+{
+  "scope": "isolated SH4 caller wrappers, synthetic services and locks; copy helper recorded only",
+  "library_sha256": "d963af0f80995cded6a050275b9df06bd1e0f77c56f26bbe177bf7b37a10294a",
+  "qemu_version": "qemu-sh4 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)",
+  "functions": {
+    "gf_layer_attach": {
+      "function_sha256": "9f26b5c58881790013ae7de64d832c93ce555d3954a932ea283851bebcd0b60a",
+      "cases": [
+        {
+          "case": "normal",
+          "return_status": 0,
+          "calls": [
+            "alloc",
+            "service",
+            "lock",
+            "unlock"
+          ],
+          "handle_published": true,
+          "service_called": true,
+          "local_pending": 25
+        },
+        {
+          "case": "service_error",
+          "return_status": 19,
+          "calls": [
+            "alloc",
+            "service",
+            "error",
+            "free"
+          ],
+          "handle_published": false,
+          "service_called": true,
+          "local_pending": 0
+        },
+        {
+          "case": "local_only_bit1",
+          "return_status": 0,
+          "calls": [
+            "alloc",
+            "lock",
+            "unlock"
+          ],
+          "handle_published": true,
+          "service_called": false,
+          "local_pending": 0
+        },
+        {
+          "case": "bit2_without_bit1",
+          "return_status": 0,
+          "calls": [
+            "alloc",
+            "service",
+            "lock",
+            "unlock"
+          ],
+          "handle_published": true,
+          "service_called": true,
+          "local_pending": 0
+        },
+        {
+          "case": "bits1_and2",
+          "return_status": 0,
+          "calls": [
+            "alloc",
+            "lock",
+            "unlock"
+          ],
+          "handle_published": true,
+          "service_called": false,
+          "local_pending": 0
+        },
+        {
+          "case": "index_out_of_range",
+          "return_status": 7,
+          "calls": [
+            "alloc",
+            "error",
+            "free"
+          ],
+          "handle_published": false,
+          "service_called": false,
+          "local_pending": 0
+        },
+        {
+          "case": "allocation_failure",
+          "return_status": 1,
+          "calls": [
+            "alloc",
+            "error"
+          ],
+          "handle_published": false,
+          "service_called": false,
+          "local_pending": 0
+        },
+        {
+          "case": "service_success_lock_failure",
+          "return_status": 1,
+          "calls": [
+            "alloc",
+            "service",
+            "lock",
+            "error",
+            "free"
+          ],
+          "handle_published": false,
+          "service_called": true,
+          "local_pending": 0
+        },
+        {
+          "case": "unlock_failure_ignored",
+          "return_status": 0,
+          "calls": [
+            "alloc",
+            "service",
+            "lock",
+            "unlock"
+          ],
+          "handle_published": true,
+          "service_called": true,
+          "local_pending": 25
+        },
+        {
+          "case": "local_only_lock_failure",
+          "return_status": 1,
+          "calls": [
+            "alloc",
+            "lock",
+            "error",
+            "free"
+          ],
+          "handle_published": false,
+          "service_called": false,
+          "local_pending": 0
+        }
+      ]
+    },
+    "gf_layer_detach": {
+      "function_sha256": "e9484ba1073284721e18b62cad5630de6ccbf0fca177361724426cc7f4c601ab",
+      "cases": [
+        {
+          "case": "head",
+          "calls": [
+            "service",
+            "lock",
+            "cleanup",
+            "unlock"
+          ],
+          "service_status": 0,
+          "local_cleanup_called": true,
+          "linked_after": false
+        },
+        {
+          "case": "service_error_ignored",
+          "calls": [
+            "service",
+            "lock",
+            "cleanup",
+            "unlock"
+          ],
+          "service_status": 19,
+          "local_cleanup_called": true,
+          "linked_after": false
+        },
+        {
+          "case": "local_only",
+          "calls": [
+            "lock",
+            "cleanup",
+            "unlock"
+          ],
+          "service_status": null,
+          "local_cleanup_called": true,
+          "linked_after": false
+        },
+        {
+          "case": "mutex_failure",
+          "calls": [
+            "service",
+            "lock"
+          ],
+          "service_status": 0,
+          "local_cleanup_called": false,
+          "linked_after": true
+        },
+        {
+          "case": "unlock_error",
+          "calls": [
+            "service",
+            "lock",
+            "cleanup",
+            "unlock"
+          ],
+          "service_status": 0,
+          "local_cleanup_called": true,
+          "linked_after": false
+        },
+        {
+          "case": "non_head",
+          "calls": [
+            "service",
+            "lock",
+            "cleanup",
+            "unlock"
+          ],
+          "service_status": 0,
+          "local_cleanup_called": true,
+          "linked_after": false
+        }
+      ]
+    },
+    "gf_layer_update_multi": {
+      "function_sha256": "13d70fa1ef35f8854e2daa890306ae42b7b4a1312b2382702b989ec7442e52c2",
+      "cases": [
+        {
+          "case": "single",
+          "calls": [
+            "service"
+          ],
+          "return_status": 0,
+          "count": 1,
+          "pending_cleared": true
+        },
+        {
+          "case": "two",
+          "calls": [
+            "service"
+          ],
+          "return_status": 0,
+          "count": 2,
+          "pending_cleared": true
+        },
+        {
+          "case": "sixteen",
+          "calls": [
+            "service"
+          ],
+          "return_status": 0,
+          "count": 16,
+          "pending_cleared": true
+        },
+        {
+          "case": "zero",
+          "calls": [
+            "service"
+          ],
+          "return_status": 0,
+          "count": 0,
+          "pending_cleared": false
+        },
+        {
+          "case": "zero_pending",
+          "calls": [
+            "service"
+          ],
+          "return_status": 0,
+          "count": 2,
+          "pending_cleared": true
+        },
+        {
+          "case": "service_failure",
+          "calls": [
+            "service",
+            "error"
+          ],
+          "return_status": 19,
+          "count": 2,
+          "pending_cleared": true
+        },
+        {
+          "case": "mixed_display_rejected",
+          "calls": [
+            "error"
+          ],
+          "return_status": 7,
+          "count": 2,
+          "pending_cleared": false
+        }
+      ]
+    },
+    "iod_layer_query_state": {
+      "function_sha256": "94173ea81878e126132ab84dde3c1dbaca64f299361cf3be368b09cf21e3a6f8",
+      "cases": [
+        {
+          "case": "status_0",
+          "return_status": 0,
+          "calls": [
+            "iod_msg",
+            "copy_helper"
+          ],
+          "request_bytes": 16,
+          "reply_bytes": 124,
+          "message_selector": 37,
+          "copy_helper_invoked": true
+        },
+        {
+          "case": "status_7",
+          "return_status": 7,
+          "calls": [
+            "iod_msg"
+          ],
+          "request_bytes": 16,
+          "reply_bytes": 124,
+          "message_selector": 37,
+          "copy_helper_invoked": false
+        },
+        {
+          "case": "status_19",
+          "return_status": 19,
+          "calls": [
+            "iod_msg"
+          ],
+          "request_bytes": 16,
+          "reply_bytes": 124,
+          "message_selector": 37,
+          "copy_helper_invoked": false
+        },
+        {
+          "case": "status_-1",
+          "return_status": -1,
+          "calls": [
+            "iod_msg"
+          ],
+          "request_bytes": 16,
+          "reply_bytes": 124,
+          "message_selector": 37,
+          "copy_helper_invoked": false
+        }
+      ]
+    },
+    "gf_display_wait_vsync": {
+      "function_sha256": "465dcc81004351139bd5e994ba07f7ed09b0e2ca7fa1902205e9e476ab2fd5b8",
+      "cases": [
+        {
+          "case": "status_0",
+          "return_status": 0,
+          "calls": [
+            "iod_msg"
+          ],
+          "request_bytes": 12,
+          "reply_bytes": 0,
+          "message_selector": 33,
+          "copy_helper_invoked": false
+        },
+        {
+          "case": "status_7",
+          "return_status": 7,
+          "calls": [
+            "iod_msg"
+          ],
+          "request_bytes": 12,
+          "reply_bytes": 0,
+          "message_selector": 33,
+          "copy_helper_invoked": false
+        },
+        {
+          "case": "status_19",
+          "return_status": 19,
+          "calls": [
+            "iod_msg"
+          ],
+          "request_bytes": 12,
+          "reply_bytes": 0,
+          "message_selector": 33,
+          "copy_helper_invoked": false
+        },
+        {
+          "case": "status_-1",
+          "return_status": -1,
+          "calls": [
+            "iod_msg"
+          ],
+          "request_bytes": 12,
+          "reply_bytes": 0,
+          "message_selector": 33,
+          "copy_helper_invoked": false
+        }
+      ]
+    }
+  },
+  "case_count": 31,
+  "target_runtime_tested": false,
+  "actual_ownership_proven": false,
+  "actual_completion_proven": false,
+  "independent_readback_proven": false
+}

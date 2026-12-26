@@ -119,8 +119,9 @@ def call_target(elf, call, expected, extent):
 
 
 class Fixture:
-    def __init__(self,elf,name):
+    def __init__(self,elf,name,extent=None):
         self.elf=elf
+        self.extent=FUNCTIONS[name] if extent is None else extent
         self.name=name
         self.image=bytearray(RX_SIZE+RW_SIZE)
         self.image[:16]=b"\x7fELF\x01\x01\x01"+bytes(9)
@@ -131,7 +132,7 @@ class Fixture:
         self.regions=[(0,0x300)]
         self.records={}
         self.targets={}
-        self.copy_region(*FUNCTIONS[name])
+        self.copy_region(*self.extent)
         self.words(SEQ,[0,SENTINEL])
 
     def reserve(self,start,size):
@@ -178,7 +179,7 @@ class Fixture:
         return BASE+off
 
     def redirect(self,label,call,expected,ptr):
-        target=call_target(self.elf,call,expected,FUNCTIONS[self.name])
+        target=call_target(self.elf,call,expected,self.extent)
         if target in self.targets:
             if self.targets[target]!=(label,ptr):
                 raise ValueError("inconsistent target replacement")
@@ -196,7 +197,7 @@ class Fixture:
             for i,v in enumerate(stack):
                 ops.extend([(0,v),0x1f00|i])
         ops.extend((i+4,v) for i,v in enumerate(regs))
-        ops.extend([(1,BASE+FUNCTIONS[self.name][0]),0x410b,0x0009,
+        ops.extend([(1,BASE+self.extent[0]),0x410b,0x0009,
                     (1,RESULT),0x2102,
                     0xe304,0xe401,(5,DATA),(6,RW_SIZE),0xc313,
                     0xe301,0xe400,0xc311])

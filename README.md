@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-26) — R02U. All 70 isolated transaction cases passed on the exact MID reference and all 70 matched on the same-revision HIGH library. Sixteen reviewed GF/FPGA static call sites were resolved. R02T host/SH4 mock and native compile-only findings remain valid. Real GF allocation, hardware completion, target runtime, installed identity and CarPlay remain unverified.**
+**Current status (2026-12-26) — R02V. All 25 new isolated layer-creation/state-query cases passed on the exact MID reference and matched on same-revision HIGH. The original guarded policy passed 78 optimized and 78 sanitized host scenarios; two native QNX compile-only links matched all 12 static reference-libc checks (ELF subtype 0x8 SH3E). Real GF allocation, independent ownership/readback, display completion, target runtime and CarPlay remain unverified.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -30,6 +30,7 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [R02S isolated wrapper and padded mock renderer tests](docs/R02S_PROGRESS.md)
 - [R02T exact MID wrapper, strict SH4 and native mock build](docs/R02T_PROGRESS.md)
 - [R02U exact MID transaction and FPGA path evidence](docs/R02U_PROGRESS.md)
+- [R02V layer-specific contract and guarded policy](docs/R02V_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)
@@ -238,14 +239,24 @@ pending state. Sixteen reviewed static GF/FPGA call sites were resolved;
 no real driver dispatch, allocation, physical pitch or layer ownership was
 verified. See [R02U](docs/R02U_PROGRESS.md).
 
+R02V adds 25 isolated layer-specific allocation and state-query cases per
+reference and a project-local guarded policy, with 78 host scenarios.
+The wrapper can forward zero/negative counts and mixed-display requests;
+the state query overlays pending local fields on service data. Independent
+ownership, completion and readback evidence is therefore required. The guard
+rejects unsupported local requests and latches recovery on uncertain updates.
+It is not a native GF adapter. Two QNX compile-only links carry 0x8 SH3E,
+not strict 0x9 SH4, and match their six reference-libc imports each. See
+[R02V](docs/R02V_PROGRESS.md).
+
 ## 6. Next development gates
 
-1. Extend the guarded GF contract toward layer-specific surface creation,
-   context creation, physical stride, draw completion and independent layer
-   state queries. The R02U isolated transaction matrix and static call-site
-   review have passed. A direct development link library, complete ABI and
-   actual target loader behavior remain unverified; authorized original
-   graphics development files are welcome for comparison.
+1. Investigate context creation, set-surface, mapping, surface information,
+   stride/capacity and lifetime (R02W). Layer-specific creation and combined
+   query behavior have been isolated in R02V and the abstract guard tested;
+   independent state readback, completion, direct development link library,
+   complete ABI and actual loader behavior remain unverified. Authorized
+   original graphics development files are welcome for comparison.
 2. Identify the intended head unit ZUSB and HMI build with read-only
    diagnostics before hardware-specific experiments.
 3. Reproduce the exact HMI sample and verify target ABI, endian order,

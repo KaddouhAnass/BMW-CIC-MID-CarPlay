@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Install public test dependencies
-        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git gcc libc6-dev gcc-sh4-linux-gnu qemu-user ffmpeg python3 binutils
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git gcc libc6-dev gcc-sh4-linux-gnu libc6-dev-sh4-cross qemu-user ffmpeg python3 binutils
       - uses: actions/checkout@v4
       - name: Fetch public pinned decoder
         run: |

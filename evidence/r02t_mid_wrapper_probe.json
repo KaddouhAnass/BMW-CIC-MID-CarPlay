@@ -1,0 +1,77 @@
+{
+  "sample": "MID reference",
+  "library_sha256": "6434e3742f3fbe524a7a70c0dff40de8f57b8b8ae268b9ed7d97224e190c7f5b",
+  "qemu_version": "qemu-sh4 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)",
+  "scope": "isolated wrapper paths with synthetic callee returns; not QNX, GF service or device execution",
+  "functions": [
+    {
+      "function": "gf_draw_blit1",
+      "callee": "gf_draw_blit2",
+      "function_sha256": "d8f5d8239d17a2eb7d882c7e05476d8cc33875fb633631a260c70dfa0a88a583",
+      "cases": [
+        {
+          "case": 0,
+          "expected_capture_and_return_matched": true,
+          "observed_return_word": "0x0"
+        },
+        {
+          "case": 1,
+          "expected_capture_and_return_matched": true,
+          "observed_return_word": "0xffffffed"
+        }
+      ]
+    },
+    {
+      "function": "gf_display_wait_vsync",
+      "callee": "iod_msg",
+      "function_sha256": "465dcc81004351139bd5e994ba07f7ed09b0e2ca7fa1902205e9e476ab2fd5b8",
+      "cases": [
+        {
+          "case": 0,
+          "expected_capture_and_return_matched": true,
+          "observed_return_word": "0x0"
+        },
+        {
+          "case": 1,
+          "expected_capture_and_return_matched": true,
+          "observed_return_word": "0xfffffffc"
+        }
+      ]
+    },
+    {
+      "function": "gf_draw_finish",
+      "callee": "gf_context_set_error",
+      "function_sha256": "7acaec7603c2ef717f1be11fa8a602999ae406593d7cbce50295301e690dbb57",
+      "cases": [
+        {
+          "case": 0,
+          "expected_capture_and_return_matched": true,
+          "observed_return_word": "0xb"
+        },
+        {
+          "case": 1,
+          "expected_capture_and_return_matched": true,
+          "observed_return_word": "0xb"
+        }
+      ]
+    },
+    {
+      "function": "gf_surface_create",
+      "callee": "_gf_get_disp_format",
+      "function_sha256": "91dbad4620ae614b8b4f2ddbb55ae3408f67a8c1ee359d9fdc9fd903d5bff0a7",
+      "cases": [
+        {
+          "case": 0,
+          "expected_capture_and_return_matched": true,
+          "observed_return_word": "0x7"
+        },
+        {
+          "case": 1,
+          "expected_capture_and_return_matched": true,
+          "observed_return_word": "0x7"
+        }
+      ]
+    }
+  ],
+  "qnx_runtime_tested": false
+}

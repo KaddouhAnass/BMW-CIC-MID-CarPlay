@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-26) — R02Y. The decoder, band renderer, memory-lifetime and synchronization/hand-back policies now compose into one guarded RAM transaction. All 51 targeted scenarios pass for both scalar and fast renderers at optimized and sanitized settings. Independent host checks match all 240 frame executions (92,160,000 candidate pixels); 216 modeled publications/restorations and 24 pre-publication priority stops retired cleanly. Real ownership, hardware completion, independent readback, mapping, target runtime and CarPlay remain unverified.**
+**Current status (2026-12-26) — R02Y. The decoder, band renderer, memory-lifetime and synchronization/hand-back policies now compose into one guarded RAM transaction. All 51 targeted scenarios pass for both scalar and fast renderers at optimized and sanitized settings. Independent host checks match all 240 frame executions (92,160,000 candidate pixels); 216 modeled publications/restorations and 24 pre-publication priority stops retired cleanly. Four strict 0x9 SH4 Linux user-emulated executables pass an additional 120 frame executions with matching digests; all CI steps passed. Real ownership, hardware completion, independent readback, mapping, target runtime and CarPlay remain unverified.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -279,7 +279,9 @@ uncertain updates (including an error after simulated publication) block
 rather than assuming the front is unchanged. Each fixture frame uses a
 new modeled lease only after complete retirement. Tests compare 240
 host frame executions against FFmpeg/scalar oracles and check both padded
-surfaces and the bounded arena. This is not a continuous scanout backend.
+surfaces and the bounded arena. CI repeats the host results and passes 120
+strict 0x9 SH4 Linux emulated frame executions with matching digests. This
+is not a continuous scanout backend or a native QNX runtime test.
 See [R02Y](docs/R02Y_PROGRESS.md).
 
 ## 6. Next development gates

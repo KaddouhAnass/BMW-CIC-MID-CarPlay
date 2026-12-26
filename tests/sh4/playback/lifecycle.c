@@ -2,6 +2,9 @@
  * Record = 12 little-endian u32 metadata + decoded YUV + visible mock front.
  * Normal and fault schedules use a deterministic, synthetic clock. */
 #include "../../../src/mid_playback.h"
+#ifdef R02S_MOCK_GF
+#include "../../../src/mid_mock_gf.h"
+#endif
 #include "h264bsd_decoder.h"
 #include "../decoder/arena.h"
 #include "../decoder/io.h"
@@ -12,6 +15,10 @@
 #define N (W*H)
 #define BAND 16u
 #define PACKED (N*2u)
+#ifdef R02S_MOCK_GF
+#define FRONT_PITCH 1664u
+#define STAGE_PITCH 1728u
+#endif
 #define EXPECTED 30u
 #define MAX_INPUT (8u*1024u*1024u)
 #ifndef R02F_FAULTS
@@ -26,6 +33,9 @@ static struct mid_presenter presenter;
 static struct mid_playback playback;
 struct mock {
     uint8_t *front,*stage,*old_front;
+#ifdef R02S_MOCK_GF
+    struct mid_mock_gf gf;
+#endif
     uint64_t now;
     unsigned current,front_id,owned,next,broken;
     unsigned begins,writes,commits,aborts,checks,frame_writes,frame_checks;
@@ -45,7 +55,12 @@ static int begin(void *ctx,unsigned w,unsigned h)
     struct mock *x=ctx;
     x->begins++;x->now++;
     if(x->owned || !x->front || !x->stage || w!=W || h!=H){x->broken=1;return -1;}
+#ifdef R02S_MOCK_GF
+    x->gf.faults=x->fail_begin?MID_MOCK_FAIL_BEGIN:0;
+    if(mid_mock_gf_ops.begin(&x->gf,w,h))return -1;
+#else
     if(x->fail_begin)return -1;
+#endif
     x->old_front=x->front;x->next=0;x->owned=1;
     return 0;
 }
@@ -57,8 +72,14 @@ static int write_rows(void *ctx,unsigned first,unsigned rows,const uint8_t *p,si
     if(invariant(x) || first!=x->next || first>H || rows>H-first || !rows || pitch!=W*2u){
         x->broken=1;return -1;
     }
+#ifdef R02S_MOCK_GF
+    x->gf.faults=x->frame_writes==x->fail_write?MID_MOCK_FAIL_WRITE:0;
+    x->gf.fail_write_at=first;
+    if(mid_mock_gf_ops.write(&x->gf,first,rows,p,pitch))return -1;
+#else
     if(x->frame_writes==x->fail_write)return -1;
     memcpy(x->stage+(size_t)first*pitch,p,(size_t)rows*pitch);
+#endif
     x->next+=rows;
     return 0;
 }
@@ -67,8 +88,15 @@ static int commit(void *ctx)
     struct mock *x=ctx;uint8_t *old;
     x->commits++;x->now++;
     if(invariant(x)||x->next!=H){x->broken=1;return -1;}
+#ifdef R02S_MOCK_GF
+    x->gf.faults=x->fail_commit?MID_MOCK_FAIL_VSYNC:0;
+    if(mid_mock_gf_ops.commit(&x->gf))return -1;
+    old=x->front;x->front=x->gf.front.pixels;x->stage=x->gf.staging.pixels;
+    if(x->stage!=old){x->broken=1;return -1;}
+#else
     if(x->fail_commit)return -1;
     old=x->front;x->front=x->stage;x->stage=old;
+#endif
     x->front_id=x->current;x->owned=0;return 0;
 }
 static int abort_frame(void *ctx)
@@ -76,7 +104,12 @@ static int abort_frame(void *ctx)
     struct mock *x=ctx;
     x->aborts++;x->now++;
     if(invariant(x))return -1;
+#ifdef R02S_MOCK_GF
+    x->gf.faults=x->fail_abort?MID_MOCK_FAIL_ABORT:0;
+    if(mid_mock_gf_ops.abort(&x->gf))return -1;
+#else
     if(x->fail_abort)return -1;
+#endif
     x->owned=0;return 0;
 }
 static int cancelled(void *ctx)
@@ -100,6 +133,30 @@ static int write_u32(const uint32_t *fields,size_t n)
     }
     return r02e_write(buf,n*4);
 }
+#ifdef R02S_MOCK_GF
+/* Compare padding on both allocations after every offered image and write
+ * only active pixels to the existing independent R02F byte oracle. */
+static int check_padding(const struct mid_mock_surface *s)
+{
+    unsigned r;size_t col;
+    for(r=0;r<H;r++)
+        for(col=W*2u;col<s->pitch;col++)
+            if(s->pixels[(size_t)r*s->pitch+col]!=0xa5)return -1;
+    return 0;
+}
+static int write_front(void)
+{
+    unsigned r;
+    if(m.gf.owned!=m.owned || m.gf.blocked!=presenter.blocked ||
+       m.gf.front.pixels!=m.front || m.gf.staging.pixels!=m.stage ||
+       m.gf.commits!=playback.stats.presented ||
+       check_padding(&m.gf.front)||check_padding(&m.gf.staging))
+        return -1;
+    for(r=0;r<H;r++)
+        if(r02e_write(m.gf.front.pixels+r*m.gf.front.pitch,W*2u))return -1;
+    return 0;
+}
+#endif
 static int present(u8 *p)
 {
     const unsigned i=frames;
@@ -146,7 +203,13 @@ static int present(u8 *p)
             (uint32_t)(playback.stats.attempt_ms_total-total),
             m.owned|(presenter.blocked<<1)};
         if(write_u32(record,sizeof record/sizeof record[0]) ||
-           r02e_write(p,N*3/2) || r02e_write(m.front,PACKED))return 46;
+           r02e_write(p,N*3/2) ||
+#ifdef R02S_MOCK_GF
+           write_front()
+#else
+           r02e_write(m.front,PACKED)
+#endif
+           )return 46;
     }
     return 0;
 }
@@ -186,9 +249,21 @@ int smoke_main(void)
     if(!r02e_fixture_len||r02e_fixture_len>MAX_INPUT)return 11;
     scratch=r02e_alloc(W*2u*BAND);
     bytes=r02e_alloc(r02e_fixture_len+64);
+#ifdef R02S_MOCK_GF
+    m.front=r02e_alloc(FRONT_PITCH*H);m.stage=r02e_alloc(STAGE_PITCH*H);
+    if(!scratch||!bytes||!m.front||!m.stage){rc=12;goto cleanup;}
+    memset(m.front,0xa5,FRONT_PITCH*H);memset(m.stage,0xa5,STAGE_PITCH*H);
+    {
+        struct mid_mock_surface a={m.front,FRONT_PITCH*H,FRONT_PITCH,W,H,MID_MOCK_ARGB1555_LE};
+        struct mid_mock_surface b={m.stage,STAGE_PITCH*H,STAGE_PITCH,W,H,MID_MOCK_ARGB1555_LE};
+        if(mid_mock_gf_init(&m.gf,&a,&b)){rc=12;goto cleanup;}
+    }
+#else
     m.front=r02e_alloc(PACKED);m.stage=r02e_alloc(PACKED);
     if(!scratch||!bytes||!m.front||!m.stage){rc=12;goto cleanup;}
-    memset(m.front,0xa5,PACKED);m.front_id=UINT32_MAX;
+    memset(m.front,0xa5,PACKED);
+#endif
+    m.front_id=UINT32_MAX;
     memcpy(bytes,r02e_fixture,r02e_fixture_len);memset(bytes+r02e_fixture_len,0,64);
     if(mid_presenter_init(&presenter,&ops,&m) ||
         mid_playback_init(&playback,&presenter,clock_ms,&m,12)){rc=19;goto cleanup;}
@@ -223,3 +298,4 @@ cleanup:
 #ifdef R02E_HOST
 int main(void){return smoke_main();}
 #endif
+

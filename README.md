@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-26) — R02R (partial). Native QNX 6.3.2A GF clients compiled at -O0 and -O2 and linked through a build-only stand-in; all five imports matched the exact MID reference runtime at both optimization levels. Direct linking to the processed reference library was rejected. Four isolated SH4 leaf-function tests also passed on the exact MID library. Actual QNX loading, complete graphics ABI and target operation remain unverified.**
+**Current status (2026-12-26) — R02S (partial). Eight isolated SH4 graphics wrapper cases passed on the fingerprinted HIGH equivalent of the MID reference. The new padded RAM-only renderer passed all 120 decoded frame executions (94 commits and controlled failure/drop paths), preserving padding and visible-front byte parity. R02R native narrow-link evidence remains valid; direct GF linking, complete graphics ABI, target loading and actual screen operation remain unverified.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -27,6 +27,7 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [R02P graphics header candidates and reference inventory](docs/R02P_PROGRESS.md)
 - [R02Q graphics header comparison and SH4 leaf-function probe](docs/R02Q_PROGRESS.md)
 - [R02R native GF link-contract tests](docs/R02R_PROGRESS.md)
+- [R02S isolated wrapper and padded mock renderer tests](docs/R02S_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)
@@ -214,12 +215,20 @@ provider. Advanced Graphics TDK and Graphics Core Patch 331 are not blockers
 for the next offline checks, but authorized original graphics development
 files remain valuable. See [R02R](docs/R02R_PROGRESS.md).
 
+R02S extends the reference evidence with restricted SH4 wrapper-path probes
+and integrates a pitch-aware RAM-only mock with the pinned decoder. Two
+different padded pitches are modeled; finish, sync and publish are simulated
+checkpoints with failure handling, not actual GF hardware operations. All
+120 host frame executions and original-regression outputs passed. See
+[R02S](docs/R02S_PROGRESS.md).
+
 ## 6. Next development gates
 
-1. Extend the narrow verified GF contract to additional graphics calls and
-   prepare a mock-only display adapter. A direct development link library
-   and actual target loader/ABI behavior remain unverified; authorized original
-   graphics development files are welcome for comparison.
+1. Extend the narrow GF contract to validated reference call paths and test
+   the new padded mock adapter on strict base-SH4 Linux and native compile-only
+   QNX. A direct development link library, complete ABI and actual target
+   loader behavior remain unverified; authorized original graphics development
+   files are welcome for comparison.
 2. Identify the intended head unit ZUSB and HMI build with read-only
    diagnostics before hardware-specific experiments.
 3. Reproduce the exact HMI sample and verify target ABI, endian order,

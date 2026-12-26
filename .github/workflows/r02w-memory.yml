@@ -1,0 +1,34 @@
+name: R02W graphics memory policy
+on:
+  push:
+    paths:
+      - 'src/mid_gf_memory.*'
+      - 'src/mid_gf_guard.*'
+      - 'tests/test_mid_gf_*.c'
+      - 'tests/test_probe_gf*.py'
+      - 'tools/probe_gf*.py'
+      - 'tools/audit_*.py'
+      - 'run_r02w_memory_tests.sh'
+      - 'run_r02v_guard_tests.sh'
+      - '.github/workflows/r02w-memory.yml'
+  pull_request:
+    paths:
+      - 'src/mid_gf_memory.*'
+      - 'src/mid_gf_guard.*'
+      - 'tests/test_mid_gf_*.c'
+      - 'tests/test_probe_gf*.py'
+      - 'tools/probe_gf*.py'
+      - 'tools/audit_*.py'
+      - 'run_r02w_memory_tests.sh'
+      - 'run_r02v_guard_tests.sh'
+      - '.github/workflows/r02w-memory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: RAM policy, pattern and previous guard regression
+        run: bash run_r02w_memory_tests.sh

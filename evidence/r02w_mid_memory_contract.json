@@ -1,0 +1,1040 @@
+{
+  "scope": "isolated SH4 caller-side; synthetic allocator, locks, services, buffers",
+  "library_sha256": "6434e3742f3fbe524a7a70c0dff40de8f57b8b8ae268b9ed7d97224e190c7f5b",
+  "qemu_version": "qemu-sh4 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)",
+  "functions": {
+    "gf_context_create": {
+      "function_sha256": "4ab212545451fb76f6d811a3780a407bd55ba16b5fc2216b2a9abb3363564fa3",
+      "cases": [
+        {
+          "case": "empty_list",
+          "calls": [
+            "allocate",
+            "init",
+            "lock",
+            "unlock"
+          ],
+          "return_status": 0,
+          "output_published": true,
+          "lock_status": 0,
+          "unlock_status": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "prepend_list",
+          "calls": [
+            "allocate",
+            "init",
+            "lock",
+            "unlock"
+          ],
+          "return_status": 0,
+          "output_published": true,
+          "lock_status": 0,
+          "unlock_status": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "allocation_failed",
+          "calls": [
+            "allocate"
+          ],
+          "return_status": 1,
+          "output_published": false,
+          "lock_status": 0,
+          "unlock_status": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "lock_error_ignored",
+          "calls": [
+            "allocate",
+            "init",
+            "lock",
+            "unlock"
+          ],
+          "return_status": 0,
+          "output_published": true,
+          "lock_status": 19,
+          "unlock_status": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "unlock_error_ignored",
+          "calls": [
+            "allocate",
+            "init",
+            "lock",
+            "unlock"
+          ],
+          "return_status": 0,
+          "output_published": true,
+          "lock_status": 0,
+          "unlock_status": 23,
+          "all_assertions_matched": true
+        }
+      ]
+    },
+    "gf_context_free": {
+      "function_sha256": "f3e7b595597f5f1eed7a0fbb6700605541f6d78ae83e7a18f4fdf0ed93dd845d",
+      "cases": [
+        {
+          "case": "locked_context",
+          "calls": [
+            "error"
+          ],
+          "local_free_called": false,
+          "lock_status": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "head_no_scratch",
+          "calls": [
+            "lock",
+            "unlock",
+            "ctx_free"
+          ],
+          "local_free_called": true,
+          "lock_status": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "head_with_scratch",
+          "calls": [
+            "scratch_free",
+            "lock",
+            "unlock",
+            "ctx_free"
+          ],
+          "local_free_called": true,
+          "lock_status": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "second_item",
+          "calls": [
+            "scratch_free",
+            "lock",
+            "unlock",
+            "ctx_free"
+          ],
+          "local_free_called": true,
+          "lock_status": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "not_registered",
+          "calls": [
+            "lock",
+            "unlock",
+            "ctx_free"
+          ],
+          "local_free_called": true,
+          "lock_status": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "lock_error_ignored",
+          "calls": [
+            "lock",
+            "unlock",
+            "ctx_free"
+          ],
+          "local_free_called": true,
+          "lock_status": 19,
+          "all_assertions_matched": true
+        }
+      ]
+    },
+    "gf_context_set_surface": {
+      "function_sha256": "399b67c0be60acabde1d259d9b9b66e6cac3339375978e84ebb35e2cc46013e1",
+      "cases": [
+        {
+          "case": "initial_binding",
+          "calls": [
+            "realloc"
+          ],
+          "return_status": 0,
+          "scratch_request": 800,
+          "binding_changed": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "locked",
+          "calls": [
+            "error"
+          ],
+          "return_status": 8,
+          "scratch_request": null,
+          "binding_changed": false,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "same_surface_no_revalidation",
+          "calls": [],
+          "return_status": 0,
+          "scratch_request": null,
+          "binding_changed": false,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "missing_core",
+          "calls": [
+            "error"
+          ],
+          "return_status": 7,
+          "scratch_request": null,
+          "binding_changed": false,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "scratch_already_large",
+          "calls": [],
+          "return_status": 0,
+          "scratch_request": null,
+          "binding_changed": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "realloc_fails",
+          "calls": [
+            "realloc",
+            "error"
+          ],
+          "return_status": 1,
+          "scratch_request": 800,
+          "binding_changed": false,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "same_driver_switch",
+          "calls": [],
+          "return_status": 0,
+          "scratch_request": null,
+          "binding_changed": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "different_device_switch",
+          "calls": [],
+          "return_status": 0,
+          "scratch_request": null,
+          "binding_changed": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "changed_flag_switch",
+          "calls": [],
+          "return_status": 0,
+          "scratch_request": null,
+          "binding_changed": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "zero_geometry",
+          "calls": [],
+          "return_status": 0,
+          "scratch_request": null,
+          "binding_changed": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "undersized_pitch_not_checked",
+          "calls": [],
+          "return_status": 0,
+          "scratch_request": null,
+          "binding_changed": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "double_scratch_multiplier",
+          "calls": [
+            "realloc"
+          ],
+          "return_status": 0,
+          "scratch_request": 1600,
+          "binding_changed": true,
+          "all_assertions_matched": true
+        }
+      ]
+    },
+    "gf_context_unset_surface": {
+      "function_sha256": "8eda039201a074941be4cbdcb03e9fa2525fa34a4134231a3defd1609eb091b8",
+      "cases": [
+        {
+          "case": "bound",
+          "return_status": 0,
+          "cached_fields_cleared": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "already_unbound",
+          "return_status": 0,
+          "cached_fields_cleared": false,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "locked",
+          "return_status": 8,
+          "cached_fields_cleared": false,
+          "all_assertions_matched": true
+        }
+      ]
+    },
+    "gf_surface_attach": {
+      "function_sha256": "2bae7604455ba7a43769d70b741dcf711d5603ccfe20b612952d4ac17c1fb289",
+      "cases": [
+        {
+          "case": "padded",
+          "calls": [
+            "format",
+            "core",
+            "alloc",
+            "init"
+          ],
+          "return_status": 0,
+          "requested_pitch": 1664,
+          "pointer_nonzero": true,
+          "output_published": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "tight",
+          "calls": [
+            "format",
+            "core",
+            "alloc",
+            "init"
+          ],
+          "return_status": 0,
+          "requested_pitch": 1600,
+          "pointer_nonzero": true,
+          "output_published": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "too_small_pitch",
+          "calls": [
+            "format",
+            "core",
+            "alloc",
+            "init"
+          ],
+          "return_status": 0,
+          "requested_pitch": 2,
+          "pointer_nonzero": true,
+          "output_published": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "zero_geometry",
+          "calls": [
+            "format",
+            "core",
+            "alloc",
+            "init"
+          ],
+          "return_status": 0,
+          "requested_pitch": 1664,
+          "pointer_nonzero": true,
+          "output_published": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "null_pointer",
+          "calls": [
+            "format",
+            "core",
+            "alloc",
+            "init"
+          ],
+          "return_status": 0,
+          "requested_pitch": 1664,
+          "pointer_nonzero": false,
+          "output_published": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "negative_pitch",
+          "calls": [
+            "format",
+            "core",
+            "alloc",
+            "init"
+          ],
+          "return_status": 0,
+          "requested_pitch": -2,
+          "pointer_nonzero": true,
+          "output_published": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "format_rejected",
+          "calls": [
+            "format",
+            "error"
+          ],
+          "return_status": 7,
+          "requested_pitch": 1664,
+          "pointer_nonzero": true,
+          "output_published": false,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "both_format_bits",
+          "calls": [
+            "format",
+            "error"
+          ],
+          "return_status": 7,
+          "requested_pitch": 1664,
+          "pointer_nonzero": true,
+          "output_published": false,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "optional_core_failure",
+          "calls": [
+            "format",
+            "core",
+            "alloc",
+            "init"
+          ],
+          "return_status": 0,
+          "requested_pitch": 1664,
+          "pointer_nonzero": true,
+          "output_published": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "required_core_failure",
+          "calls": [
+            "format",
+            "core",
+            "error"
+          ],
+          "return_status": 23,
+          "requested_pitch": 1664,
+          "pointer_nonzero": true,
+          "output_published": false,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "alloc_failed",
+          "calls": [
+            "format",
+            "core",
+            "alloc",
+            "error"
+          ],
+          "return_status": 1,
+          "requested_pitch": 1664,
+          "pointer_nonzero": true,
+          "output_published": false,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "init_failed",
+          "calls": [
+            "format",
+            "core",
+            "alloc",
+            "init",
+            "free",
+            "error"
+          ],
+          "return_status": 1,
+          "requested_pitch": 1664,
+          "pointer_nonzero": true,
+          "output_published": false,
+          "all_assertions_matched": true
+        }
+      ]
+    },
+    "gf_surface_reattach": {
+      "function_sha256": "8bdf2867f24ebe32f946a37e2a30a6ee05f1d90e563eb64f57eb61b2d4052c31",
+      "cases": [
+        {
+          "case": "padded",
+          "calls": [],
+          "return_status": 0,
+          "geometry_replaced": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "null_and_zero",
+          "calls": [],
+          "return_status": 0,
+          "geometry_replaced": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "negative_pitch",
+          "calls": [],
+          "return_status": 0,
+          "geometry_replaced": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "palette_valid",
+          "calls": [
+            "copy"
+          ],
+          "return_status": 0,
+          "geometry_replaced": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "palette_size_mismatch",
+          "calls": [],
+          "return_status": 7,
+          "geometry_replaced": false,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "palette_null_data",
+          "calls": [],
+          "return_status": 7,
+          "geometry_replaced": false,
+          "all_assertions_matched": true
+        }
+      ]
+    },
+    "gf_surface_get_info": {
+      "function_sha256": "763c91f5d4b35da101e08dfdcefde9750df0cc33f7caa3eee68e80493339d015",
+      "cases": [
+        {
+          "case": "padded",
+          "pitch_word": "0x680",
+          "reported_flags": "0x20",
+          "pointer_nonzero": true,
+          "reported_byte_count": 44,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "tight",
+          "pitch_word": "0x640",
+          "reported_flags": "0x20",
+          "pointer_nonzero": true,
+          "reported_byte_count": 44,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "invalid_pitch_returned",
+          "pitch_word": "0xffffffff",
+          "reported_flags": "0x20",
+          "pointer_nonzero": true,
+          "reported_byte_count": 44,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "zero_geometry",
+          "pitch_word": "0x680",
+          "reported_flags": "0x20",
+          "pointer_nonzero": true,
+          "reported_byte_count": 44,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "null_address",
+          "pitch_word": "0x680",
+          "reported_flags": "0x20",
+          "pointer_nonzero": false,
+          "reported_byte_count": 44,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "core_absent_bit_cleared",
+          "pitch_word": "0x680",
+          "reported_flags": "0x0",
+          "pointer_nonzero": true,
+          "reported_byte_count": 44,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "palette",
+          "pitch_word": "0x680",
+          "reported_flags": "0x20",
+          "pointer_nonzero": true,
+          "reported_byte_count": 44,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "unaligned_output",
+          "pitch_word": "0x680",
+          "reported_flags": "0x20",
+          "pointer_nonzero": true,
+          "reported_byte_count": 44,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "mixed_flags",
+          "pitch_word": "0x680",
+          "reported_flags": "0xd0",
+          "pointer_nonzero": true,
+          "reported_byte_count": 44,
+          "all_assertions_matched": true
+        }
+      ]
+    },
+    "gf_surface_free": {
+      "function_sha256": "8137aa10f48cd4411652e84535cf7de3441327033fbc8213a1aafc739b3d549c",
+      "cases": [
+        {
+          "case": "head",
+          "calls": [
+            "lock",
+            "unlock",
+            "release"
+          ],
+          "release_called": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "middle",
+          "calls": [
+            "lock",
+            "unlock",
+            "release"
+          ],
+          "release_called": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "lock_failure",
+          "calls": [
+            "lock"
+          ],
+          "release_called": false,
+          "all_assertions_matched": true
+        }
+      ]
+    },
+    "_gf_surface_free": {
+      "function_sha256": "448decd30f97d9082d437cbab2225948bac2e5c57c617ab355ea016d804b5c49",
+      "cases": [
+        {
+          "case": "one_bound_context",
+          "calls": [
+            "service_free",
+            "lock",
+            "unlock",
+            "surface_free"
+          ],
+          "synthetic_service_return": 0,
+          "main_binding_cleared": true,
+          "other_cached_fields_left_intact": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "two_bound_contexts",
+          "calls": [
+            "service_free",
+            "aux_free",
+            "lock",
+            "unlock",
+            "surface_free"
+          ],
+          "synthetic_service_return": 0,
+          "main_binding_cleared": true,
+          "other_cached_fields_left_intact": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "service_failure_still_frees",
+          "calls": [
+            "service_free",
+            "aux_free",
+            "lock",
+            "unlock",
+            "surface_free"
+          ],
+          "synthetic_service_return": 23,
+          "main_binding_cleared": true,
+          "other_cached_fields_left_intact": true,
+          "all_assertions_matched": true
+        }
+      ]
+    },
+    "iod_surface_get_by_sid": {
+      "function_sha256": "8747d3f5759897f38973a4547734ed9369159eba15c8f197deb4d443a1f1a01d",
+      "cases": [
+        {
+          "case": "shared_mapping_aligned",
+          "calls": [
+            "memset",
+            "message",
+            "open",
+            "seek",
+            "map",
+            "close",
+            "offset"
+          ],
+          "return_status": 0,
+          "mock_mapping_fields_published": true,
+          "alignment_adjustment": 0,
+          "mapping_length": 900000,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "alignment_adjusted",
+          "calls": [
+            "memset",
+            "message",
+            "open",
+            "seek",
+            "map",
+            "close",
+            "offset"
+          ],
+          "return_status": 0,
+          "mock_mapping_fields_published": true,
+          "alignment_adjustment": 4093,
+          "mapping_length": 900000,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "small_pitch_forwarded",
+          "calls": [
+            "memset",
+            "message",
+            "open",
+            "seek",
+            "map",
+            "close",
+            "offset"
+          ],
+          "return_status": 0,
+          "mock_mapping_fields_published": true,
+          "alignment_adjustment": 0,
+          "mapping_length": 900000,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "zero_dimensions_forwarded",
+          "calls": [
+            "memset",
+            "message",
+            "open",
+            "seek",
+            "map",
+            "close",
+            "offset"
+          ],
+          "return_status": 0,
+          "mock_mapping_fields_published": true,
+          "alignment_adjustment": 0,
+          "mapping_length": 900000,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "short_mapping_forwarded",
+          "calls": [
+            "memset",
+            "message",
+            "open",
+            "seek",
+            "map",
+            "close",
+            "offset"
+          ],
+          "return_status": 0,
+          "mock_mapping_fields_published": true,
+          "alignment_adjustment": 4093,
+          "mapping_length": 1,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "message_failed",
+          "calls": [
+            "memset",
+            "message"
+          ],
+          "return_status": 23,
+          "mock_mapping_fields_published": false,
+          "alignment_adjustment": null,
+          "mapping_length": null,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "type1_no_mapping",
+          "calls": [
+            "memset",
+            "message"
+          ],
+          "return_status": 0,
+          "mock_mapping_fields_published": false,
+          "alignment_adjustment": null,
+          "mapping_length": null,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "unknown_type_no_mapping",
+          "calls": [
+            "memset",
+            "message"
+          ],
+          "return_status": 0,
+          "mock_mapping_fields_published": false,
+          "alignment_adjustment": null,
+          "mapping_length": null,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "open_failed",
+          "calls": [
+            "memset",
+            "message",
+            "open"
+          ],
+          "return_status": 4,
+          "mock_mapping_fields_published": false,
+          "alignment_adjustment": null,
+          "mapping_length": null,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "mapping_failed",
+          "calls": [
+            "memset",
+            "message",
+            "open",
+            "seek",
+            "map",
+            "close"
+          ],
+          "return_status": 4,
+          "mock_mapping_fields_published": false,
+          "alignment_adjustment": null,
+          "mapping_length": 900000,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "negative_length_forwarded",
+          "calls": [
+            "memset",
+            "message",
+            "open",
+            "seek",
+            "map",
+            "close"
+          ],
+          "return_status": 4,
+          "mock_mapping_fields_published": false,
+          "alignment_adjustment": null,
+          "mapping_length": -1,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "physical_query_failed",
+          "calls": [
+            "memset",
+            "message",
+            "open",
+            "seek",
+            "map",
+            "close",
+            "offset",
+            "unmap"
+          ],
+          "return_status": 4,
+          "mock_mapping_fields_published": false,
+          "alignment_adjustment": null,
+          "mapping_length": 900000,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "close_failed_ignored",
+          "calls": [
+            "memset",
+            "message",
+            "open",
+            "seek",
+            "map",
+            "close",
+            "offset"
+          ],
+          "return_status": 0,
+          "mock_mapping_fields_published": true,
+          "alignment_adjustment": 0,
+          "mapping_length": 900000,
+          "all_assertions_matched": true
+        }
+      ]
+    },
+    "iod_surface_free": {
+      "function_sha256": "b9b4e31c083f3bee9bdda7ec19edb0a33663b13a1896acbf1a8d6b9df015ed57",
+      "cases": [
+        {
+          "case": "mapped_and_aux",
+          "calls": [
+            "unmap",
+            "free",
+            "message"
+          ],
+          "return_status": 0,
+          "mock_unmap_return": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "unmap_error_ignored",
+          "calls": [
+            "unmap",
+            "message"
+          ],
+          "return_status": 0,
+          "mock_unmap_return": 19,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "service_failure",
+          "calls": [
+            "unmap",
+            "message"
+          ],
+          "return_status": 23,
+          "mock_unmap_return": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "no_service_id",
+          "calls": [
+            "unmap"
+          ],
+          "return_status": 0,
+          "mock_unmap_return": 19,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "no_mapping",
+          "calls": [
+            "message"
+          ],
+          "return_status": 0,
+          "mock_unmap_return": 0,
+          "all_assertions_matched": true
+        }
+      ]
+    }
+  },
+  "case_count": 77,
+  "static_mapping_sites": [
+    {
+      "caller": "iod_surface_alloc",
+      "callee": "_gf_get_disp_format",
+      "site_matched": true,
+      "caller_sha256": "547af893cb828ead2afcb2fe43ff298ce8eec8a9d507a011526c4f2e59b52850"
+    },
+    {
+      "caller": "iod_surface_alloc",
+      "callee": "iod_msg",
+      "site_matched": true,
+      "caller_sha256": "547af893cb828ead2afcb2fe43ff298ce8eec8a9d507a011526c4f2e59b52850"
+    },
+    {
+      "caller": "iod_surface_alloc",
+      "callee": "iod_msg",
+      "site_matched": true,
+      "caller_sha256": "547af893cb828ead2afcb2fe43ff298ce8eec8a9d507a011526c4f2e59b52850"
+    },
+    {
+      "caller": "iod_surface_alloc",
+      "callee": "shm_open",
+      "site_matched": true,
+      "caller_sha256": "547af893cb828ead2afcb2fe43ff298ce8eec8a9d507a011526c4f2e59b52850"
+    },
+    {
+      "caller": "iod_surface_alloc",
+      "callee": "lseek",
+      "site_matched": true,
+      "caller_sha256": "547af893cb828ead2afcb2fe43ff298ce8eec8a9d507a011526c4f2e59b52850"
+    },
+    {
+      "caller": "iod_surface_alloc",
+      "callee": "mmap",
+      "site_matched": true,
+      "caller_sha256": "547af893cb828ead2afcb2fe43ff298ce8eec8a9d507a011526c4f2e59b52850"
+    },
+    {
+      "caller": "iod_surface_alloc",
+      "callee": "close",
+      "site_matched": true,
+      "caller_sha256": "547af893cb828ead2afcb2fe43ff298ce8eec8a9d507a011526c4f2e59b52850"
+    },
+    {
+      "caller": "iod_surface_alloc",
+      "callee": "mem_offset64",
+      "site_matched": true,
+      "caller_sha256": "547af893cb828ead2afcb2fe43ff298ce8eec8a9d507a011526c4f2e59b52850"
+    },
+    {
+      "caller": "iod_surface_alloc",
+      "callee": "munmap",
+      "site_matched": true,
+      "caller_sha256": "547af893cb828ead2afcb2fe43ff298ce8eec8a9d507a011526c4f2e59b52850"
+    },
+    {
+      "caller": "iod_surface_alloc",
+      "callee": "mmap",
+      "site_matched": true,
+      "caller_sha256": "547af893cb828ead2afcb2fe43ff298ce8eec8a9d507a011526c4f2e59b52850"
+    },
+    {
+      "caller": "iod_surface_alloc",
+      "callee": "malloc",
+      "site_matched": true,
+      "caller_sha256": "547af893cb828ead2afcb2fe43ff298ce8eec8a9d507a011526c4f2e59b52850"
+    },
+    {
+      "caller": "iod_surface_alloc",
+      "callee": "mem_offset64",
+      "site_matched": true,
+      "caller_sha256": "547af893cb828ead2afcb2fe43ff298ce8eec8a9d507a011526c4f2e59b52850"
+    },
+    {
+      "caller": "gf_surface_attach_by_sid",
+      "callee": "calloc",
+      "site_matched": true,
+      "caller_sha256": "c7c73e1ae81351018438b231dca2237ec4266570b92b4246be2ddec9e1be56ed"
+    },
+    {
+      "caller": "gf_surface_attach_by_sid",
+      "callee": "iod_surface_get_by_sid",
+      "site_matched": true,
+      "caller_sha256": "c7c73e1ae81351018438b231dca2237ec4266570b92b4246be2ddec9e1be56ed"
+    },
+    {
+      "caller": "gf_surface_attach_by_sid",
+      "callee": "_gf_dev_get_corefuncs",
+      "site_matched": true,
+      "caller_sha256": "c7c73e1ae81351018438b231dca2237ec4266570b92b4246be2ddec9e1be56ed"
+    },
+    {
+      "caller": "gf_surface_attach_by_sid",
+      "callee": "private initializer",
+      "site_matched": true,
+      "caller_sha256": "c7c73e1ae81351018438b231dca2237ec4266570b92b4246be2ddec9e1be56ed"
+    },
+    {
+      "caller": "gf_surface_attach_by_sid",
+      "callee": "_gf_get_format",
+      "site_matched": true,
+      "caller_sha256": "c7c73e1ae81351018438b231dca2237ec4266570b92b4246be2ddec9e1be56ed"
+    },
+    {
+      "caller": "gf_surface_attach_by_sid",
+      "callee": "free",
+      "site_matched": true,
+      "caller_sha256": "c7c73e1ae81351018438b231dca2237ec4266570b92b4246be2ddec9e1be56ed"
+    },
+    {
+      "caller": "gf_surface_attach_by_sid",
+      "callee": "_gf_dev_set_error",
+      "site_matched": true,
+      "caller_sha256": "c7c73e1ae81351018438b231dca2237ec4266570b92b4246be2ddec9e1be56ed"
+    }
+  ],
+  "real_mapping_proven": false,
+  "actual_driver_lifetime_proven": false,
+  "target_runtime_tested": false
+}

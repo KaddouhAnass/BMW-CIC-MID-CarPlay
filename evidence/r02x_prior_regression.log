@@ -1,0 +1,26 @@
+R02W RAM pattern: 384000 pixels, 60 bands, padding/front/canaries intact
+R02W memory/lifetime scenarios passed: 67
+R02W RAM pattern: 384000 pixels, 60 bands, padding/front/canaries intact
+R02W memory/lifetime scenarios passed: 67
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+R02V guarded policy scenarios passed: 78
+R02V guarded policy scenarios passed: 78
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

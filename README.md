@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-26) — R02Q (partial). R02O linked all ten native QNX SH4 benchmarks. R02Q verified the return type and written field offsets of an isolated GF function in four SH4 emulation cases, using the previously matched HIGH reference code. A native graphics client build, complete ABI and target graphics behavior remain open.**
+**Current status (2026-12-26) — R02R (partial). Native QNX 6.3.2A GF clients compiled at -O0 and -O2 and linked through a build-only stand-in; all five imports matched the exact MID reference runtime at both optimization levels. Direct linking to the processed reference library was rejected. Four isolated SH4 leaf-function tests also passed on the exact MID library. Actual QNX loading, complete graphics ABI and target operation remain unverified.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -26,6 +26,7 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [R02O upgraded SH4 builds and SDK comparison](docs/R02O_PROGRESS.md)
 - [R02P graphics header candidates and reference inventory](docs/R02P_PROGRESS.md)
 - [R02Q graphics header comparison and SH4 leaf-function probe](docs/R02Q_PROGRESS.md)
+- [R02R native GF link-contract tests](docs/R02R_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)
@@ -202,12 +203,23 @@ aspects and need individual declaration review. See
 [R02O](docs/R02O_PROGRESS.md), [R02P](docs/R02P_PROGRESS.md) and
 [R02Q](docs/R02Q_PROGRESS.md).
 
+In R02R the licensed QNX environment was recovered, and the narrow graphics
+contract passed native SH compilation. A 64-bit member causes 72-byte tail
+padding on the compiler; the corrected test storage uses two 32-bit words.
+Direct linking to the processed MID runtime was rejected because its useful
+link-time sections were absent. A build-only stand-in enabled a native client
+with the expected GF relocation; all five requirements matched the exact
+MID libraries at both optimization levels. The stand-in is never a runtime
+provider. Advanced Graphics TDK and Graphics Core Patch 331 are not blockers
+for the next offline checks, but authorized original graphics development
+files remain valuable. See [R02R](docs/R02R_PROGRESS.md).
+
 ## 6. Next development gates
 
-1. Validate the GF header candidate, establish a compatible private SH4
-   link library, and compare the resulting client imports against the
-   reference GF library. Authorized original graphics development files
-   are welcome for comparison.
+1. Extend the narrow verified GF contract to additional graphics calls and
+   prepare a mock-only display adapter. A direct development link library
+   and actual target loader/ABI behavior remain unverified; authorized original
+   graphics development files are welcome for comparison.
 2. Identify the intended head unit ZUSB and HMI build with read-only
    diagnostics before hardware-specific experiments.
 3. Reproduce the exact HMI sample and verify target ABI, endian order,

@@ -126,10 +126,12 @@ bash run_r02s_mock_pipeline.sh /private/pinned-h264bsd host
 bash run_r02s_mock_pipeline.sh /private/pinned-h264bsd sh4
 ```
 
-The first command has been tested locally. The latter uses the existing
-strict base-SH4 Linux emulation recipe; the new integration has not yet
-been independently executed on that architecture. A public-only CI
-workflow is supplied. No private SDK, firmware, or license is used by CI.
+At the R02S checkpoint, the first command had been tested locally; the
+second was prepared but not yet independently executed. **Update (R02T):**
+the corrected public-only CI passed the second command, along with the
+host run. See [R02T](R02T_PROGRESS.md) for the exact MID repetition and
+native compile-only results. No private SDK, firmware, or license is
+used by CI.
 
 ## Next gate
 

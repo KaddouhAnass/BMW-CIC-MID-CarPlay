@@ -1,0 +1,397 @@
+{
+  "scope": "Native compile-only; no target execution, no GF imports, no display access, no firmware or binaries published.",
+  "toolchain": "QNX Momentics 6.3.0 SP3 + Core OS 6.3.2A; qconfig reports 6.3.2; GCC 3.3.5, gcc_ntoshle, explicit -m4, -O2",
+  "online_activation_verified": false,
+  "initial_build": "GCC 3.3.5 -W -Werror rejected valid aggregate zero initialization in mid_playback_init; final recipe retains -Wall -Werror and omits legacy -W, no source modifications",
+  "verified_staged_file_count": 78,
+  "reference_libc_sha256": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+  "fixtures": {
+    "motion": "309b4a0ad2eb2e20eb37fa267aedf07eb9175cbd91de0816e5d819913e096aa5",
+    "multislice": "bec28a4a5131b19b40c9abb90b6df116372e8e17691c918c9a18c24e26c31f47"
+  },
+  "builds": [
+    {
+      "fixture": "motion",
+      "fault_mode": 0,
+      "elf_class": "ELF32",
+      "endianness": "little",
+      "machine": "SuperH",
+      "flags": "0x9",
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "needed": [
+        "libc.so.2"
+      ],
+      "file_bytes": 291111,
+      "pt_load_mem_bytes": 5512568,
+      "pt_load_zero_fill_bytes": 5250844,
+      "audit": {
+        "all_symbols_matched": true,
+        "executable_sha256": "ad2f27e86d18dfb4e7ebb47b4b5cbc4600d5e6bc0d6dbbef739df4fb9d043445",
+        "provider_flags": "0x9",
+        "provider_sha256": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+        "provider_soname": "libc.so.2",
+        "relocation_types": [
+          162,
+          164
+        ],
+        "requirements": [
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "__get_errno_ptr",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "_init_libc",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "atexit",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": 4,
+            "kind": 1,
+            "name": "errno",
+            "provider_sizes": [
+              4
+            ],
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "exit",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "memcpy",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "memset",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "write",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          }
+        ],
+        "runtime_compatibility_verified": false
+      }
+    },
+    {
+      "fixture": "motion",
+      "fault_mode": 1,
+      "elf_class": "ELF32",
+      "endianness": "little",
+      "machine": "SuperH",
+      "flags": "0x9",
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "needed": [
+        "libc.so.2"
+      ],
+      "file_bytes": 291431,
+      "pt_load_mem_bytes": 5512888,
+      "pt_load_zero_fill_bytes": 5250844,
+      "audit": {
+        "all_symbols_matched": true,
+        "executable_sha256": "0fe6ec26bcefc5f28e8750635b53c09fcd266b98553e8a747360d4cc1d9e2a65",
+        "provider_flags": "0x9",
+        "provider_sha256": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+        "provider_soname": "libc.so.2",
+        "relocation_types": [
+          162,
+          164
+        ],
+        "requirements": [
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "__get_errno_ptr",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "_init_libc",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "atexit",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": 4,
+            "kind": 1,
+            "name": "errno",
+            "provider_sizes": [
+              4
+            ],
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "exit",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "memcpy",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "memset",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "write",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          }
+        ],
+        "runtime_compatibility_verified": false
+      }
+    },
+    {
+      "fixture": "multislice",
+      "fault_mode": 0,
+      "elf_class": "ELF32",
+      "endianness": "little",
+      "machine": "SuperH",
+      "flags": "0x9",
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "needed": [
+        "libc.so.2"
+      ],
+      "file_bytes": 230475,
+      "pt_load_mem_bytes": 5451928,
+      "pt_load_zero_fill_bytes": 5250848,
+      "audit": {
+        "all_symbols_matched": true,
+        "executable_sha256": "63911425af253262a255995f203e0eb0f5810b3d6ebf3793214c84359c5f6857",
+        "provider_flags": "0x9",
+        "provider_sha256": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+        "provider_soname": "libc.so.2",
+        "relocation_types": [
+          162,
+          164
+        ],
+        "requirements": [
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "__get_errno_ptr",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "_init_libc",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "atexit",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": 4,
+            "kind": 1,
+            "name": "errno",
+            "provider_sizes": [
+              4
+            ],
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "exit",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "memcpy",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "memset",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "write",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          }
+        ],
+        "runtime_compatibility_verified": false
+      }
+    },
+    {
+      "fixture": "multislice",
+      "fault_mode": 1,
+      "elf_class": "ELF32",
+      "endianness": "little",
+      "machine": "SuperH",
+      "flags": "0x9",
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "needed": [
+        "libc.so.2"
+      ],
+      "file_bytes": 230795,
+      "pt_load_mem_bytes": 5452248,
+      "pt_load_zero_fill_bytes": 5250848,
+      "audit": {
+        "all_symbols_matched": true,
+        "executable_sha256": "4988d81025da0e512cb00e2782ecfc20f262311aaa141c3ae8a7d19241ed954a",
+        "provider_flags": "0x9",
+        "provider_sha256": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+        "provider_soname": "libc.so.2",
+        "relocation_types": [
+          162,
+          164
+        ],
+        "requirements": [
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "__get_errno_ptr",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "_init_libc",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "atexit",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": 4,
+            "kind": 1,
+            "name": "errno",
+            "provider_sizes": [
+              4
+            ],
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "exit",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "memcpy",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "memset",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          },
+          {
+            "copy_bytes": null,
+            "kind": 2,
+            "name": "write",
+            "provider_sizes": null,
+            "status": "present",
+            "weak": false
+          }
+        ],
+        "runtime_compatibility_verified": false
+      }
+    }
+  ],
+  "import_checks": 32,
+  "matched_import_checks": 32,
+  "qnx_runtime_tested": false
+}

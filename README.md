@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-25) — R02P (partial). R02O linked all ten native QNX SH4 benchmark variants with matching reference libc import contracts. A reconstructed GF header now passes ten 32-bit host layout checks, and the additional E89 archive matches the MID reference. SH4 graphics ABI, linking and target execution remain unverified.**
+**Current status (2026-12-26) — R02Q (partial). R02O linked all ten native QNX SH4 benchmarks. R02Q verified the return type and written field offsets of an isolated GF function in four SH4 emulation cases, using the previously matched HIGH reference code. A native graphics client build, complete ABI and target graphics behavior remain open.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -25,6 +25,7 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [R02N graphics ABI audit and upgrade preflight](docs/R02N_PROGRESS.md)
 - [R02O upgraded SH4 builds and SDK comparison](docs/R02O_PROGRESS.md)
 - [R02P graphics header candidates and reference inventory](docs/R02P_PROGRESS.md)
+- [R02Q graphics header comparison and SH4 leaf-function probe](docs/R02Q_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)
@@ -195,7 +196,11 @@ authorized GF header set and matching link library would help; the
 existing MID reference runtime is also a candidate private link provider.
 The SDK FFB helper still lacks one function used by the reference FPGA
 driver, which the reference FFB runtime already exports.
-See [R02O](docs/R02O_PROGRESS.md) and [R02P](docs/R02P_PROGRESS.md).
+In R02Q, four SH4 user-emulation tests resolved the surface-information
+return and output offsets. Two new candidate headers have incompatible
+aspects and need individual declaration review. See
+[R02O](docs/R02O_PROGRESS.md), [R02P](docs/R02P_PROGRESS.md) and
+[R02Q](docs/R02Q_PROGRESS.md).
 
 ## 6. Next development gates
 

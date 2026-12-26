@@ -1,0 +1,44 @@
+name: R02S padded graphics mock
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/mid_mock_gf.*'
+      - 'src/mid_frame*'
+      - 'src/mid_bands.*'
+      - 'src/mid_presenter.*'
+      - 'src/mid_playback.*'
+      - 'tests/test_mid_mock_gf.c'
+      - 'tests/test_probe_gf_wrappers.py'
+      - 'tests/sh4/playback/**'
+      - 'tools/probe_gf_wrappers.py'
+      - 'run_r02f_lifecycle.sh'
+      - 'run_r02s_mock_pipeline.sh'
+      - '.github/workflows/r02s-mock-renderer.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'tools/**'
+      - 'run_r02f_lifecycle.sh'
+      - 'run_r02s_mock_pipeline.sh'
+      - '.github/workflows/r02s-mock-renderer.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 20
+    steps:
+      - name: Install public test dependencies
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git gcc libc6-dev gcc-sh4-linux-gnu qemu-user ffmpeg python3 binutils
+      - uses: actions/checkout@v4
+      - name: Fetch public pinned decoder
+        run: |
+          git clone --no-checkout https://github.com/oneam/h264bsd.git /tmp/h264bsd
+          git -C /tmp/h264bsd checkout --detach 42bcb5d753ad86d84903354bf3c68423c28adb7b
+      - name: Sanitized host pipeline
+        run: bash run_r02s_mock_pipeline.sh /tmp/h264bsd host
+      - name: Strict base-SH4 Linux emulation
+        run: bash run_r02s_mock_pipeline.sh /tmp/h264bsd sh4

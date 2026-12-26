@@ -1,0 +1,67 @@
+{
+  "optimization": "-O0",
+  "executable_flags": "0x8",
+  "target_runtime_tested": false,
+  "executable_sha256": "4f2a30be7a6aff1986ed3c0828d1e7dd199745a219206f769888c7e0664bb615",
+  "provider_sha256": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+  "provider_soname": "libc.so.2",
+  "provider_flags": "0x9",
+  "relocation_types": [
+    162,
+    164
+  ],
+  "requirements": [
+    {
+      "name": "__assert",
+      "kind": 2,
+      "copy_bytes": null,
+      "weak": false,
+      "status": "present",
+      "provider_sizes": null
+    },
+    {
+      "name": "_init_libc",
+      "kind": 2,
+      "copy_bytes": null,
+      "weak": false,
+      "status": "present",
+      "provider_sizes": null
+    },
+    {
+      "name": "atexit",
+      "kind": 2,
+      "copy_bytes": null,
+      "weak": false,
+      "status": "present",
+      "provider_sizes": null
+    },
+    {
+      "name": "errno",
+      "kind": 1,
+      "copy_bytes": 4,
+      "weak": false,
+      "status": "present",
+      "provider_sizes": [
+        4
+      ]
+    },
+    {
+      "name": "exit",
+      "kind": 2,
+      "copy_bytes": null,
+      "weak": false,
+      "status": "present",
+      "provider_sizes": null
+    },
+    {
+      "name": "printf",
+      "kind": 2,
+      "copy_bytes": null,
+      "weak": false,
+      "status": "present",
+      "provider_sizes": null
+    }
+  ],
+  "all_symbols_matched": true,
+  "runtime_compatibility_verified": false
+}

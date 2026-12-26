@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-26) — R02W. All 77 new isolated context, surface-lifetime and synthetic mapping cases passed on exact MID and matched same-revision HIGH; 19 reviewed static mapping sites matched. The RAM memory policy passed 67 optimized and 67 sanitized scenarios, including every pixel of a generated 800x480 padded frame. Two native compile-only QNX links carry strict 0x9 SH4 and matched all 18 reference-libc checks. Actual device mapping, independent ownership/readback, hardware completion, target runtime and CarPlay remain unverified.**
+**Current status (2026-12-26) — R02X. 31 new isolated cases passed on exact MID and same-revision HIGH; local attachment/cleanup and cleared pending flags are not reliable proof of service ownership or committed state. The standalone synchronization/hand-back policy passed 1,124 host assertions and the same sanitized checks. Both native QNX compile-only links matched all eight reference-libc imports each, but carry SH3E 0x8 rather than strict SH4 0x9. Actual hardware ownership, completion, independent readback, mapping, target runtime and CarPlay remain unverified.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -32,6 +32,7 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [R02U exact MID transaction and FPGA path evidence](docs/R02U_PROGRESS.md)
 - [R02V layer-specific contract and guarded policy](docs/R02V_PROGRESS.md)
 - [R02W context, mapping and buffer lifetime](docs/R02W_PROGRESS.md)
+- [R02X synchronization, layer ownership and hand-back](docs/R02X_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)
@@ -260,11 +261,21 @@ checks; front, padding and canaries stayed intact. Native compile-only
 QNX tests link as strict 0x9 SH4. No device mapping, real frame display or
 native execution is demonstrated. See [R02W](docs/R02W_PROGRESS.md).
 
+R02X isolates layer attachment/detachment, multi-layer update, raw state
+IPC and vsync wrappers in 31 cases per reference. Selected paths can
+attach locally without a service call or clean up locally after a service
+failure. Vsync success does not identify a candidate frame, and raw state
+IPC is not proven to reflect committed hardware state. The standalone
+hand-back policy requires matching layer/lease/frame/generation and fresh
+independent observations; it blocks on unresolved updates, lost ownership
+or mismatches. Both native compile-only links carry 0x8, not strict 0x9.
+See [R02X](docs/R02X_PROGRESS.md).
+
 ## 6. Next development gates
 
-1. Investigate independent layer ownership/readback, completion/fence,
-   vsync and safe hand-back semantics (R02X). R02W isolated selected
-   context, mapping and lifetime paths and tested the RAM memory policy.
+1. Integrate the decoder/RAM renderer, memory-lifetime policy and
+   synchronization/hand-back model into one offline transaction with
+   fault injection (R02Y).
    Real mapping, direct development link library, complete ABI, native
    loader behavior and independent evidence sources remain unverified.
    Authorized original graphics development files are welcome for comparison.

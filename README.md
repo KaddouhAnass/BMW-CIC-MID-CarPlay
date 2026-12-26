@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-26) — R02T. All eight restricted wrapper cases passed against the exact MID reference. Sanitized host and strict base-SH4 Linux mock suites each passed 120 synthetic frame executions with identical independent-reference byte hashes. Four QNX 6.3.2A compile-only mock clients linked as SH4 and matched all 32 reference-libc checks. Real GF operation, target runtime, installed head-unit identity and CarPlay remain unverified.**
+**Current status (2026-12-26) — R02U. All 70 isolated transaction cases passed on the exact MID reference and all 70 matched on the same-revision HIGH library. Sixteen reviewed GF/FPGA static call sites were resolved. R02T host/SH4 mock and native compile-only findings remain valid. Real GF allocation, hardware completion, target runtime, installed identity and CarPlay remain unverified.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -29,6 +29,7 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [R02R native GF link-contract tests](docs/R02R_PROGRESS.md)
 - [R02S isolated wrapper and padded mock renderer tests](docs/R02S_PROGRESS.md)
 - [R02T exact MID wrapper, strict SH4 and native mock build](docs/R02T_PROGRESS.md)
+- [R02U exact MID transaction and FPGA path evidence](docs/R02U_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)
@@ -228,14 +229,23 @@ licensed QNX 6.3.2A compile-only mock matrix links four SH4 clients with
 only libc, and all 32 static exact-reference import checks passed. None
 of the QNX binaries ran. See [R02T](docs/R02T_PROGRESS.md).
 
+R02U exercises 70 isolated caller-side cases per reference, including
+simulated positive surface creation, format mappings, completion callbacks,
+layer selection and update failure. The observed wrapper behavior requires
+strict independent validation and a recovery-required latch: a successful
+finish return is not proof of completed transfer, and failed update clears
+pending state. Sixteen reviewed static GF/FPGA call sites were resolved;
+no real driver dispatch, allocation, physical pitch or layer ownership was
+verified. See [R02U](docs/R02U_PROGRESS.md).
+
 ## 6. Next development gates
 
-1. Extend the narrow GF contract toward valid surface creation, format and
-   stride, draw completion and layer state queries. The exact MID wrapper
-   rerun, strict base-SH4 Linux mock and native compile-only QNX matrix
-   have passed. A direct development link library, complete ABI and actual
-   target loader behavior remain unverified; authorized original graphics
-   development files are welcome for comparison.
+1. Extend the guarded GF contract toward layer-specific surface creation,
+   context creation, physical stride, draw completion and independent layer
+   state queries. The R02U isolated transaction matrix and static call-site
+   review have passed. A direct development link library, complete ABI and
+   actual target loader behavior remain unverified; authorized original
+   graphics development files are welcome for comparison.
 2. Identify the intended head unit ZUSB and HMI build with read-only
    diagnostics before hardware-specific experiments.
 3. Reproduce the exact HMI sample and verify target ABI, endian order,

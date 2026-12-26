@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-26) — R02X. 31 new isolated cases passed on exact MID and same-revision HIGH; local attachment/cleanup and cleared pending flags are not reliable proof of service ownership or committed state. The standalone synchronization/hand-back policy passed 1,124 host assertions and the same sanitized checks. Both native QNX compile-only links matched all eight reference-libc imports each, but carry SH3E 0x8 rather than strict SH4 0x9. Actual hardware ownership, completion, independent readback, mapping, target runtime and CarPlay remain unverified.**
+**Current status (2026-12-26) — R02Y. The decoder, band renderer, memory-lifetime and synchronization/hand-back policies now compose into one guarded RAM transaction. All 51 targeted scenarios pass for both scalar and fast renderers at optimized and sanitized settings. Independent host checks match all 240 frame executions (92,160,000 candidate pixels); 216 modeled publications/restorations and 24 pre-publication priority stops retired cleanly. Real ownership, hardware completion, independent readback, mapping, target runtime and CarPlay remain unverified.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -33,6 +33,7 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [R02V layer-specific contract and guarded policy](docs/R02V_PROGRESS.md)
 - [R02W context, mapping and buffer lifetime](docs/R02W_PROGRESS.md)
 - [R02X synchronization, layer ownership and hand-back](docs/R02X_PROGRESS.md)
+- [R02Y integrated guarded decoder/RAM pipeline](docs/R02Y_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)
@@ -271,11 +272,22 @@ independent observations; it blocks on unresolved updates, lost ownership
 or mismatches. Both native compile-only links carry 0x8, not strict 0x9.
 See [R02X](docs/R02X_PROGRESS.md).
 
+R02Y combines the three validated offline components via a one-shot
+RAM transaction coordinator. It distinguishes authorization, service
+result, independent confirmation, restoration, unbinding and release;
+uncertain updates (including an error after simulated publication) block
+rather than assuming the front is unchanged. Each fixture frame uses a
+new modeled lease only after complete retirement. Tests compare 240
+host frame executions against FFmpeg/scalar oracles and check both padded
+surfaces and the bounded arena. This is not a continuous scanout backend.
+See [R02Y](docs/R02Y_PROGRESS.md).
+
 ## 6. Next development gates
 
-1. Integrate the decoder/RAM renderer, memory-lifetime policy and
-   synchronization/hand-back model into one offline transaction with
-   fault injection (R02Y).
+1. Compile the integrated guarded RAM pipeline using the authorized legacy
+   QNX toolchain, inspect genuine SH subtype and dynamic import contract,
+   and compare with the exact reference libc (R02Z). Native compile/link
+   is not proof of loader/runtime compatibility.
    Real mapping, direct development link library, complete ABI, native
    loader behavior and independent evidence sources remain unverified.
    Authorized original graphics development files are welcome for comparison.

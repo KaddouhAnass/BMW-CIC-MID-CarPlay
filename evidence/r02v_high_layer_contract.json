@@ -1,0 +1,519 @@
+{
+  "scope": "isolated caller-side SH4; all external calls synthetic",
+  "library_sha256": "d963af0f80995cded6a050275b9df06bd1e0f77c56f26bbe177bf7b37a10294a",
+  "qemu_version": "qemu-sh4 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)",
+  "functions": {
+    "gf_surface_create_layer": {
+      "function_sha256": "58d29a9a927d83b5a9a785adf31f5d2ee7d66d2a558f8a2e283eee0ad14d43bc",
+      "cases": [
+        {
+          "case": "one_layer",
+          "calls": [
+            "local_alloc",
+            "service_alloc",
+            "core_lookup",
+            "local_init"
+          ],
+          "return_status": 0,
+          "requested_count": 1,
+          "forwarded_count": 1,
+          "mixed_display_forwarded": false,
+          "output_published": true,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": "0x1510",
+          "all_assertions_matched": true
+        },
+        {
+          "case": "four_layers",
+          "calls": [
+            "local_alloc",
+            "service_alloc",
+            "core_lookup",
+            "local_init"
+          ],
+          "return_status": 0,
+          "requested_count": 4,
+          "forwarded_count": 4,
+          "mixed_display_forwarded": false,
+          "output_published": true,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": "0x1510",
+          "all_assertions_matched": true
+        },
+        {
+          "case": "sixteen_layers",
+          "calls": [
+            "local_alloc",
+            "service_alloc",
+            "core_lookup",
+            "local_init"
+          ],
+          "return_status": 0,
+          "requested_count": 16,
+          "forwarded_count": 16,
+          "mixed_display_forwarded": false,
+          "output_published": true,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": "0x1510",
+          "all_assertions_matched": true
+        },
+        {
+          "case": "clamp_seventeen",
+          "calls": [
+            "local_alloc",
+            "service_alloc",
+            "core_lookup",
+            "local_init"
+          ],
+          "return_status": 0,
+          "requested_count": 17,
+          "forwarded_count": 16,
+          "mixed_display_forwarded": false,
+          "output_published": true,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": "0x1510",
+          "all_assertions_matched": true
+        },
+        {
+          "case": "zero_count_still_allocates",
+          "calls": [
+            "local_alloc",
+            "service_alloc",
+            "core_lookup",
+            "local_init"
+          ],
+          "return_status": 0,
+          "requested_count": 0,
+          "forwarded_count": 0,
+          "mixed_display_forwarded": false,
+          "output_published": true,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": "0x1510",
+          "all_assertions_matched": true
+        },
+        {
+          "case": "negative_count_forwarded",
+          "calls": [
+            "local_alloc",
+            "service_alloc",
+            "core_lookup",
+            "local_init"
+          ],
+          "return_status": 0,
+          "requested_count": -1,
+          "forwarded_count": -1,
+          "mixed_display_forwarded": false,
+          "output_published": true,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": "0x1510",
+          "all_assertions_matched": true
+        },
+        {
+          "case": "mixed_display_forwarded",
+          "calls": [
+            "local_alloc",
+            "service_alloc",
+            "core_lookup",
+            "local_init"
+          ],
+          "return_status": 0,
+          "requested_count": 2,
+          "forwarded_count": 2,
+          "mixed_display_forwarded": true,
+          "output_published": true,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": "0x1510",
+          "all_assertions_matched": true
+        },
+        {
+          "case": "translated_flags",
+          "calls": [
+            "local_alloc",
+            "service_alloc",
+            "core_lookup",
+            "local_init"
+          ],
+          "return_status": 0,
+          "requested_count": 1,
+          "forwarded_count": 1,
+          "mixed_display_forwarded": false,
+          "output_published": true,
+          "allocation_flags": "0x3028456",
+          "surface_format_word": "0x1610",
+          "all_assertions_matched": true
+        },
+        {
+          "case": "flag_without_capability",
+          "calls": [
+            "local_alloc",
+            "service_alloc",
+            "core_lookup",
+            "local_init"
+          ],
+          "return_status": 0,
+          "requested_count": 1,
+          "forwarded_count": 1,
+          "mixed_display_forwarded": false,
+          "output_published": true,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": "0x1510",
+          "all_assertions_matched": true
+        },
+        {
+          "case": "standalone_flag8",
+          "calls": [
+            "local_alloc",
+            "service_alloc",
+            "core_lookup",
+            "local_init"
+          ],
+          "return_status": 0,
+          "requested_count": 1,
+          "forwarded_count": 1,
+          "mixed_display_forwarded": false,
+          "output_published": true,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": "0x1510",
+          "all_assertions_matched": true
+        },
+        {
+          "case": "local_alloc_fails",
+          "calls": [
+            "local_alloc",
+            "error"
+          ],
+          "return_status": 1,
+          "requested_count": 1,
+          "forwarded_count": null,
+          "mixed_display_forwarded": false,
+          "output_published": false,
+          "allocation_flags": null,
+          "surface_format_word": null,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "service_alloc_fails",
+          "calls": [
+            "local_alloc",
+            "service_alloc",
+            "local_free",
+            "error"
+          ],
+          "return_status": 19,
+          "requested_count": 1,
+          "forwarded_count": 1,
+          "mixed_display_forwarded": false,
+          "output_published": false,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": null,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "required_core_lookup_fails",
+          "calls": [
+            "local_alloc",
+            "service_alloc",
+            "core_lookup",
+            "service_free",
+            "local_free",
+            "error"
+          ],
+          "return_status": 23,
+          "requested_count": 1,
+          "forwarded_count": 1,
+          "mixed_display_forwarded": false,
+          "output_published": false,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": null,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "optional_core_lookup_fails",
+          "calls": [
+            "local_alloc",
+            "service_alloc",
+            "core_lookup",
+            "local_init"
+          ],
+          "return_status": 0,
+          "requested_count": 1,
+          "forwarded_count": 1,
+          "mixed_display_forwarded": false,
+          "output_published": true,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": "0x1510",
+          "all_assertions_matched": true
+        },
+        {
+          "case": "local_init_fails",
+          "calls": [
+            "local_alloc",
+            "service_alloc",
+            "core_lookup",
+            "local_init",
+            "service_free",
+            "local_free",
+            "error"
+          ],
+          "return_status": 1,
+          "requested_count": 1,
+          "forwarded_count": 1,
+          "mixed_display_forwarded": false,
+          "output_published": false,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": null,
+          "all_assertions_matched": true
+        }
+      ]
+    },
+    "gf_layer_query_state": {
+      "function_sha256": "db837ebf1dd69c1b08ed643bde296f870b664a8a8188bea8b907b679f29ab3a5",
+      "cases": [
+        {
+          "case": "service_only",
+          "pending_mask": "0x0",
+          "return_status": 0,
+          "overwritten_pending_groups": [],
+          "output_write_spans": [
+            [
+              0,
+              4
+            ],
+            [
+              16,
+              64
+            ],
+            [
+              80,
+              96
+            ]
+          ],
+          "unaligned_output": false,
+          "canaries_intact": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "local_word",
+          "pending_mask": "0x1",
+          "return_status": 0,
+          "overwritten_pending_groups": [
+            1
+          ],
+          "output_write_spans": [
+            [
+              0,
+              4
+            ],
+            [
+              16,
+              64
+            ],
+            [
+              80,
+              96
+            ]
+          ],
+          "unaligned_output": false,
+          "canaries_intact": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "local_group_a",
+          "pending_mask": "0x8",
+          "return_status": 0,
+          "overwritten_pending_groups": [
+            8
+          ],
+          "output_write_spans": [
+            [
+              0,
+              4
+            ],
+            [
+              16,
+              64
+            ],
+            [
+              80,
+              96
+            ]
+          ],
+          "unaligned_output": false,
+          "canaries_intact": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "local_group_b",
+          "pending_mask": "0x10",
+          "return_status": 0,
+          "overwritten_pending_groups": [
+            16
+          ],
+          "output_write_spans": [
+            [
+              0,
+              4
+            ],
+            [
+              16,
+              64
+            ],
+            [
+              80,
+              96
+            ]
+          ],
+          "unaligned_output": false,
+          "canaries_intact": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "local_group_c",
+          "pending_mask": "0x20",
+          "return_status": 0,
+          "overwritten_pending_groups": [
+            32
+          ],
+          "output_write_spans": [
+            [
+              0,
+              4
+            ],
+            [
+              16,
+              64
+            ],
+            [
+              80,
+              96
+            ]
+          ],
+          "unaligned_output": false,
+          "canaries_intact": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "local_group_d",
+          "pending_mask": "0x40",
+          "return_status": 0,
+          "overwritten_pending_groups": [
+            64
+          ],
+          "output_write_spans": [
+            [
+              0,
+              4
+            ],
+            [
+              16,
+              64
+            ],
+            [
+              80,
+              96
+            ]
+          ],
+          "unaligned_output": false,
+          "canaries_intact": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "all_pending",
+          "pending_mask": "0x79",
+          "return_status": 0,
+          "overwritten_pending_groups": [
+            1,
+            8,
+            16,
+            32,
+            64
+          ],
+          "output_write_spans": [
+            [
+              0,
+              4
+            ],
+            [
+              16,
+              64
+            ],
+            [
+              80,
+              96
+            ]
+          ],
+          "unaligned_output": false,
+          "canaries_intact": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "unrecognized_mask_bits",
+          "pending_mask": "0x86",
+          "return_status": 0,
+          "overwritten_pending_groups": [],
+          "output_write_spans": [
+            [
+              0,
+              4
+            ],
+            [
+              16,
+              64
+            ],
+            [
+              80,
+              96
+            ]
+          ],
+          "unaligned_output": false,
+          "canaries_intact": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "unaligned_output",
+          "pending_mask": "0x79",
+          "return_status": 0,
+          "overwritten_pending_groups": [
+            1,
+            8,
+            16,
+            32,
+            64
+          ],
+          "output_write_spans": [
+            [
+              0,
+              4
+            ],
+            [
+              16,
+              64
+            ],
+            [
+              80,
+              96
+            ]
+          ],
+          "unaligned_output": true,
+          "canaries_intact": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "service_failure",
+          "pending_mask": "0x79",
+          "return_status": 19,
+          "overwritten_pending_groups": [],
+          "output_write_spans": [],
+          "unaligned_output": false,
+          "canaries_intact": true,
+          "all_assertions_matched": true
+        }
+      ]
+    }
+  },
+  "case_count": 25,
+  "actual_layer_ownership_proven": false,
+  "physical_allocation_proven": false,
+  "independent_layer_readback_proven": false,
+  "target_runtime_tested": false
+}

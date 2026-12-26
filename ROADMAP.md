@@ -5,7 +5,7 @@ Status: 2026-12-26. Completion is by evidence, not percentage or predicted dates
 | Gate | Status | Acceptance criterion |
 |---|---|---|
 | R01 — Offline prototype | Completed | Static sample comparison, portable converter, host tests and 90 test-frame decoder reference comparison |
-| R02 — Native SH4 benchmark | In progress (R02W 77/77 isolated MID and HIGH cases each; 67/67 RAM policy host and sanitized; two strict SH4 native compile-only links; target runtime pending) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
+| R02 — Native SH4 benchmark | In progress (R02X 31/31 isolated MID and HIGH cases each; 1,124 host/sanitized assertions; two 0x8 native compile-only links; target runtime pending) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
 | R03 — Graphics backend | Planned | Verify layer ownership, pixel layout, camera hand-back and normal GF API operation; display a generated frame on a bench unit |
 | R04 — Wired phone transport | Planned, feasibility-dependent | Lawful protocol implementation and successful connection to a real iPhone; handle disconnects |
 | R05 — Input and audio | Planned | Verify controller input, microphone and correctly routed audio; restore original functions |
@@ -21,6 +21,7 @@ Status: 2026-12-26. Completion is by evidence, not percentage or predicted dates
 - R02U caller-side probes and static call-site review strengthen the candidate GF contract, but real buffer allocation/pitch, hardware completion, layer ownership and recovery are still unverified. A failed layer update clears pending state; independent state reconciliation is required.
 - R02V confirms that the layer query combines service state with staged local fields, and layer-specific creation can forward invalid counts and mixed-display identifiers to the synthetic allocation service. A new abstract guard refuses unsafe local requests and requires independent evidence; real evidence sources, mapping, lifetime, ownership and recovery are unresolved.
 - R02W selected wrapper paths show that returned pitch/address and cleanup status do not establish mapping bounds or lifetime. RAM-only memory policy and full-size test pattern have passed, but native mapping/ownership/cache completion and actual hand-back remain unverified.
+- R02X shows local attachment and cleanup are not proof of service ownership or release; a raw state IPC and vsync status do not prove committed scanout or frame-specific completion. An offline hand-back policy now rejects unresolved or mismatched evidence, but no trusted hardware observation/lease adapter exists. Both new QNX links are 0x8 SH3E, not strict 0x9 SH4.
 - Software H.264 decoding may be too slow on the SH4 CPU. No target FPS can be stated yet.
 - Real iPhone transport, codec negotiation and authorization are unimplemented.
 
@@ -61,7 +62,9 @@ Status: 2026-12-26. Completion is by evidence, not percentage or predicted dates
 - [x] Exercise 70 isolated caller-side cases per exact MID and same-revision HIGH reference, including simulated positive surface creation, format mapping, completion and layer staging/update, and resolve sixteen reviewed GF/FPGA static call sites (R02U). See [R02U](docs/R02U_PROGRESS.md).
 - [x] Exercise layer-specific surface creation and state-query wrappers (25 cases per exact MID and same-revision HIGH), implement a local guarded graphics policy and pass 78 host and 78 sanitized policy scenarios; build two native QNX compile-only links with 12 matching static libc requirements (R02V). See [R02V](docs/R02V_PROGRESS.md).
 - [x] Isolate 77 context, surface, mapping and release cases per exact MID and same-revision HIGH; resolve 19 reviewed static mapping sites, pass 67 optimized/67 sanitized RAM policy scenarios including 384,000 independently checked pixels, and link two strict 0x9 SH4 native compile-only variants with 18 matching libc requirements (R02W). See [R02W](docs/R02W_PROGRESS.md).
-- [ ] Study independent layer state/ownership, buffer lifetime across update, completion/fence, vsync and hand-back (R02X); establish complete signatures, physical mapping/link-time compatibility, real completion and reference loader operation. Original TDK and patch remain useful but are not required for the next restricted offline checks.
+- [x] Study isolated caller-side attachment/detachment, multi-layer update, raw state query and vsync (31 cases per reference); implement a project-local synchronization/hand-back policy and pass 1,124 host and sanitized assertions; link two 0x8 native QNX variants with 16 matching libc requirements (R02X). See [R02X](docs/R02X_PROGRESS.md).
+- [ ] Integrate decoder/RAM renderer, memory-lifetime and synchronization/hand-back policies into one offline transaction and fault-injection suite (R02Y).
+- [ ] Establish complete signatures, physical mapping/link-time compatibility, real ownership, frame completion, independent readback, reference loader operation and safe hand-back. Original TDK and patch remain useful but are not required for the next restricted offline integration.
 - [ ] Verify actual target ABI, endianness, memory footprint and reproducible output on trusted synthetic media.
 - [ ] Measure actual target decode and conversion throughput on a spare bench head unit.
 - [ ] Publish benchmark conditions, failure cases and conclusions, including any negative results.

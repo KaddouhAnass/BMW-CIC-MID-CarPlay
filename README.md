@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-26) — R02V. All 25 new isolated layer-creation/state-query cases passed on the exact MID reference and matched on same-revision HIGH. The original guarded policy passed 78 optimized and 78 sanitized host scenarios; two native QNX compile-only links matched all 12 static reference-libc checks (ELF subtype 0x8 SH3E). Real GF allocation, independent ownership/readback, display completion, target runtime and CarPlay remain unverified.**
+**Current status (2026-12-26) — R02W. All 77 new isolated context, surface-lifetime and synthetic mapping cases passed on exact MID and matched same-revision HIGH; 19 reviewed static mapping sites matched. The RAM memory policy passed 67 optimized and 67 sanitized scenarios, including every pixel of a generated 800x480 padded frame. Two native compile-only QNX links carry strict 0x9 SH4 and matched all 18 reference-libc checks. Actual device mapping, independent ownership/readback, hardware completion, target runtime and CarPlay remain unverified.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -31,6 +31,7 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [R02T exact MID wrapper, strict SH4 and native mock build](docs/R02T_PROGRESS.md)
 - [R02U exact MID transaction and FPGA path evidence](docs/R02U_PROGRESS.md)
 - [R02V layer-specific contract and guarded policy](docs/R02V_PROGRESS.md)
+- [R02W context, mapping and buffer lifetime](docs/R02W_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)
@@ -249,14 +250,24 @@ It is not a native GF adapter. Two QNX compile-only links carry 0x8 SH3E,
 not strict 0x9 SH4, and match their six reference-libc imports each. See
 [R02V](docs/R02V_PROGRESS.md).
 
+R02W isolates eleven context, surface and mapping routines in 77 cases per
+reference, and verifies 19 reviewed static mapping sites. Selected wrapper
+paths can report problematic geometry, pitch, adjusted address and cleanup
+status. Original project-local memory policy validates full padded extents,
+checks generation and disjoint RAM, and requires confirmed unbinding/release.
+All 384,000 pixels in a generated 800x480 RAM frame matched independent
+checks; front, padding and canaries stayed intact. Native compile-only
+QNX tests link as strict 0x9 SH4. No device mapping, real frame display or
+native execution is demonstrated. See [R02W](docs/R02W_PROGRESS.md).
+
 ## 6. Next development gates
 
-1. Investigate context creation, set-surface, mapping, surface information,
-   stride/capacity and lifetime (R02W). Layer-specific creation and combined
-   query behavior have been isolated in R02V and the abstract guard tested;
-   independent state readback, completion, direct development link library,
-   complete ABI and actual loader behavior remain unverified. Authorized
-   original graphics development files are welcome for comparison.
+1. Investigate independent layer ownership/readback, completion/fence,
+   vsync and safe hand-back semantics (R02X). R02W isolated selected
+   context, mapping and lifetime paths and tested the RAM memory policy.
+   Real mapping, direct development link library, complete ABI, native
+   loader behavior and independent evidence sources remain unverified.
+   Authorized original graphics development files are welcome for comparison.
 2. Identify the intended head unit ZUSB and HMI build with read-only
    diagnostics before hardware-specific experiments.
 3. Reproduce the exact HMI sample and verify target ABI, endian order,

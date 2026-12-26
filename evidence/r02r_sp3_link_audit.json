@@ -1,0 +1,68 @@
+{
+  "client_sha256": "4cbba61905e17af52daf31ade1e1d1ffd6b509794cba141c695f5b05667a24bd",
+  "elf_flags": "0x8",
+  "needed": [
+    "libgf.so.1",
+    "libc.so.2"
+  ],
+  "reference_sha256": {
+    "libgf.so.1": "6434e3742f3fbe524a7a70c0dff40de8f57b8b8ae268b9ed7d97224e190c7f5b",
+    "libc.so.2": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e"
+  },
+  "relocations": [
+    162,
+    164
+  ],
+  "gf_relocations": [
+    164
+  ],
+  "requirements": [
+    {
+      "name": "_init_libc",
+      "kind": 2,
+      "copy_bytes": null,
+      "status": "present",
+      "providers": [
+        "libc.so.2"
+      ]
+    },
+    {
+      "name": "atexit",
+      "kind": 2,
+      "copy_bytes": null,
+      "status": "present",
+      "providers": [
+        "libc.so.2"
+      ]
+    },
+    {
+      "name": "errno",
+      "kind": 1,
+      "copy_bytes": 4,
+      "status": "present",
+      "providers": [
+        "libc.so.2"
+      ]
+    },
+    {
+      "name": "exit",
+      "kind": 2,
+      "copy_bytes": null,
+      "status": "present",
+      "providers": [
+        "libc.so.2"
+      ]
+    },
+    {
+      "name": "gf_surface_get_info",
+      "kind": 2,
+      "copy_bytes": null,
+      "status": "present",
+      "providers": [
+        "libgf.so.1"
+      ]
+    }
+  ],
+  "all_unique_symbols_matched": true,
+  "runtime_compatibility_verified": false
+}

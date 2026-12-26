@@ -5,7 +5,7 @@ Status: 2026-12-26. Completion is by evidence, not percentage or predicted dates
 | Gate | Status | Acceptance criterion |
 |---|---|---|
 | R01 — Offline prototype | Completed | Static sample comparison, portable converter, host tests and 90 test-frame decoder reference comparison |
-| R02 — Native SH4 benchmark | In progress (R02T exact MID restricted wrapper, strict SH4 mock and native mock compile-only passed; target runtime pending) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
+| R02 — Native SH4 benchmark | In progress (R02U 70/70 isolated MID cases and 70/70 HIGH comparison; R02T strict SH4 mock and native mock compile-only passed; target runtime pending) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
 | R03 — Graphics backend | Planned | Verify layer ownership, pixel layout, camera hand-back and normal GF API operation; display a generated frame on a bench unit |
 | R04 — Wired phone transport | Planned, feasibility-dependent | Lawful protocol implementation and successful connection to a real iPhone; handle disconnects |
 | R05 — Input and audio | Planned | Verify controller input, microphone and correctly routed audio; restore original functions |
@@ -18,6 +18,7 @@ Status: 2026-12-26. Completion is by evidence, not percentage or predicted dates
 - Legacy QNX compiler now runs inside the private Debian i386 VM. The current modern host still rejects direct static i386 ELF execution. Online SDK activation status is not verified.
 - Four isolated SH4 emulation cases passed on the exact MID GF library. Native QNX clients link through a build-only stand-in and match all five imports against the exact reference. Direct link to the processed reference library failed; complete graphics ABI, runtime loading, layer ownership and camera hand-back remain unverified.
 - The R02S/R02T wrapper harness verified eight restricted cases on both the fingerprinted same-revision HIGH equivalent and the exact MID reference; full successful hardware/driver call paths remain unverified. The padded RAM-only renderer passed all 120 host and 120 strict SH4 Linux frame executions. Four native QNX compile-only SH4 mock executables linked and matched all 32 reference libc checks; none ran on QNX. The mock does not attach a real GF surface or prove atomic publication on the car.
+- R02U caller-side probes and static call-site review strengthen the candidate GF contract, but real buffer allocation/pitch, hardware completion, layer ownership and recovery are still unverified. A failed layer update clears pending state; independent state reconciliation is required.
 - Software H.264 decoding may be too slow on the SH4 CPU. No target FPS can be stated yet.
 - Real iPhone transport, codec negotiation and authorization are unimplemented.
 
@@ -55,7 +56,8 @@ Status: 2026-12-26. Completion is by evidence, not percentage or predicted dates
 - [x] Verify restricted SH4 blit forwarding, sync return, finish error and create rejection paths on the fingerprinted HIGH equivalent; integrate padded two-surface RAM mock with pinned decoder; pass all 120 padded and 120 original host frame executions (R02S).
 - [x] Repeat all eight restricted wrapper cases on the exact MID library (R02T).
 - [x] Independently exercise the new mock integration on strict base-SH4 Linux and native compile-only QNX, auditing four native binaries against exact reference libc (R02T). See [R02T](docs/R02T_PROGRESS.md).
-- [ ] Extend GF declarations and verify complete candidate signatures, positive create/draw paths, link-time library compatibility and reference loader operation. Original TDK and patch remain useful but are not required for the next restricted offline checks.
+- [x] Exercise 70 isolated caller-side cases per exact MID and same-revision HIGH reference, including simulated positive surface creation, format mapping, completion and layer staging/update, and resolve sixteen reviewed GF/FPGA static call sites (R02U). See [R02U](docs/R02U_PROGRESS.md).
+- [ ] Extend the guarded GF declarations and test layer-specific creation, context creation, state query, recovery-required behavior, complete candidate signatures, link-time compatibility and reference loader operation. Original TDK and patch remain useful but are not required for the next restricted offline checks.
 - [ ] Verify actual target ABI, endianness, memory footprint and reproducible output on trusted synthetic media.
 - [ ] Measure actual target decode and conversion throughput on a spare bench head unit.
 - [ ] Publish benchmark conditions, failure cases and conclusions, including any negative results.

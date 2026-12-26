@@ -5,6 +5,13 @@ dep=${1:?Usage: ./run_r02f_lifecycle.sh /absolute/path/to/h264bsd [host|sh4]}
 arch=${2:-sh4}
 capacity=$((5*1024*1024))
 modes=(0 1)
+# Optional R02S padded RAM surface backend; default R02F is unchanged.
+mock_sources=(); mock_flags=()
+case "${R02S_MOCK_GF:-0}" in
+  0) ;;
+  1) mock_sources=(src/mid_mock_gf.c); mock_flags=(-DR02S_MOCK_GF);;
+  *) echo "R02S_MOCK_GF must be 0 or 1" >&2; exit 2;;
+esac
 dep=$(realpath "$dep")
 cd "$(dirname "$0")"
 export LC_ALL=C PYTHONDONTWRITEBYTECODE=1
@@ -46,7 +53,8 @@ case "$arch" in
   *) echo "Unknown architecture: $arch" >&2; exit 2;;
 esac
 "$cc" --version
-echo "R02F architecture=$arch heap_bytes=$capacity mode_count=${#modes[@]}"
+echo "R02F architecture=$arch heap_bytes=$capacity mode_count=${#modes[@]} R02S_MOCK_GF=${R02S_MOCK_GF:-0}"
+if [[ ${R02S_MOCK_GF:-0} == 1 ]]; then echo "R02S mock_surface_storage_bytes=1628160 pitches=1664,1728 (active_bytes=1536000)"; fi
 common=()
 check_elf() {
     local h
@@ -62,7 +70,7 @@ for f in "$decoder"/*.c; do
     if [[ "$arch" == sh4 ]]; then check_elf "$w/$name.o"; fi
     common+=("$w/$name.o")
 done
-for f in src/mid_frame.c src/mid_validate.c src/mid_frame_fast.c src/mid_bands.c src/mid_presenter.c src/mid_playback.c tests/sh4/decoder/arena.c "$io"; do
+for f in src/mid_frame.c src/mid_validate.c src/mid_frame_fast.c src/mid_bands.c src/mid_presenter.c src/mid_playback.c "${mock_sources[@]}" tests/sh4/decoder/arena.c "$io"; do
     name=$(basename "$f" .c)
     "$cc" "${flags[@]}" -std=c99 -Wall -Wextra -Werror -DR02E_ARENA_SIZE="$capacity" -I"$decoder" -c "$f" -o "$w/$name.o"
     if [[ "$arch" == sh4 ]]; then check_elf "$w/$name.o"; fi
@@ -83,7 +91,7 @@ for fixture in motion multislice; do
     "$cc" "${flags[@]}" -std=c99 -c "$w/fixture.c" -o "$w/fixture.o"
     echo "FIXTURE: $fixture $(wc -c < "$w/$fixture.h264") compressed bytes"
     for mode in "${modes[@]}"; do
-        "$cc" "${flags[@]}" "${fixtflags[@]}" -std=c99 -Wall -Wextra -Werror -I"$decoder" -DR02F_FAULTS="$mode" -Itests/sh4/decoder -c tests/sh4/playback/lifecycle.c -o "$w/pipeline.o"
+        "$cc" "${flags[@]}" "${fixtflags[@]}" "${mock_flags[@]}" -std=c99 -Wall -Wextra -Werror -I"$decoder" -DR02F_FAULTS="$mode" -Itests/sh4/decoder -c tests/sh4/playback/lifecycle.c -o "$w/pipeline.o"
         "$cc" "${linkflags[@]}" "${common[@]}" "$w/fixture.o" "$w/pipeline.o" -lgcc -o "$w/pipeline"
         if [[ "$arch" == sh4 ]]; then
             check_elf "$w/pipeline"

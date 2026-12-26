@@ -128,10 +128,21 @@ performance on the target. No timing or target FPS is claimed.
 Local evidence: `evidence/r02y_host_pipeline.json`,
 `evidence/r02y_host_pipeline.log`, `evidence/r02y_prior_regression.log`.
 Leak detection is disabled for the sandbox sanitizer run; fail-fast
-address/undefined-behavior checks were enabled. The public workflow
-repeats host tests and attempts strict 0x9 static SH4 Linux user-mode
-execution with the same independent byte oracle. A workflow result is
-separate evidence from the local host runs.
+address/undefined-behavior checks were enabled. The public workflow also completed successfully; its host reports matched
+all eight local cases exactly. Separately, four ELF32 LE static/no-interpreter
+executables passed strict base-SH4 flag 0x9 checks under QEMU SH7750R
+Linux user emulation (GCC 14.2.0; QEMU 10.0.13). All 120 SH4 frame
+executions (46,080,000 active candidate pixels) passed the independent
+oracle, and fixture/YUV/ARGB1555 digests and outcome counts matched
+corresponding host runs. The 108 modeled publications/restorations, 12
+clean prepublication stops and all 120 retirements passed. Worst SH4
+requested allocation was 4,452,952 bytes, with 4,453,008 reserved and
+zero live allocated bytes/failures/faults after cleanup. The earlier
+policy regressions passed in CI too. These results are **Linux user-mode
+emulation**, not a QNX or real head-unit test.
+
+- [Successful GitHub Actions run 52025905618](https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/52025905618)
+- [Verified SH4 CI evidence](../evidence/r02y_ci_sh4.json)
 
 ## Reproduction
 

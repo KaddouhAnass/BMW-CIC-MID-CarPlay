@@ -1,0 +1,154 @@
+{
+  "scope": "reviewed static call sites only; no FPGA or QNX runtime executed",
+  "reference_sha256": {
+    "gf": "6434e3742f3fbe524a7a70c0dff40de8f57b8b8ae268b9ed7d97224e190c7f5b",
+    "fpga": "fca2552bc036666d3851b99e1efb8fc0375f5b65bb91ba8f2f57bd7c7901feee",
+    "ffb": "1f7e761c979adb2dba3214ca24eb46ade4f11e770f6448cf3e024f1b9ac495e9",
+    "libc": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e"
+  },
+  "fpga_direct_dependency_counts": {
+    "present": 85,
+    "ambiguous": 3
+  },
+  "nonunique_imports": [
+    {
+      "name": "__fpscr_values",
+      "status": "ambiguous"
+    },
+    {
+      "name": "__sdivsi3_i4",
+      "status": "ambiguous"
+    },
+    {
+      "name": "__udivsi3_i4",
+      "status": "ambiguous"
+    }
+  ],
+  "ffb_blend_import": [
+    {
+      "name": "ffb_ctx_blend_pixels",
+      "status": "present",
+      "providers": [
+        "libffb.so.2"
+      ]
+    }
+  ],
+  "gf_sites": [
+    {
+      "caller": "gf_draw_blit2",
+      "callee": "gf_context_set_error",
+      "resolution": "PLT relocation",
+      "caller_sha256": "f371a078d0f5a4a51e2acf7746992d753fcac3d2d4c83dad6ba7d65e3eaef23e",
+      "static_site_matched": true
+    },
+    {
+      "caller": "gf_draw_blit2",
+      "callee": "gf_context_update",
+      "resolution": "PLT relocation",
+      "caller_sha256": "f371a078d0f5a4a51e2acf7746992d753fcac3d2d4c83dad6ba7d65e3eaef23e",
+      "static_site_matched": true
+    },
+    {
+      "caller": "gf_draw_blit2",
+      "callee": "_gf_dev_set_error",
+      "resolution": "PLT relocation",
+      "caller_sha256": "f371a078d0f5a4a51e2acf7746992d753fcac3d2d4c83dad6ba7d65e3eaef23e",
+      "static_site_matched": true
+    },
+    {
+      "caller": "gf_draw_blit2",
+      "callee": "malloc",
+      "resolution": "PLT relocation",
+      "caller_sha256": "f371a078d0f5a4a51e2acf7746992d753fcac3d2d4c83dad6ba7d65e3eaef23e",
+      "static_site_matched": true
+    },
+    {
+      "caller": "gf_draw_blit2",
+      "callee": "gf_color_translate",
+      "resolution": "PLT relocation",
+      "caller_sha256": "f371a078d0f5a4a51e2acf7746992d753fcac3d2d4c83dad6ba7d65e3eaef23e",
+      "static_site_matched": true
+    },
+    {
+      "caller": "gf_layer_query_state",
+      "callee": "iod_layer_query_state",
+      "resolution": "PLT relocation",
+      "caller_sha256": "db837ebf1dd69c1b08ed643bde296f870b664a8a8188bea8b907b679f29ab3a5",
+      "static_site_matched": true
+    },
+    {
+      "caller": "gf_layer_query_state",
+      "callee": "_gf_dev_set_error",
+      "resolution": "PLT relocation",
+      "caller_sha256": "db837ebf1dd69c1b08ed643bde296f870b664a8a8188bea8b907b679f29ab3a5",
+      "static_site_matched": true
+    }
+  ],
+  "fpga_sites": [
+    {
+      "caller": "fpga_core_blit2",
+      "callee": "fpga_blitter_set_src_alpha_surface",
+      "resolution": "local symbol",
+      "caller_sha256": "92088969498b630521897782b51b99503a21b2b6c2125562e228785e107c7eb8",
+      "static_site_matched": true
+    },
+    {
+      "caller": "fpga_core_blit2",
+      "callee": "fpga_blitter_set_src_surface",
+      "resolution": "local symbol",
+      "caller_sha256": "92088969498b630521897782b51b99503a21b2b6c2125562e228785e107c7eb8",
+      "static_site_matched": true
+    },
+    {
+      "caller": "fpga_core_blit2",
+      "callee": "fpga_blitter_set_dst_alpha_surface",
+      "resolution": "local symbol",
+      "caller_sha256": "92088969498b630521897782b51b99503a21b2b6c2125562e228785e107c7eb8",
+      "static_site_matched": true
+    },
+    {
+      "caller": "fpga_core_blit2",
+      "callee": "fpga_blitter_set_dst_surface",
+      "resolution": "local symbol",
+      "caller_sha256": "92088969498b630521897782b51b99503a21b2b6c2125562e228785e107c7eb8",
+      "static_site_matched": true
+    },
+    {
+      "caller": "fpga_core_blit1",
+      "callee": "fpga_blitter_set_src_surface",
+      "resolution": "local symbol",
+      "caller_sha256": "ed76415eabed31305b4a28d47b0ff3dfbbdd1ee3a0e9b77e7961eb369ea83be5",
+      "static_site_matched": true
+    },
+    {
+      "caller": "fpga_core_blit1",
+      "callee": "fpga_blitter_set_src_alpha_surface",
+      "resolution": "local symbol",
+      "caller_sha256": "ed76415eabed31305b4a28d47b0ff3dfbbdd1ee3a0e9b77e7961eb369ea83be5",
+      "static_site_matched": true
+    },
+    {
+      "caller": "fpga_blitter_copy",
+      "callee": "fpga_queue_send_commands",
+      "resolution": "local symbol",
+      "caller_sha256": "f5a467ab330c010f4161c81f909c3048855269ad983b003408e3b12248667cd2",
+      "static_site_matched": true
+    },
+    {
+      "caller": "fpga_blitter_blend",
+      "callee": "fpga_queue_send_commands",
+      "resolution": "local symbol",
+      "caller_sha256": "05933696e1c017e560733f95d9536eee728e5dadec791615d731f93318df063f",
+      "static_site_matched": true
+    },
+    {
+      "caller": "fpga_blitter_fill",
+      "callee": "fpga_queue_send_commands",
+      "resolution": "local symbol",
+      "caller_sha256": "5a52150643681be69e33e5f9ca1f00692b8c32c1dfd7e51f38790b1dec979fdd",
+      "static_site_matched": true
+    }
+  ],
+  "runtime_dispatch_connection_proven": false,
+  "hardware_completion_proven": false
+}

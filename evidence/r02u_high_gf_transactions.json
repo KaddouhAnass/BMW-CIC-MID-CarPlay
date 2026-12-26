@@ -1,0 +1,1020 @@
+{
+  "sample": "HIGH same-revision reference",
+  "library_sha256": "d963af0f80995cded6a050275b9df06bd1e0f77c56f26bbe177bf7b37a10294a",
+  "qemu_version": "qemu-sh4 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)",
+  "scope": "synthetic caller-side control flow, no real GF or QNX execution",
+  "functions": {
+    "gf_surface_create": {
+      "function_sha256": "91dbad4620ae614b8b4f2ddbb55ae3408f67a8c1ee359d9fdc9fd903d5bff0a7",
+      "cases": [
+        {
+          "case": "nominal",
+          "calls": [
+            "format_lookup",
+            "core_lookup",
+            "local_alloc",
+            "service_alloc",
+            "local_init"
+          ],
+          "return": 0,
+          "output_published": true,
+          "original_format_lookup": false,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": "0x1510",
+          "all_assertions_matched": true
+        },
+        {
+          "case": "flag_translation",
+          "calls": [
+            "format_lookup",
+            "core_lookup",
+            "local_alloc",
+            "service_alloc",
+            "local_init"
+          ],
+          "return": 0,
+          "output_published": true,
+          "original_format_lookup": false,
+          "allocation_flags": "0x3028456",
+          "surface_format_word": "0x1610",
+          "all_assertions_matched": true
+        },
+        {
+          "case": "linear_flag_without_cap",
+          "calls": [
+            "format_lookup",
+            "core_lookup",
+            "local_alloc",
+            "service_alloc",
+            "local_init"
+          ],
+          "return": 0,
+          "output_published": true,
+          "original_format_lookup": false,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": "0x1510",
+          "all_assertions_matched": true
+        },
+        {
+          "case": "format_lookup_fails",
+          "calls": [
+            "format_lookup"
+          ],
+          "return": 7,
+          "output_published": false,
+          "original_format_lookup": false,
+          "allocation_flags": null,
+          "surface_format_word": null,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "required_core_lookup_fails",
+          "calls": [
+            "format_lookup",
+            "core_lookup",
+            "error"
+          ],
+          "return": 23,
+          "output_published": false,
+          "original_format_lookup": false,
+          "allocation_flags": null,
+          "surface_format_word": null,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "optional_core_lookup_fails",
+          "calls": [
+            "format_lookup",
+            "core_lookup",
+            "local_alloc",
+            "service_alloc",
+            "local_init"
+          ],
+          "return": 0,
+          "output_published": true,
+          "original_format_lookup": false,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": "0x1510",
+          "all_assertions_matched": true
+        },
+        {
+          "case": "local_allocation_fails",
+          "calls": [
+            "format_lookup",
+            "core_lookup",
+            "local_alloc",
+            "error"
+          ],
+          "return": 1,
+          "output_published": false,
+          "original_format_lookup": false,
+          "allocation_flags": null,
+          "surface_format_word": null,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "service_allocation_fails",
+          "calls": [
+            "format_lookup",
+            "core_lookup",
+            "local_alloc",
+            "service_alloc",
+            "local_free",
+            "error"
+          ],
+          "return": 19,
+          "output_published": false,
+          "original_format_lookup": false,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": null,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "post_allocation_init_fails",
+          "calls": [
+            "format_lookup",
+            "core_lookup",
+            "local_alloc",
+            "service_alloc",
+            "local_init",
+            "service_free",
+            "local_free",
+            "error"
+          ],
+          "return": 1,
+          "output_published": false,
+          "original_format_lookup": false,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": null,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "real_format_lookup",
+          "calls": [
+            "core_lookup",
+            "local_alloc",
+            "service_alloc",
+            "local_init"
+          ],
+          "return": 0,
+          "output_published": true,
+          "original_format_lookup": true,
+          "allocation_flags": "0x3000000",
+          "surface_format_word": "0x1510",
+          "all_assertions_matched": true
+        },
+        {
+          "case": "real_format_rejection",
+          "calls": [],
+          "return": 7,
+          "output_published": false,
+          "original_format_lookup": true,
+          "allocation_flags": null,
+          "surface_format_word": null,
+          "all_assertions_matched": true
+        }
+      ]
+    },
+    "gf_draw_finish": {
+      "function_sha256": "7acaec7603c2ef717f1be11fa8a602999ae406593d7cbce50295301e690dbb57",
+      "cases": [
+        {
+          "case": "no_lock",
+          "calls": [
+            "context_error"
+          ],
+          "synthetic_callback_return": 0,
+          "wrapper_return": 11,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "negative_lock_all_hooks",
+          "calls": [
+            "first_callback",
+            "rectangle_callback",
+            "mandatory_callback"
+          ],
+          "synthetic_callback_return": 0,
+          "wrapper_return": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "negative_lock_mandatory_only",
+          "calls": [
+            "mandatory_callback"
+          ],
+          "synthetic_callback_return": 0,
+          "wrapper_return": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "negative_lock_first_hook",
+          "calls": [
+            "first_callback",
+            "mandatory_callback"
+          ],
+          "synthetic_callback_return": 0,
+          "wrapper_return": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "negative_lock_optional_rect",
+          "calls": [
+            "rectangle_callback",
+            "mandatory_callback"
+          ],
+          "synthetic_callback_return": 0,
+          "wrapper_return": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "negative_callback_return_ignored",
+          "calls": [
+            "first_callback",
+            "rectangle_callback",
+            "mandatory_callback"
+          ],
+          "synthetic_callback_return": -37,
+          "wrapper_return": 0,
+          "all_assertions_matched": true
+        }
+      ]
+    },
+    "gf_layer_choose_format": {
+      "function_sha256": "a650b8bca0ab2fa51d856605442a6e56e8e23c5bbb4fb8b05a9b4fb60e7ad0c3",
+      "cases": [
+        {
+          "case": "zero_output_capacity",
+          "synthetic_input_formats": [
+            "0x1510",
+            "0x1710",
+            "0x1310",
+            "0x1420",
+            "0x1018",
+            "0x808"
+          ],
+          "requirements": [],
+          "maximum": 0,
+          "query_count": 0,
+          "selected_formats": [],
+          "output_canary_unchanged": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "empty_requirements_reject",
+          "synthetic_input_formats": [
+            "0x1510",
+            "0x1710",
+            "0x1310",
+            "0x1420",
+            "0x1018",
+            "0x808"
+          ],
+          "requirements": [],
+          "maximum": 3,
+          "query_count": 7,
+          "selected_formats": [],
+          "output_canary_unchanged": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "bounded_listed_filter",
+          "synthetic_input_formats": [
+            "0x1510",
+            "0x1710",
+            "0x1310",
+            "0x1420",
+            "0x1018",
+            "0x808"
+          ],
+          "requirements": [
+            [
+              1,
+              4294967295
+            ]
+          ],
+          "maximum": 3,
+          "query_count": 4,
+          "selected_formats": [
+            "0x1710",
+            "0x1310",
+            "0x1420"
+          ],
+          "output_canary_unchanged": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "listed_format_filter_synthetic",
+          "synthetic_input_formats": [
+            "0x1510",
+            "0x1710",
+            "0x1310",
+            "0x1420",
+            "0x1018",
+            "0x808"
+          ],
+          "requirements": [
+            [
+              1,
+              4294967295
+            ]
+          ],
+          "maximum": 8,
+          "query_count": 7,
+          "selected_formats": [
+            "0x1710",
+            "0x1310",
+            "0x1420",
+            "0x1018",
+            "0x808"
+          ],
+          "output_canary_unchanged": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "type2_minimum_six",
+          "synthetic_input_formats": [
+            "0x1510",
+            "0x1710",
+            "0x1310",
+            "0x1420",
+            "0x1018",
+            "0x808"
+          ],
+          "requirements": [
+            [
+              2,
+              6
+            ]
+          ],
+          "maximum": 8,
+          "query_count": 7,
+          "selected_formats": [
+            "0x1420",
+            "0x1018"
+          ],
+          "output_canary_unchanged": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "type5_minimum_one",
+          "synthetic_input_formats": [
+            "0x1510",
+            "0x1710",
+            "0x1310",
+            "0x1420",
+            "0x1018",
+            "0x808"
+          ],
+          "requirements": [
+            [
+              5,
+              1
+            ]
+          ],
+          "maximum": 8,
+          "query_count": 7,
+          "selected_formats": [
+            "0x1710",
+            "0x1420"
+          ],
+          "output_canary_unchanged": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "combined_requirements",
+          "synthetic_input_formats": [
+            "0x1510",
+            "0x1710",
+            "0x1310",
+            "0x1420",
+            "0x1018",
+            "0x808"
+          ],
+          "requirements": [
+            [
+              2,
+              6
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "maximum": 8,
+          "query_count": 7,
+          "selected_formats": [
+            "0x1420"
+          ],
+          "output_canary_unchanged": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "unknown_requirement_nonzero_accepted",
+          "synthetic_input_formats": [
+            "0x1510",
+            "0x1710",
+            "0x1310",
+            "0x1420",
+            "0x1018",
+            "0x808"
+          ],
+          "requirements": [
+            [
+              99,
+              0
+            ]
+          ],
+          "maximum": 8,
+          "query_count": 7,
+          "selected_formats": [
+            "0x1510",
+            "0x1710",
+            "0x1310",
+            "0x1420",
+            "0x1018",
+            "0x808"
+          ],
+          "output_canary_unchanged": true,
+          "all_assertions_matched": true
+        },
+        {
+          "case": "type1_zero_selects_unlisted",
+          "synthetic_input_formats": [
+            "0x1510",
+            "0x1710",
+            "0x1310",
+            "0x1420",
+            "0x1018",
+            "0x808"
+          ],
+          "requirements": [
+            [
+              1,
+              0
+            ]
+          ],
+          "maximum": 8,
+          "query_count": 7,
+          "selected_formats": [
+            "0x1510"
+          ],
+          "output_canary_unchanged": true,
+          "all_assertions_matched": true
+        }
+      ]
+    },
+    "_gf_get_disp_format": {
+      "function_sha256": "a9fb56642d3614b1485e815925435a5ac3ee5f4efa986efc6aacc643ccb0bead",
+      "cases": [
+        {
+          "format_word": "0x8",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x8000000",
+            "0x6"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x808",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x8000001",
+            "0x0"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x1018",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x18000004",
+            "0x3"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x1110",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x10000003",
+            "0x2"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x1210",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x10000003",
+            "0x2"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x1310",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x10000003",
+            "0x2"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x1420",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x20000005",
+            "0x4"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x1510",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x10000002",
+            "0x1"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x1610",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x10000002",
+            "0x1"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x1710",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x10000002",
+            "0x1"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x1002088",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x8000000",
+            "0x20000"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x1002110",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x1040000c",
+            "0x10001"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x1002210",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x1040000c",
+            "0x10001"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x1002310",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x1040000c",
+            "0x10001"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x2002088",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x8000000",
+            "0x20001"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x2002110",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x1040000d",
+            "0x10000"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x2002210",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x1040000d",
+            "0x10000"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x2002310",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x1040000d",
+            "0x10000"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x3002088",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x8000000",
+            "0x20002"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x3002110",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x1040000e",
+            "0x10002"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x3002210",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x1040000e",
+            "0x10002"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x3002310",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x1040000e",
+            "0x10002"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x4002110",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x1040000f",
+            "0x10003"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x4002210",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x1040000f",
+            "0x10003"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x4002310",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x1040000f",
+            "0x10003"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x0",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 3,
+          "translated_words": [
+            null,
+            null
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x9999",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 3,
+          "translated_words": [
+            null,
+            null
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0xdeadbeef",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 3,
+          "translated_words": [
+            null,
+            null
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0xffffffff",
+          "requested_outputs": [
+            true,
+            true
+          ],
+          "return": 3,
+          "translated_words": [
+            null,
+            null
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x1510",
+          "requested_outputs": [
+            false,
+            true
+          ],
+          "return": 0,
+          "translated_words": [
+            null,
+            "0x1"
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x1510",
+          "requested_outputs": [
+            true,
+            false
+          ],
+          "return": 0,
+          "translated_words": [
+            "0x10000002",
+            null
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0x1510",
+          "requested_outputs": [
+            false,
+            false
+          ],
+          "return": 0,
+          "translated_words": [
+            null,
+            null
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0xdeadbeef",
+          "requested_outputs": [
+            false,
+            true
+          ],
+          "return": 1,
+          "translated_words": [
+            null,
+            null
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0xdeadbeef",
+          "requested_outputs": [
+            true,
+            false
+          ],
+          "return": 2,
+          "translated_words": [
+            null,
+            null
+          ],
+          "all_assertions_matched": true
+        },
+        {
+          "format_word": "0xdeadbeef",
+          "requested_outputs": [
+            false,
+            false
+          ],
+          "return": 0,
+          "translated_words": [
+            null,
+            null
+          ],
+          "all_assertions_matched": true
+        }
+      ]
+    },
+    "gf_layer_set_surfaces": {
+      "function_sha256": "7b487ccd096ffa828999711648c8a2c45a66c9eae07d6085eacee787a8280bda",
+      "cases": [
+        {
+          "supplied_count": 1,
+          "synthetic_format": "0x1510",
+          "staged_count": 1,
+          "pending_word": "0x14",
+          "all_assertions_matched": true
+        },
+        {
+          "supplied_count": 0,
+          "synthetic_format": "0x1510",
+          "staged_count": 1,
+          "pending_word": "0x14",
+          "all_assertions_matched": true
+        },
+        {
+          "supplied_count": 4,
+          "synthetic_format": "0x1710",
+          "staged_count": 4,
+          "pending_word": "0x14",
+          "all_assertions_matched": true
+        },
+        {
+          "supplied_count": 5,
+          "synthetic_format": "0x1420",
+          "staged_count": 4,
+          "pending_word": "0x14",
+          "all_assertions_matched": true
+        },
+        {
+          "supplied_count": 2,
+          "synthetic_format": "0xdeadbeef",
+          "staged_count": 0,
+          "pending_word": "0x10",
+          "all_assertions_matched": true
+        }
+      ]
+    },
+    "gf_layer_update": {
+      "function_sha256": "645f031d3db0418edc4fd2c17ea85c67ced2f8ca076c716187b350ddd6f1610d",
+      "cases": [
+        {
+          "initial_pending_word": "0x0",
+          "synthetic_service_return": 0,
+          "flags": "0x0",
+          "calls": [],
+          "final_pending_word": 0,
+          "wrapper_return": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "initial_pending_word": "0x4",
+          "synthetic_service_return": 0,
+          "flags": "0x20",
+          "calls": [
+            "update"
+          ],
+          "final_pending_word": 0,
+          "wrapper_return": 0,
+          "all_assertions_matched": true
+        },
+        {
+          "initial_pending_word": "0x4",
+          "synthetic_service_return": 19,
+          "flags": "0x40",
+          "calls": [
+            "update",
+            "error"
+          ],
+          "final_pending_word": 0,
+          "wrapper_return": 19,
+          "all_assertions_matched": true
+        },
+        {
+          "initial_pending_word": "0x14",
+          "synthetic_service_return": -9,
+          "flags": "0x0",
+          "calls": [
+            "update",
+            "error"
+          ],
+          "final_pending_word": 0,
+          "wrapper_return": 4294967287,
+          "all_assertions_matched": true
+        }
+      ]
+    }
+  },
+  "target_runtime_tested": false,
+  "actual_format_support_tested": false,
+  "case_count": 70
+}

@@ -1,0 +1,34 @@
+name: R02X graphics synchronization policy
+on:
+  push:
+    paths:
+      - 'src/mid_gf_*.c'
+      - 'src/mid_gf_*.h'
+      - 'tests/test_mid_gf_*.c'
+      - 'tests/test_probe_gf*.py'
+      - 'tools/probe_gf*.py'
+      - 'evidence/r02x_*.json'
+      - 'run_r02*_*.sh'
+      - '.github/workflows/r02x-sync.yml'
+  pull_request:
+    paths:
+      - 'src/mid_gf_*.c'
+      - 'src/mid_gf_*.h'
+      - 'tests/test_mid_gf_*.c'
+      - 'tests/test_probe_gf*.py'
+      - 'tools/probe_gf*.py'
+      - 'evidence/r02x_*.json'
+      - 'run_r02*_*.sh'
+      - '.github/workflows/r02x-sync.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Synchronization and hand-back contract
+        run: bash run_r02x_sync_tests.sh
+      - name: Previous graphics contract regressions
+        run: bash run_r02w_memory_tests.sh

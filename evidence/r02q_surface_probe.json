@@ -1,0 +1,42 @@
+{
+  "sample": "HIGH same-revision reference",
+  "library_sha256": "d963af0f80995cded6a050275b9df06bd1e0f77c56f26bbe177bf7b37a10294a",
+  "function_sha256": "763c91f5d4b35da101e08dfdcefde9750df0cc33f7caa3eee68e80493339d015",
+  "qemu_version": "qemu-sh4 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)",
+  "scope": "isolated SH4 leaf function with synthetic memory, Linux user emulation",
+  "cases": [
+    {
+      "format": "0x1510",
+      "flags": "0x0",
+      "exit": 0,
+      "returned_output_pointer": true,
+      "field_values_match": true,
+      "canary_bytes_44_to_63_unchanged": true
+    },
+    {
+      "format": "0x1510",
+      "flags": "0x90",
+      "exit": 0,
+      "returned_output_pointer": true,
+      "field_values_match": true,
+      "canary_bytes_44_to_63_unchanged": true
+    },
+    {
+      "format": "0x808",
+      "flags": "0x0",
+      "exit": 0,
+      "returned_output_pointer": true,
+      "field_values_match": true,
+      "canary_bytes_44_to_63_unchanged": true
+    },
+    {
+      "format": "0x808",
+      "flags": "0x90",
+      "exit": 0,
+      "returned_output_pointer": true,
+      "field_values_match": true,
+      "canary_bytes_44_to_63_unchanged": true
+    }
+  ],
+  "qnx_runtime_tested": false
+}

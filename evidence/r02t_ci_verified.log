@@ -1,0 +1,51 @@
+# Selected result lines, retrieved from GitHub Actions run 51966761412 / job 160672199384
+# Commit 1f2c33375a4bc1f2aeaeaa3790a0056cc6fc76d2, job conclusion: success
+# Public-only CI; Linux SH4 emulation, NOT QNX or target execution.
+PASS: padded two-surface mock geometry, alias refusal, ordered writes, finish/sync/publish failures, cancellation and recovery latch
+PASS: padded two-surface mock geometry, alias refusal, ordered writes, finish/sync/publish failures, cancellation and recovery latch
+PASS: PTS order/overflow, early retry, inclusive deadline, late drop, clock regression/error, epoch reset, reentry, late completion telemetry, post-commit clock error, recovery latch
+PASS: 55 pinned h264bsd sources verified; patched; commit=42bcb5d753ad86d84903354bf3c68423c28adb7b
+PASS: bounded arena alignment, reuse, high-water, invalid/double free, overflow and exhaustion
+R02F architecture=host heap_bytes=5242880 mode_count=2 R02S_MOCK_GF=1
+R02S mock_surface_storage_bytes=1628160 pitches=1664,1728 (active_bytes=1536000)
+FIXTURE: motion 160836 compressed bytes
+PASS: lifecycle normal 30 frames; YUV and visible front bytes exactly match independent references
+HEAP peak_requested_bytes=4513160 reserved_extent_bytes=4513200 cap_bytes=5242880 visible_surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+YUV_SHA256=0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af FRONT_SHA256=e64203a6233850647c78fe5d3381f13bcdcd2c6d798ecaee40e64f8af87b7fa9
+PASS: lifecycle faults 30 frames; YUV and visible front bytes exactly match independent references
+HEAP peak_requested_bytes=4513160 reserved_extent_bytes=4513200 cap_bytes=5242880 visible_surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+YUV_SHA256=0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af FRONT_SHA256=c88cf591ac4986f7aa491068665ca5486cb59f7a0a2efcce07709c59c6624a55
+FIXTURE: multislice 100190 compressed bytes
+PASS: lifecycle normal 30 frames; YUV and visible front bytes exactly match independent references
+HEAP peak_requested_bytes=4453466 reserved_extent_bytes=4453504 cap_bytes=5242880 visible_surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+YUV_SHA256=960289beab5ba9159ba5c7a876dda9e595f963381210e531029551492f5100e2 FRONT_SHA256=97cf0d2e162e1928799b1112f8f369e6fb32b88330484c6b7fe2026f33a48ee2
+PASS: lifecycle faults 30 frames; YUV and visible front bytes exactly match independent references
+HEAP peak_requested_bytes=4453466 reserved_extent_bytes=4453504 cap_bytes=5242880 visible_surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+YUV_SHA256=960289beab5ba9159ba5c7a876dda9e595f963381210e531029551492f5100e2 FRONT_SHA256=ff6c20f9fc7b385e55c26b93399235e600df4abea84b238382c8c6b6204d1270
+PASS: R02F host complete: 2 fixtures x 2 modes x 30 frames; no display or QNX operations
+PASS: padded two-surface mock geometry, alias refusal, ordered writes, finish/sync/publish failures, cancellation and recovery latch
+PASS: padded two-surface mock geometry, alias refusal, ordered writes, finish/sync/publish failures, cancellation and recovery latch
+PASS: PTS order/overflow, early retry, inclusive deadline, late drop, clock regression/error, epoch reset, reentry, late completion telemetry, post-commit clock error, recovery latch
+PASS: 55 pinned h264bsd sources verified; patched; commit=42bcb5d753ad86d84903354bf3c68423c28adb7b
+PASS: bounded arena alignment, reuse, high-water, invalid/double free, overflow and exhaustion
+R02F architecture=sh4 heap_bytes=5242880 mode_count=2 R02S_MOCK_GF=1
+R02S mock_surface_storage_bytes=1628160 pitches=1664,1728 (active_bytes=1536000)
+FIXTURE: motion 160836 compressed bytes
+PASS: strict base-SH4 ELF32 LE flag 0x9, static/no interpreter
+PASS: lifecycle normal 30 frames; YUV and visible front bytes exactly match independent references
+HEAP peak_requested_bytes=4452888 reserved_extent_bytes=4452944 cap_bytes=5242880 visible_surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+YUV_SHA256=0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af FRONT_SHA256=e64203a6233850647c78fe5d3381f13bcdcd2c6d798ecaee40e64f8af87b7fa9
+PASS: strict base-SH4 ELF32 LE flag 0x9, static/no interpreter
+PASS: lifecycle faults 30 frames; YUV and visible front bytes exactly match independent references
+HEAP peak_requested_bytes=4452888 reserved_extent_bytes=4452944 cap_bytes=5242880 visible_surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+YUV_SHA256=0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af FRONT_SHA256=c88cf591ac4986f7aa491068665ca5486cb59f7a0a2efcce07709c59c6624a55
+FIXTURE: multislice 100190 compressed bytes
+PASS: strict base-SH4 ELF32 LE flag 0x9, static/no interpreter
+PASS: lifecycle normal 30 frames; YUV and visible front bytes exactly match independent references
+HEAP peak_requested_bytes=4393194 reserved_extent_bytes=4393248 cap_bytes=5242880 visible_surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+YUV_SHA256=960289beab5ba9159ba5c7a876dda9e595f963381210e531029551492f5100e2 FRONT_SHA256=97cf0d2e162e1928799b1112f8f369e6fb32b88330484c6b7fe2026f33a48ee2
+PASS: strict base-SH4 ELF32 LE flag 0x9, static/no interpreter
+PASS: lifecycle faults 30 frames; YUV and visible front bytes exactly match independent references
+HEAP peak_requested_bytes=4393194 reserved_extent_bytes=4393248 cap_bytes=5242880 visible_surfaces_bytes=1536000 scratch_bytes=25600 live_after_shutdown=0
+YUV_SHA256=960289beab5ba9159ba5c7a876dda9e595f963381210e531029551492f5100e2 FRONT_SHA256=ff6c20f9fc7b385e55c26b93399235e600df4abea84b238382c8c6b6204d1270
+PASS: R02F sh4 complete: 2 fixtures x 2 modes x 30 frames; no display or QNX operations

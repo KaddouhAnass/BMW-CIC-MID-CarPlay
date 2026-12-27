@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "data_class": "private_review",
+  "subject": null,
+  "session": null,
+  "location": null,
+  "identification": [
+    null,
+    null
+  ],
+  "installed_reference": null,
+  "artifact_sha256": {
+    "ram": null,
+    "display": null
+  },
+  "records": {
+    "bench_setup": null,
+    "factory_baseline": null,
+    "recovery_plan": null,
+    "ram_artifact_review": null,
+    "native_startup": null,
+    "ram_output": null,
+    "graphics_contract": null,
+    "observer_layer": null,
+    "observer_owner": null,
+    "observer_references": null,
+    "observer_mapping": null,
+    "observer_context": null,
+    "observer_work": null,
+    "observer_baseline": null,
+    "observer_order": null,
+    "handback_plan": null,
+    "display_artifact_review": null,
+    "frame_observation": null,
+    "handback_observation": null,
+    "post_test_baseline": null
+  },
+  "halt_reason": null
+}

@@ -1,0 +1,37 @@
+{
+  "scope": "GitHub Actions offline host and strict Linux SH4 emulation, no QNX or head unit",
+  "commit": "c98c73720754ddeb00280610ac89cb7c84824f33",
+  "run_id": 52093895805,
+  "job_id": 161078855853,
+  "conclusion": "success",
+  "host_configurations": 4,
+  "strict_sh4_configurations": 2,
+  "strict_sh4_elf_checks": 2,
+  "cpu": "sh7750r",
+  "all_six_summaries_match": true,
+  "per_configuration": {
+    "blocked_incidents": 30,
+    "assessments": 4620,
+    "unresolved_rejections": 4596,
+    "diagnostic_classifications": 24,
+    "assertions": 32085
+  },
+  "actual_target_runtime_tested": false,
+  "native_qnx_runtime_tested": false,
+  "verified_log_lines": [
+    "2026-12-27T10:19:38.1058983Z R02AA recovery: 30 blocked incidents, 4620 assessments, 4596 rejected, 32085 assertions passed",
+    "2026-12-27T10:19:39.4863944Z R02AA recovery: 30 blocked incidents, 4620 assessments, 4596 rejected, 32085 assertions passed",
+    "2026-12-27T10:19:40.1140925Z R02AA recovery: 30 blocked incidents, 4620 assessments, 4596 rejected, 32085 assertions passed",
+    "2026-12-27T10:19:41.5080277Z R02AA recovery: 30 blocked incidents, 4620 assessments, 4596 rejected, 32085 assertions passed",
+    "2026-12-27T10:19:41.5086518Z PASS: R02AA read-only recovery diagnostics; no target execution",
+    "2026-12-27T10:19:41.5643992Z sh4-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0",
+    "2026-12-27T10:19:41.5661153Z qemu-sh4 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "2026-12-27T10:19:42.3848389Z R02AA strict SH4 Linux reference: ELF32 LE 0x9 no interpreter",
+    "2026-12-27T10:19:42.4490567Z R02AA recovery: 30 blocked incidents, 4620 assessments, 4596 rejected, 32085 assertions passed",
+    "2026-12-27T10:19:43.2424378Z R02AA strict SH4 Linux fast: ELF32 LE 0x9 no interpreter",
+    "2026-12-27T10:19:43.2966129Z R02AA recovery: 30 blocked incidents, 4620 assessments, 4596 rejected, 32085 assertions passed",
+    "2026-12-27T10:19:43.2970993Z PASS: R02AA strict base-SH4 Linux emulation; not QNX or target execution",
+    "2026-12-27T10:19:43.3536709Z R02AA recovery: 30 blocked incidents, 4620 assessments, 4596 rejected, 32085 assertions passed",
+    "2026-12-27T10:19:43.3537497Z PASS: six coherent offline test summaries; no native QNX or real CIC execution"
+  ]
+}

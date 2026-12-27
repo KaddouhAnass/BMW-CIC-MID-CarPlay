@@ -1,0 +1,50 @@
+{
+  "actual_target_runtime_tested": false,
+  "baseline_commit": "a8668f8c10276b5659aa7ad906cee5c8f967b977",
+  "hardware_observer_implemented": false,
+  "host_compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "host_configurations": [
+    "optimized reference",
+    "sanitized reference",
+    "optimized fast",
+    "sanitized fast"
+  ],
+  "host_log": [
+    "cc (Debian 14.2.0-19) 14.2.0",
+    "R02AA optimized reference",
+    "R02AA recovery: 30 blocked incidents, 4620 assessments, 4596 rejected, 32085 assertions passed",
+    "R02AA sanitized reference",
+    "R02AA recovery: 30 blocked incidents, 4620 assessments, 4596 rejected, 32085 assertions passed",
+    "R02AA optimized fast",
+    "R02AA recovery: 30 blocked incidents, 4620 assessments, 4596 rejected, 32085 assertions passed",
+    "R02AA sanitized fast",
+    "R02AA recovery: 30 blocked incidents, 4620 assessments, 4596 rejected, 32085 assertions passed",
+    "PASS: R02AA read-only recovery diagnostics; no target execution"
+  ],
+  "per_configuration": {
+    "assertions": 32085,
+    "assessments": 4620,
+    "blocked_incidents": 30,
+    "diagnostic_classifications": 24,
+    "unresolved_rejections": 4596
+  },
+  "previous_r02y_host_regression": {
+    "assertions_per_configuration": 37033,
+    "candidate_pixels": 92160000,
+    "frames": 240,
+    "passed": true,
+    "scenarios_per_configuration": 51,
+    "unit_configurations": 4
+  },
+  "recovery_mutation_authorized": false,
+  "scope": "offline host read-only diagnostic tests and R02Y regression; no native QNX or real target execution",
+  "source_sha256": {
+    ".github/workflows/r02aa-recovery.yml": "f530aa5b11a95c872a5c061a753b6abb66b6adea4d9989b0f7e81ecddc6c53a9",
+    "run_r02aa_recovery_tests.sh": "7e4b7721b433338cd79ae40f548116207afe59657f57662034d6ecbe1ab8c0cc",
+    "src/mid_gf_recovery.c": "ae9a46c2d81a80f7ef4e5f9e46c0cc69c51859b491b567868a5f6baaec3694bd",
+    "src/mid_gf_recovery.h": "64781f0ba237e44967d46f947ae1634a3504ce07f73de2c85c8759ec600ad6dd",
+    "tests/sh4/recovery_exit.S": "77eabfa0b12030c41c2b094622bf6f1af542f15295b8b3d3107d070a6ce73f66",
+    "tests/test_mid_gf_recovery.c": "a057f5f016b09007e91671e9ff46579e646cd960991794491b96fcce2cf3f789"
+  },
+  "test_commit": "c98c73720754ddeb00280610ac89cb7c84824f33"
+}

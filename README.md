@@ -293,15 +293,27 @@ match the private MID libc (including COPY sizes); the host regression
 passes again. No native executable was run on a QNX SH runtime or head
 unit. See [R02Z](docs/R02Z_PROGRESS.md).
 
+R02AA adds a separate read-only diagnostic classifier for blocked RAM
+transactions, not a recovery backend. It distinguishes sampled baseline
+bound/unbound/released and candidate-visible states using two coherent,
+post-barrier observations and eight independently required proof domains.
+Unresolved or inconsistent evidence is rejected; no result authorizes
+retry, release, restore, or restart. All 30 blocked incident scenarios,
+4,620 assessment calls (4,596 unresolved), and 32,085 assertions pass per
+configuration across four CI host and two strict 0x9 SH4 Linux runs.
+The independent hardware observer remains unimplemented. See
+[R02AA](docs/R02AA_PROGRESS.md).
+
 ## 6. Next development gates
 
-1. Review modeled failure/recovery paths and specify non-mutating
-   recovery gates with an independent observer (R02AA), then prepare
-   read-only bench identification and runtime test requirements (R02AB).
-   R02Z native compile/link and exact-reference import audit passed, but
-   native loader behavior, real mapping, the direct development link
-   library, complete ABI and independent evidence sources remain unverified.
-   Authorized original graphics development files are welcome for comparison.
+1. Prepare read-only spare-bench identification, independently
+   validated observer/abort requirements and runtime test gates (R02AB).
+   R02Z native compile/link and exact-reference import audit passed;
+   R02AA's diagnostic policy and observer proof-domain specification
+   passed offline tests. Native loader behavior, real mapping, the
+   direct development link library, complete ABI and independent hardware
+   evidence sources remain unverified. Authorized original graphics
+   development files are welcome for comparison.
 2. Identify the intended head unit ZUSB and HMI build with read-only
    diagnostics before hardware-specific experiments.
 3. Reproduce the exact HMI sample and verify target ABI, endian order,

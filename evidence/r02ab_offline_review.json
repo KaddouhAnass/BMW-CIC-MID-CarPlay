@@ -1,0 +1,237 @@
+{
+  "actual_target_runtime_tested": false,
+  "baseline_commit": "5067bcf4999560d0f808ebffdcf2223e092af8ea",
+  "blank_template_report": {
+    "actual_target_runtime_tested": false,
+    "disposition": "BLOCKED_OR_INCOMPLETE",
+    "evidence_authenticity_verified": false,
+    "first_unresolved_gate": "identity_intake",
+    "flash_authorized": false,
+    "gates": [
+      {
+        "gate": "identity_intake",
+        "reason": "subject_session_location",
+        "status": "MISSING"
+      },
+      {
+        "gate": "spare_bench_only",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "installed_reference",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "bench_setup",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "factory_baseline",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "recovery_plan",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "ram_artifact_review",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "native_startup",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "ram_output",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "graphics_contract",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "observer_layer",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "observer_owner",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "observer_references",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "observer_mapping",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "observer_context",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "observer_work",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "observer_baseline",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "observer_order",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "handback_plan",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "display_artifact_review",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "frame_observation",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "handback_observation",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      },
+      {
+        "gate": "post_test_baseline",
+        "reason": "earlier_gate",
+        "status": "BLOCKED"
+      }
+    ],
+    "hardware_authorized": false,
+    "records_complete_for_manual_review": false,
+    "schema_version": 1,
+    "scope": "offline evidence bookkeeping; labels and digests are not verified proof",
+    "target_execution_authorized": false
+  },
+  "ci_commit": "60fcad11735fa61ecc581fcffbb33ce1498d0dfc",
+  "ci_conclusion": "success",
+  "ci_job_id": 161093693989,
+  "ci_named_tests_passed": 38,
+  "ci_run_id": 52098503948,
+  "ci_verified_log_lines": [
+    "2026-12-27T11:00:39.3155486Z test_cli_dispositions (__main__.FileTests.test_cli_dispositions) ... ok",
+    "2026-12-27T11:00:39.3545448Z test_cli_error_hides_unknown_values_and_keys (__main__.FileTests.test_cli_error_hides_unknown_values_and_keys) ... ok",
+    "2026-12-27T11:00:39.6266813Z test_invalid_json_inputs (__main__.FileTests.test_invalid_json_inputs) ... ok",
+    "2026-12-27T11:00:39.6287299Z test_all_halts (__main__.ReviewTests.test_all_halts) ... ok",
+    "2026-12-27T11:00:39.6293586Z test_all_invalid_sequence_types (__main__.ReviewTests.test_all_invalid_sequence_types) ... ok",
+    "2026-12-27T11:00:39.6294634Z test_archive_reference_not_installed (__main__.ReviewTests.test_archive_reference_not_installed) ... ok",
+    "2026-12-27T11:00:39.6295800Z test_artifact_roles_not_interchangeable (__main__.ReviewTests.test_artifact_roles_not_interchangeable) ... ok",
+    "2026-12-27T11:00:39.6300647Z test_bad_digests (__main__.ReviewTests.test_bad_digests) ... ok",
+    "2026-12-27T11:00:39.6301397Z test_blank (__main__.ReviewTests.test_blank) ... ok",
+    "2026-12-27T11:00:39.6303943Z test_complete_private_label_still_manual (__main__.ReviewTests.test_complete_private_label_still_manual) ... ok",
+    "2026-12-27T11:00:39.6305967Z test_complete_synthetic_never_authorizes (__main__.ReviewTests.test_complete_synthetic_never_authorizes) ... ok",
+    "2026-12-27T11:00:39.6340880Z test_each_out_of_order_review (__main__.ReviewTests.test_each_out_of_order_review) ... ok",
+    "2026-12-27T11:00:39.6357229Z test_each_wrong_artifact (__main__.ReviewTests.test_each_wrong_artifact) ... ok",
+    "2026-12-27T11:00:39.6425159Z test_every_explicit_negative_review (__main__.ReviewTests.test_every_explicit_negative_review) ... ok",
+    "2026-12-27T11:00:39.6460367Z test_every_missing_gate_blocks_all_later_records (__main__.ReviewTests.test_every_missing_gate_blocks_all_later_records) ... ok",
+    "2026-12-27T11:00:39.6479180Z test_every_record_same_operator_reviewer (__main__.ReviewTests.test_every_record_same_operator_reviewer) ... ok",
+    "2026-12-27T11:00:39.6513405Z test_every_record_subject_session_mismatch (__main__.ReviewTests.test_every_record_subject_session_mismatch) ... ok",
+    "2026-12-27T11:00:39.6519251Z test_every_reference_fingerprint_mismatch (__main__.ReviewTests.test_every_reference_fingerprint_mismatch) ... ok",
+    "2026-12-27T11:00:39.6523689Z test_high_or_unknown_no_match_even_if_consistent (__main__.ReviewTests.test_high_or_unknown_no_match_even_if_consistent) ... ok",
+    "2026-12-27T11:00:39.6533013Z test_identity_conflict_each_field (__main__.ReviewTests.test_identity_conflict_each_field) ... ok",
+    "2026-12-27T11:00:39.6533597Z test_malformed_root_types (__main__.ReviewTests.test_malformed_root_types) ... ok",
+    "2026-12-27T11:00:39.6537817Z test_missing_artifact_digest (__main__.ReviewTests.test_missing_artifact_digest) ... ok",
+    "2026-12-27T11:00:39.6542046Z test_missing_each_identification (__main__.ReviewTests.test_missing_each_identification) ... ok",
+    "2026-12-27T11:00:39.6543517Z test_non_artifact_observation_cannot_claim_payload (__main__.ReviewTests.test_non_artifact_observation_cannot_claim_payload) ... ok",
+    "2026-12-27T11:00:39.6544806Z test_numeric_zusb_rejected_not_normalized (__main__.ReviewTests.test_numeric_zusb_rejected_not_normalized) ... ok",
+    "2026-12-27T11:00:39.6549824Z test_out_of_order_identity_or_reference (__main__.ReviewTests.test_out_of_order_identity_or_reference) ... ok",
+    "2026-12-27T11:00:39.6553205Z test_privacy_no_raw_ids_in_result (__main__.ReviewTests.test_privacy_no_raw_ids_in_result) ... ok",
+    "2026-12-27T11:00:39.6555987Z test_read_only_exact_boolean (__main__.ReviewTests.test_read_only_exact_boolean) ... ok",
+    "2026-12-27T11:00:39.6558741Z test_reference_missing (__main__.ReviewTests.test_reference_missing) ... ok",
+    "2026-12-27T11:00:39.6561924Z test_reference_package_number_not_substitute (__main__.ReviewTests.test_reference_package_number_not_substitute) ... ok",
+    "2026-12-27T11:00:39.6566678Z test_reference_pins_match_preceding_public_evidence (__main__.ReviewTests.test_reference_pins_match_preceding_public_evidence) ... ok",
+    "2026-12-27T11:00:39.6568330Z test_reused_review_envelope (__main__.ReviewTests.test_reused_review_envelope) ... ok",
+    "2026-12-27T11:00:39.6586268Z test_source_kind_enforced_for_every_stage (__main__.ReviewTests.test_source_kind_enforced_for_every_stage) ... ok",
+    "2026-12-27T11:00:39.6587438Z test_template_matches_code (__main__.ReviewTests.test_template_matches_code) ... ok",
+    "2026-12-27T11:00:39.6590466Z test_unexpected_fields_rejected (__main__.ReviewTests.test_unexpected_fields_rejected) ... ok",
+    "2026-12-27T11:00:39.6593525Z test_vehicle_cannot_satisfy_bench (__main__.ReviewTests.test_vehicle_cannot_satisfy_bench) ... ok",
+    "2026-12-27T11:00:39.6596275Z test_vehicle_identity_only (__main__.ReviewTests.test_vehicle_identity_only) ... ok",
+    "2026-12-27T11:00:39.6598785Z test_wrong_schema_version_and_bool (__main__.ReviewTests.test_wrong_schema_version_and_bool) ... ok",
+    "2026-12-27T11:00:39.6599942Z Ran 38 tests in 0.460s",
+    "2026-12-27T11:00:39.6600359Z OK",
+    "2026-12-27T11:00:39.7357735Z PASS: blank intake blocks at identity; no target action authorized"
+  ],
+  "first_unresolved_gate": "identity_intake",
+  "hardware_authorized": false,
+  "local_log": [
+    "test_cli_dispositions (__main__.FileTests.test_cli_dispositions) ... ok",
+    "test_cli_error_hides_unknown_values_and_keys (__main__.FileTests.test_cli_error_hides_unknown_values_and_keys) ... ok",
+    "test_invalid_json_inputs (__main__.FileTests.test_invalid_json_inputs) ... ok",
+    "test_all_halts (__main__.ReviewTests.test_all_halts) ... ok",
+    "test_all_invalid_sequence_types (__main__.ReviewTests.test_all_invalid_sequence_types) ... ok",
+    "test_archive_reference_not_installed (__main__.ReviewTests.test_archive_reference_not_installed) ... ok",
+    "test_artifact_roles_not_interchangeable (__main__.ReviewTests.test_artifact_roles_not_interchangeable) ... ok",
+    "test_bad_digests (__main__.ReviewTests.test_bad_digests) ... ok",
+    "test_blank (__main__.ReviewTests.test_blank) ... ok",
+    "test_complete_private_label_still_manual (__main__.ReviewTests.test_complete_private_label_still_manual) ... ok",
+    "test_complete_synthetic_never_authorizes (__main__.ReviewTests.test_complete_synthetic_never_authorizes) ... ok",
+    "test_each_out_of_order_review (__main__.ReviewTests.test_each_out_of_order_review) ... ok",
+    "test_each_wrong_artifact (__main__.ReviewTests.test_each_wrong_artifact) ... ok",
+    "test_every_explicit_negative_review (__main__.ReviewTests.test_every_explicit_negative_review) ... ok",
+    "test_every_missing_gate_blocks_all_later_records (__main__.ReviewTests.test_every_missing_gate_blocks_all_later_records) ... ok",
+    "test_every_record_same_operator_reviewer (__main__.ReviewTests.test_every_record_same_operator_reviewer) ... ok",
+    "test_every_record_subject_session_mismatch (__main__.ReviewTests.test_every_record_subject_session_mismatch) ... ok",
+    "test_every_reference_fingerprint_mismatch (__main__.ReviewTests.test_every_reference_fingerprint_mismatch) ... ok",
+    "test_high_or_unknown_no_match_even_if_consistent (__main__.ReviewTests.test_high_or_unknown_no_match_even_if_consistent) ... ok",
+    "test_identity_conflict_each_field (__main__.ReviewTests.test_identity_conflict_each_field) ... ok",
+    "test_malformed_root_types (__main__.ReviewTests.test_malformed_root_types) ... ok",
+    "test_missing_artifact_digest (__main__.ReviewTests.test_missing_artifact_digest) ... ok",
+    "test_missing_each_identification (__main__.ReviewTests.test_missing_each_identification) ... ok",
+    "test_non_artifact_observation_cannot_claim_payload (__main__.ReviewTests.test_non_artifact_observation_cannot_claim_payload) ... ok",
+    "test_numeric_zusb_rejected_not_normalized (__main__.ReviewTests.test_numeric_zusb_rejected_not_normalized) ... ok",
+    "test_out_of_order_identity_or_reference (__main__.ReviewTests.test_out_of_order_identity_or_reference) ... ok",
+    "test_privacy_no_raw_ids_in_result (__main__.ReviewTests.test_privacy_no_raw_ids_in_result) ... ok",
+    "test_read_only_exact_boolean (__main__.ReviewTests.test_read_only_exact_boolean) ... ok",
+    "test_reference_missing (__main__.ReviewTests.test_reference_missing) ... ok",
+    "test_reference_package_number_not_substitute (__main__.ReviewTests.test_reference_package_number_not_substitute) ... ok",
+    "test_reference_pins_match_preceding_public_evidence (__main__.ReviewTests.test_reference_pins_match_preceding_public_evidence) ... ok",
+    "test_reused_review_envelope (__main__.ReviewTests.test_reused_review_envelope) ... ok",
+    "test_source_kind_enforced_for_every_stage (__main__.ReviewTests.test_source_kind_enforced_for_every_stage) ... ok",
+    "test_template_matches_code (__main__.ReviewTests.test_template_matches_code) ... ok",
+    "test_unexpected_fields_rejected (__main__.ReviewTests.test_unexpected_fields_rejected) ... ok",
+    "test_vehicle_cannot_satisfy_bench (__main__.ReviewTests.test_vehicle_cannot_satisfy_bench) ... ok",
+    "test_vehicle_identity_only (__main__.ReviewTests.test_vehicle_identity_only) ... ok",
+    "test_wrong_schema_version_and_bool (__main__.ReviewTests.test_wrong_schema_version_and_bool) ... ok",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 38 tests in 0.794s",
+    "",
+    "OK"
+  ],
+  "local_named_tests_passed": 38,
+  "physical_gates_verified": 0,
+  "scope": "offline planning and evidence bookkeeping; no real device or native runtime tested",
+  "source_sha256": {
+    ".github/workflows/r02ab-bench-review.yml": "85cc85670c8bb9cc964590e37cc9f088a437f4137c791026dbc696ab2a721014",
+    "bench/r02ab_intake_template.json": "c5dae21242d6ec2073beaaf838bb5a2b20f82e163ccb035ebc8d9ab4e65649f0",
+    "tests/test_r02ab_bench_review.py": "2773b4c1397da251022b5e1d8640d244e1498165a0643294236177b7e49cf56b",
+    "tools/r02ab_bench_review.py": "5ea3489ce3e0cf5d437d33e4b32beeb71ec750fb90e1e11139a5d175df1f0a70"
+  }
+}

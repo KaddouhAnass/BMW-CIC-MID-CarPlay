@@ -1,0 +1,52 @@
+name: R02AA read-only recovery diagnostics
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/mid_gf_*.c'
+      - 'src/mid_gf_*.h'
+      - 'src/mid_frame*'
+      - 'src/mid_bands.*'
+      - 'src/mid_validate.*'
+      - 'src/mid_bounds.h'
+      - 'tests/r02y_ram_model.*'
+      - 'tests/test_mid_gf_recovery.c'
+      - 'tests/sh4/start.S'
+      - 'tests/sh4/recovery_exit.S'
+      - 'tests/sh4/decoder/io*'
+      - 'tests/sh4/decoder/write.S'
+      - 'run_r02aa_recovery_tests.sh'
+      - '.github/workflows/r02aa-recovery.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'run_r02aa_recovery_tests.sh'
+      - '.github/workflows/r02aa-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 15
+    steps:
+      - name: Install public test dependencies
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git gcc libc6-dev gcc-sh4-linux-gnu libc6-dev-sh4-cross qemu-user binutils
+      - uses: actions/checkout@v4
+      - name: Host optimized and sanitized recovery tests
+        shell: bash
+        run: bash run_r02aa_recovery_tests.sh host | tee /tmp/r02aa-host.log
+      - name: Strict base-SH4 Linux emulation
+        shell: bash
+        run: bash run_r02aa_recovery_tests.sh sh4 | tee /tmp/r02aa-sh4.log
+      - name: Verify all six results agree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(grep -c '^R02AA recovery:' /tmp/r02aa-host.log)" -eq 4
+          test "$(grep -c '^R02AA recovery:' /tmp/r02aa-sh4.log)" -eq 2
+          grep -h '^R02AA recovery:' /tmp/r02aa-host.log /tmp/r02aa-sh4.log | sort -u > /tmp/r02aa-counts
+          test "$(wc -l < /tmp/r02aa-counts)" -eq 1
+          cat /tmp/r02aa-counts
+          echo 'PASS: six coherent offline test summaries; no native QNX or real CIC execution'

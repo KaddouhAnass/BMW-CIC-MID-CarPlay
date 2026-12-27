@@ -1,0 +1,23 @@
+name: Recover verified decoder inputs
+on:
+  push:
+    paths:
+      - '.github/workflows/recover-decoder-inputs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify pinned public source
+        run: |
+          git clone https://github.com/oneam/h264bsd.git /tmp/h264bsd
+          git -C /tmp/h264bsd checkout --detach 42bcb5d753ad86d84903354bf3c68423c28adb7b
+          python3 tools/prepare_h264bsd.py /tmp/h264bsd /tmp/verified --mode upstream
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-h264bsd-upstream
+          path: /tmp/verified/
+          retention-days: 7

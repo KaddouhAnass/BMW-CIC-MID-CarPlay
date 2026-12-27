@@ -284,14 +284,23 @@ strict 0x9 SH4 Linux emulated frame executions with matching digests. This
 is not a continuous scanout backend or a native QNX runtime test.
 See [R02Y](docs/R02Y_PROGRESS.md).
 
+R02Z rebuilds the complete guarded RAM integration in the authorized
+offline QNX 6.3.2A SDK. All four unit-model and eight decoder/integration
+executables link and independently report ELF32 little-endian SuperH
+0x9 (SH4), with the QNX interpreter and only libc.so.2 as a direct
+dependency. All 100 exact-reference import requirement occurrences
+match the private MID libc (including COPY sizes); the host regression
+passes again. No native executable was run on a QNX SH runtime or head
+unit. See [R02Z](docs/R02Z_PROGRESS.md).
+
 ## 6. Next development gates
 
-1. Compile the integrated guarded RAM pipeline using the authorized legacy
-   QNX toolchain, inspect genuine SH subtype and dynamic import contract,
-   and compare with the exact reference libc (R02Z). Native compile/link
-   is not proof of loader/runtime compatibility.
-   Real mapping, direct development link library, complete ABI, native
-   loader behavior and independent evidence sources remain unverified.
+1. Review modeled failure/recovery paths and specify non-mutating
+   recovery gates with an independent observer (R02AA), then prepare
+   read-only bench identification and runtime test requirements (R02AB).
+   R02Z native compile/link and exact-reference import audit passed, but
+   native loader behavior, real mapping, the direct development link
+   library, complete ABI and independent evidence sources remain unverified.
    Authorized original graphics development files are welcome for comparison.
 2. Identify the intended head unit ZUSB and HMI build with read-only
    diagnostics before hardware-specific experiments.

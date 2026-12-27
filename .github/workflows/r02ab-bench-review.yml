@@ -1,0 +1,49 @@
+name: R02AB offline bench review
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/r02ab_bench_review.py'
+      - 'tests/test_r02ab_bench_review.py'
+      - 'bench/r02ab_intake_template.json'
+      - 'evidence/firmware_comparison.json'
+      - 'evidence/r02r_mid_leaf_probe.json'
+      - 'evidence/r02z_native_audit.json'
+      - '.github/workflows/r02ab-bench-review.yml'
+  pull_request:
+    paths:
+      - 'tools/r02ab_bench_review.py'
+      - 'tests/test_r02ab_bench_review.py'
+      - 'bench/r02ab_intake_template.json'
+      - 'evidence/firmware_comparison.json'
+      - 'evidence/r02r_mid_leaf_probe.json'
+      - 'evidence/r02z_native_audit.json'
+      - '.github/workflows/r02ab-bench-review.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run synthetic review-bundle checks
+        run: python3 -B tests/test_r02ab_bench_review.py
+      - name: Confirm the public blank template blocks
+        shell: bash
+        run: |
+          set +e
+          python3 -B tools/r02ab_bench_review.py bench/r02ab_intake_template.json > /tmp/r02ab-report.json
+          status=$?
+          set -e
+          test "$status" -eq 1
+          python3 - <<'PY'
+          import json
+          r=json.load(open("/tmp/r02ab-report.json"))
+          assert r["first_unresolved_gate"]=="identity_intake"
+          assert r["disposition"]=="BLOCKED_OR_INCOMPLETE"
+          assert r["hardware_authorized"] is False
+          assert r["target_execution_authorized"] is False
+          assert r["flash_authorized"] is False
+          print("PASS: blank intake blocks at identity; no target action authorized")
+          PY

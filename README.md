@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-26) — R02Y. The decoder, band renderer, memory-lifetime and synchronization/hand-back policies now compose into one guarded RAM transaction. All 51 targeted scenarios pass for both scalar and fast renderers at optimized and sanitized settings. Independent host checks match all 240 frame executions (92,160,000 candidate pixels); 216 modeled publications/restorations and 24 pre-publication priority stops retired cleanly. Four strict 0x9 SH4 Linux user-emulated executables pass an additional 120 frame executions with matching digests; all CI steps passed. Real ownership, hardware completion, independent readback, mapping, target runtime and CarPlay remain unverified.**
+**Current status (2026-12-27) — R02AB offline planning complete. R02Z linked 12 genuine 0x9 native QNX test executables and verified 100 exact-reference libc import requirement occurrences; none executed on QNX SH hardware. R02AA's read-only recovery classifier passed 30 modeled blocked incidents, 4,620 assessments and 32,085 assertions per configuration across four host and two strict SH4 Linux runs. R02AB defines the read-only identity intake, separate spare-bench evidence gates and non-authorizing review checker; all 38 local/CI tests passed. Actual installed ZUSB, native execution, target graphics backend, observer, recovery and first real frame remain unverified. The next input is the owner's read-only head-unit identification.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -34,6 +34,9 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [R02W context, mapping and buffer lifetime](docs/R02W_PROGRESS.md)
 - [R02X synchronization, layer ownership and hand-back](docs/R02X_PROGRESS.md)
 - [R02Y integrated guarded decoder/RAM pipeline](docs/R02Y_PROGRESS.md)
+- [R02Z native QNX compiler and libc audit](docs/R02Z_PROGRESS.md)
+- [R02AA read-only recovery diagnostic policy](docs/R02AA_PROGRESS.md)
+- [R02AB read-only identity intake and spare-bench review plan](docs/R02AB_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)
@@ -304,18 +307,27 @@ configuration across four CI host and two strict 0x9 SH4 Linux runs.
 The independent hardware observer remains unimplemented. See
 [R02AA](docs/R02AA_PROGRESS.md).
 
+R02AB completes the offline planning deliverable, with 38 successful
+local and GitHub Actions tests. A private review-bundle checker rejects
+missing/stale/mismatched evidence, differing installed reference hashes,
+in-car runtime claims and incomplete prerequisites. It provides only
+bookkeeping statuses; even a complete bundle never authorizes hardware,
+execution or flashing. The actual blank intake blocks at identity.
+See [R02AB](docs/R02AB_PROGRESS.md) and the blank
+[intake template](bench/r02ab_intake_template.json).
+
 ## 6. Next development gates
 
-1. Prepare read-only spare-bench identification, independently
-   validated observer/abort requirements and runtime test gates (R02AB).
-   R02Z native compile/link and exact-reference import audit passed;
-   R02AA's diagnostic policy and observer proof-domain specification
-   passed offline tests. Native loader behavior, real mapping, the
-   direct development link library, complete ABI and independent hardware
-   evidence sources remain unverified. Authorized original graphics
-   development files are welcome for comparison.
-2. Identify the intended head unit ZUSB and HMI build with read-only
-   diagnostics before hardware-specific experiments.
+1. Obtain the owner's read-only identification (exact displayed head
+   unit ZUSB/assembly number and ECU name/variant; hardware/software IDs
+   where available). Do not infer installed ZUSB from the analyzed
+   package or attempt programming. See [R02AB](docs/R02AB_PROGRESS.md).
+2. Separately identify and review a spare bench unit, confirm its actual
+   reference file fingerprints via approved non-mutating acquisition,
+   review baseline/recovery prerequisites and native loader/test artifact
+   requirements. No in-car experiments. Native loader behavior, direct
+   GF development linkage, complete ABI, real mapping and independent
+   hardware observation remain unverified.
 3. Reproduce the exact HMI sample and verify target ABI, endian order,
    decoder memory/CPU usage, private HMI members, counter semantics,
    layer ownership, displayable IDs and camera hand-back on spare bench hardware.

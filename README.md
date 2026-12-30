@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-30) — R02AF recovered an authentic QNX Graphics patch; R02AG linked native SH4 graphics probes; R02AH and R02AI checked helper/provider and loader placement evidence offline. R02AJ adds a bounded synthetic stream receiver and identifies the direct CIC USB routing and authorized receiver requirements as separate open gates. Actual installed ZUSB, native QNX execution, graphics ownership, first real frame, target performance and iPhone connectivity remain unverified. No installable CarPlay or vehicle firmware is released.**
+**Current status (2026-12-30) — R02AF recovered an authentic QNX Graphics patch; R02AG linked native SH4 graphics probes; R02AH and R02AI checked helper/provider and loader placement evidence offline. R02AJ adds a bounded synthetic stream receiver. R02AK independently decompresses the exact MID reference and confirms five USB binary pairs with HIGH differ only in physical load addresses, with 53 callable USB exports and 316 matching libc import requirements across four components. Direct routing, stock ownership and authorized receiver requirements remain open. Actual installed ZUSB, native QNX execution, graphics ownership, first real frame, target performance and iPhone connectivity remain unverified. No installable CarPlay or vehicle firmware is released.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -42,6 +42,7 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [R02AH startup helper binding comparison](docs/R02AH_PROGRESS.md)
 - [R02AI loader provenance and runtime binding evidence](docs/R02AI_PROGRESS.md)
 - [R02AJ USB path and bounded offline stream receiver](docs/R02AJ_PROGRESS.md)
+- [R02AK exact MID USB host stack and controller driver audit](docs/R02AK_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)

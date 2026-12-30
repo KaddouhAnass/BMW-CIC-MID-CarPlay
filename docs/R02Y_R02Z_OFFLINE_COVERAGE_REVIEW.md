@@ -35,9 +35,10 @@ padding and canaries. The unchanged band/cancellation scenario and all nine
 additions passed: **60 scenarios and 43,568 assertions per configuration**.
 The R02Y milestone's former 51-case matrix remains represented; the nine new
 scenarios bring the total to 60, not a replacement of prior cases.
-The existing NEW/RETIRED wrong-phase assertions at
-`tests/test_mid_gf_pipeline.c:227–228` remain unchanged; the early finish case
-is a live-transaction wrong-phase operation and therefore expects blocked.
+The existing invalid-initialization assertion leaves the guard in NEW at
+`tests/test_mid_gf_pipeline.c:210`. The existing RETIRED wrong-phase assertions
+at `tests/test_mid_gf_pipeline.c:227–228` remain unchanged; the early finish
+case is a live-transaction wrong-phase operation and therefore expects blocked.
 
 ### Commands and results
 
@@ -98,6 +99,12 @@ python3 -B tests/test_audit_qnx_shared.py
 ```
 
 Observed: **12 tests passed** and **13 tests passed**, respectively.
+
+Independent follow-up review reproduced all four host policy configurations
+at 60 scenarios and 43,568 assertions each and both synthetic Python suites
+(12/12 and 13/13) from PR #11's reviewed source. The 51 pre-existing case-table
+entries were compared against the baseline and retained exactly. No decoder
+integration, native QNX runtime, or hardware test was run in this follow-up.
 
 The R02Z report's **12/12 native compile-only links, 100/100 exact-reference
 libc requirement occurrences, and strict 0x9 evidence are historical** results

@@ -1,0 +1,515 @@
+{
+  "revision": "R02AG",
+  "date": "2026-12-30",
+  "scope": "offline compile/link and static inspection only",
+  "sdk": [
+    "6.3.0 SP3",
+    "6.3.0 SP3 plus 6.3.2A"
+  ],
+  "link_provider_sha256": "fd2b425ab1f63734c0fe0dd2c9805c622b57753fd917b60d6c36c1f3e0e02f3e",
+  "reference_sha256": {
+    "libgf.so.1": "6434e3742f3fbe524a7a70c0dff40de8f57b8b8ae268b9ed7d97224e190c7f5b",
+    "libc.so.2": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e"
+  },
+  "input_md5_all_match": true,
+  "output_md5_all_match": true,
+  "links": [
+    {
+      "build": "result",
+      "variant": "client-O0-genuine",
+      "bytes": 4780,
+      "sha256": "50269da8d80565791b64ab5306fdb954bb33dda15708adee8c33de7a36fe99e3",
+      "elf_flags": "0x1",
+      "needed": [
+        "libgf.so.1",
+        "libc.so.2"
+      ],
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "rpath_or_runpath": false,
+      "direct_imports": [
+        {
+          "name": "__set_fpscr",
+          "providers": [
+            "libgf.so.1",
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libgf.so.1",
+            "libc.so.2"
+          ],
+          "status": "ambiguous"
+        },
+        {
+          "name": "_init_libc",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "atexit",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "errno",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "exit",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "gf_surface_get_info",
+          "providers": [
+            "libgf.so.1"
+          ],
+          "compatible": [
+            "libgf.so.1"
+          ],
+          "status": "unique"
+        }
+      ],
+      "gf_relocations": [
+        164
+      ],
+      "strict_audit_pass": false
+    },
+    {
+      "build": "result",
+      "variant": "client-O2-genuine",
+      "bytes": 4812,
+      "sha256": "95d48d9ca9e188e94aa237ed570748c59433e2e2e1e2fbf392fa706000fb246b",
+      "elf_flags": "0x1",
+      "needed": [
+        "libgf.so.1",
+        "libc.so.2"
+      ],
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "rpath_or_runpath": false,
+      "direct_imports": [
+        {
+          "name": "__set_fpscr",
+          "providers": [
+            "libgf.so.1",
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libgf.so.1",
+            "libc.so.2"
+          ],
+          "status": "ambiguous"
+        },
+        {
+          "name": "_init_libc",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "atexit",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "errno",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "exit",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "gf_surface_get_info",
+          "providers": [
+            "libgf.so.1"
+          ],
+          "compatible": [
+            "libgf.so.1"
+          ],
+          "status": "unique"
+        }
+      ],
+      "gf_relocations": [
+        164
+      ],
+      "strict_audit_pass": false
+    },
+    {
+      "build": "result-bandwidth",
+      "variant": "client-O0-genuine",
+      "bytes": 5161,
+      "sha256": "66c7d8292b8de112e2223071f65267c55913c5a51cb20dea53108f64da288275",
+      "elf_flags": "0x9",
+      "needed": [
+        "libgf.so.1",
+        "libc.so.2"
+      ],
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "rpath_or_runpath": false,
+      "direct_imports": [
+        {
+          "name": "__set_fpscr",
+          "providers": [
+            "libgf.so.1",
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libgf.so.1",
+            "libc.so.2"
+          ],
+          "status": "ambiguous"
+        },
+        {
+          "name": "_init_libc",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "atexit",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "errno",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "exit",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "gf_surface_get_info",
+          "providers": [
+            "libgf.so.1"
+          ],
+          "compatible": [
+            "libgf.so.1"
+          ],
+          "status": "unique"
+        }
+      ],
+      "gf_relocations": [
+        164
+      ],
+      "strict_audit_pass": false
+    },
+    {
+      "build": "result-bandwidth",
+      "variant": "client-O2-genuine",
+      "bytes": 5049,
+      "sha256": "b667bfe0e662284f11bb4fb8805fd832903ae41fa00b822f6bf041fddfdf9987",
+      "elf_flags": "0x9",
+      "needed": [
+        "libgf.so.1",
+        "libc.so.2"
+      ],
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "rpath_or_runpath": false,
+      "direct_imports": [
+        {
+          "name": "__set_fpscr",
+          "providers": [
+            "libgf.so.1",
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libgf.so.1",
+            "libc.so.2"
+          ],
+          "status": "ambiguous"
+        },
+        {
+          "name": "_init_libc",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "atexit",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "errno",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "exit",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "gf_surface_get_info",
+          "providers": [
+            "libgf.so.1"
+          ],
+          "compatible": [
+            "libgf.so.1"
+          ],
+          "status": "unique"
+        }
+      ],
+      "gf_relocations": [
+        164
+      ],
+      "strict_audit_pass": false
+    },
+    {
+      "build": "result-sp3",
+      "variant": "client-O0-genuine",
+      "bytes": 4654,
+      "sha256": "473bb7259368969285c081d0a61de6956dc3d9c1e2bff6c666f3a9a6d375e99b",
+      "elf_flags": "0x1",
+      "needed": [
+        "libgf.so.1",
+        "libc.so.2"
+      ],
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "rpath_or_runpath": false,
+      "direct_imports": [
+        {
+          "name": "__set_fpscr",
+          "providers": [
+            "libgf.so.1",
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libgf.so.1",
+            "libc.so.2"
+          ],
+          "status": "ambiguous"
+        },
+        {
+          "name": "_init_libc",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "atexit",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "errno",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "exit",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "gf_surface_get_info",
+          "providers": [
+            "libgf.so.1"
+          ],
+          "compatible": [
+            "libgf.so.1"
+          ],
+          "status": "unique"
+        }
+      ],
+      "gf_relocations": [
+        164
+      ],
+      "strict_audit_pass": false
+    },
+    {
+      "build": "result-sp3",
+      "variant": "client-O2-genuine",
+      "bytes": 4686,
+      "sha256": "0e9cfaa3f56d9df569700d9447cf42fb30d512b95a8d8703cdeae41588cefeb9",
+      "elf_flags": "0x1",
+      "needed": [
+        "libgf.so.1",
+        "libc.so.2"
+      ],
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "rpath_or_runpath": false,
+      "direct_imports": [
+        {
+          "name": "__set_fpscr",
+          "providers": [
+            "libgf.so.1",
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libgf.so.1",
+            "libc.so.2"
+          ],
+          "status": "ambiguous"
+        },
+        {
+          "name": "_init_libc",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "atexit",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "errno",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "exit",
+          "providers": [
+            "libc.so.2"
+          ],
+          "compatible": [
+            "libc.so.2"
+          ],
+          "status": "unique"
+        },
+        {
+          "name": "gf_surface_get_info",
+          "providers": [
+            "libgf.so.1"
+          ],
+          "compatible": [
+            "libgf.so.1"
+          ],
+          "status": "unique"
+        }
+      ],
+      "gf_relocations": [
+        164
+      ],
+      "strict_audit_pass": false
+    }
+  ],
+  "runtime_verified": false,
+  "duplicate_function_evidence": {
+    "name": "__set_fpscr",
+    "size_bytes": 48,
+    "reference_gf_body_sha256": "25c6355853531da100aa00e4f6c8aa58c11ee2c8741f769dce8991a939a419f9",
+    "reference_libc_body_sha256": "8ef14bf9bd10308d33a62941e74c68d4f8801119e0b31594715bed45550af2f4",
+    "patch841_gf_body_sha256": "148eb6976309291afe8d3aaafa627d1e772f0d9d18284d0c68e60498f628dc29",
+    "relocations_starting_inside_all_three": 0,
+    "behavioral_equivalence_verified": false
+  },
+  "architecture_audit_note": "Four integer-only outputs were rejected for ELF flags 0x1. The two bandwidth outputs with flags 0x9 passed the architecture gate but failed the unique-provider check. Diagnostic direct-import comparisons for the four rejected outputs do not modify the gate."
+}

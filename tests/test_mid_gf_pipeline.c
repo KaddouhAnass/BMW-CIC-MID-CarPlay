@@ -31,7 +31,9 @@ enum fault {
     RESTORE_FAIL_BEFORE, RESTORE_FAIL_AFTER, RESTORE_NO_EFFECT, LOST_ON_STOP,
     PENDING_RESTORE, OUT_OF_ORDER_RELEASE, PENDING_UNBIND, UNBIND_ERROR,
     CACHE_UNKNOWN, WRONG_CONTEXT, STALE_RELEASE, LOST_RELEASE,
-    RELEASE_ERROR, RELEASE_UNVERIFIED, RELEASE_WRONG_GEN, EARLY_RESTORE_REPORT
+    RELEASE_ERROR, RELEASE_UNVERIFIED, RELEASE_WRONG_GEN, EARLY_RESTORE_REPORT,
+    CANCEL_FIRST, CANCEL_FINAL, INPUT_FRONT, INPUT_STAGE, INPUT_COORD,
+    PLANES_ALIAS, SEQUENCE_WRAP, INVALIDATE_RESTORED, EARLY_FINISH
 };
 struct spec {const char *name;enum fault fault;unsigned blocked,binds,updates,restores,unbinds,releases,rows,front,mapped,bound;};
 #define S(n,f,b,bi,u,r,un,rel,rows,front,map,bo) {n,f,b,bi,u,r,un,rel,rows,front,map,bo}
@@ -86,11 +88,26 @@ static const struct spec cases[]={
     S("release error after logical unmap",RELEASE_ERROR,1,1,1,1,1,1,H,10,0,0),
     S("release not independently verified",RELEASE_UNVERIFIED,1,1,1,1,1,1,H,10,0,0),
     S("wrong release generation",RELEASE_WRONG_GEN,1,1,1,1,1,1,H,10,0,0),
-    S("restore report before update",EARLY_RESTORE_REPORT,1,1,0,0,0,0,H,10,1,1)
+    S("restore report before update",EARLY_RESTORE_REPORT,1,1,0,0,0,0,H,10,1,1),
+    S("cancel before first write",CANCEL_FIRST,1,1,0,0,0,0,0,10,1,1),
+    S("cancel after final band",CANCEL_FINAL,1,1,0,0,0,0,H,10,1,1),
+    S("input overlaps original map",INPUT_FRONT,1,1,0,0,0,0,0,10,1,1),
+    S("input overlaps candidate map",INPUT_STAGE,1,1,0,0,0,0,0,10,1,1),
+    S("input overlaps coordinator",INPUT_COORD,1,1,0,0,0,0,0,10,1,1),
+    S("input planes overlap",PLANES_ALIAS,1,1,0,0,0,0,0,10,1,1),
+    S("observation sequence wraps",SEQUENCE_WRAP,1,1,0,0,0,0,H,10,1,1),
+    S("invalidation after restore confirmation",INVALIDATE_RESTORED,1,1,1,1,0,0,H,10,1,1),
+    S("finish report before rendering",EARLY_FINISH,1,1,0,0,0,0,0,10,1,1)
 };
 union front_storage {uint32_t align;uint8_t b[FR];};
 union stage_storage {uint32_t align;uint8_t b[ST];};
 static int cancel(void *p){unsigned *n=p;return ++*n>=3;}
+struct cancel_state {unsigned calls,target;};
+static int cancel_at(void *p)
+{
+    struct cancel_state *s=p;
+    return ++s->calls==s->target;
+}
 static void run(const struct spec *s)
 {
     union front_storage front;union stage_storage stage;
@@ -102,6 +119,8 @@ static void run(const struct spec *s)
     struct mid_gf_pipeline p;
     struct r02y_model m;struct mid_sync_observation o,renderobs;struct mid_sync_completion c;
     enum fault fault=s->fault;unsigned i,row,cancel_checks=0;int rc;
+    struct cancel_state cancel_state={0,0};
+    mid_pipe_cancel cancel_cb=0;
     current=s->name;scenarios++;
     memset(&p,0,sizeof p);memset(front.b,0x37,sizeof front.b);memset(stage.b,0xa5,sizeof stage.b);
     for(i=0;i<sizeof ybuf;i++)ybuf[i]=(uint8_t)(16+(i*7u)%220u);
@@ -117,16 +136,31 @@ static void run(const struct spec *s)
     CHECK(r02y_bind(&m,&p)==0);
     rc=mid_pipe_bind_report(&p,d.generation+(fault==BIND_GENERATION),m.context,
                             fault==BIND_ERROR?19:0,fault!=BIND_UNVERIFIED);if(rc)goto end;
+    if(fault==EARLY_FINISH){rc=mid_pipe_finish(&p,0,0);goto end;}
     if(fault==PRIORITY_RENDER)m.priority=1;
+    if(fault==SEQUENCE_WRAP)m.seq=(uint32_t)-2;
     o=r02y_observe(&m);if(fault==STALE_RENDER)o.sequence--;
     renderobs=o;
     if(fault==SCRATCH_FRONT)work=front.b;
     if(fault==SCRATCH_STAGE)work=stage.b;
     if(fault==INPUT_ALIAS)work=ybuf;
+    if(fault==INPUT_FRONT){y.data=front.b;y.len=sizeof ybuf;}
+    if(fault==INPUT_STAGE){y.data=stage.b;y.len=sizeof ybuf;}
+    if(fault==INPUT_COORD){u.data=(uint8_t *)&p;u.len=sizeof ubuf;}
+    if(fault==PLANES_ALIAS)u.data=ybuf;
     if(fault==SHORT_SCRATCH)worklen--;
     if(fault==SHORT_PLANE)y.len--;
+    if(fault==CANCEL_FIRST || fault==CANCEL_FINAL){
+        cancel_state.target=fault==CANCEL_FIRST?1u:2u+H/2u;
+        cancel_cb=cancel_at;
+    }else if(fault==CANCEL_BAND)cancel_cb=cancel;
     rc=mid_pipe_render(&p,&o,y,u,v,MID_BT601,2,work,worklen,
-                       fault==CANCEL_BAND?cancel:0,&cancel_checks);if(rc)goto end;
+                       cancel_cb,fault==CANCEL_FIRST || fault==CANCEL_FINAL?
+                       (void *)&cancel_state:(void *)&cancel_checks);
+    if(rc){
+        if(fault==CANCEL_FIRST || fault==CANCEL_FINAL)CHECK(m.marked_complete==0);
+        goto end;
+    }
     CHECK(r02y_finish(&m,&p)==0);c=r02y_completion(&m);
     if(fault==VSYNC_ONLY)c.source=MID_SYNC_COMPLETION_VSYNC;
     if(fault==WRONG_FRAME)c.frame++;
@@ -159,6 +193,7 @@ static void run(const struct spec *s)
     rc=mid_pipe_restore_report(&p,(fault==RESTORE_FAIL_BEFORE||fault==RESTORE_FAIL_AFTER)?19:0);if(rc)goto end;
     if(fault==PENDING_RESTORE)m.pending=1;
     o=r02y_observe(&m);rc=mid_pipe_confirm_restore(&p,&o);if(rc)goto end;
+    if(fault==INVALIDATE_RESTORED){rc=mid_pipe_invalidate(&p);goto end;}
 unbind:
     if(fault==PENDING_UNBIND)m.pending=1;
     o=r02y_observe(&m);rc=mid_pipe_authorize_unbind(&p,&o);if(rc)goto end;
@@ -183,6 +218,9 @@ end:
         CHECK(mid_pipe_authorize_release(&p,&o)==MID_GF_GUARD_RECOVERY_REQUIRED);
         CHECK(r02y_update(&m,&p,1)==-1);CHECK(r02y_restore(&m,&p,1)==-1);
         CHECK(r02y_unbind(&m,&p,1)==-1);CHECK(r02y_release(&m,&p,1)==-1);
+        if(fault==SEQUENCE_WRAP)
+            CHECK(mid_pipe_render(&p,&o,y,u,v,MID_BT601,2,work,worklen,0,0)==
+                  MID_GF_GUARD_RECOVERY_REQUIRED);
     } else {
         CHECK(rc==0);CHECK(p.phase==MID_PIPE_RETIRED);CHECK(p.memory.phase==MID_MEM_RETIRED);
         CHECK(p.sync.phase==MID_SYNC_RETIRED);CHECK(p.sync.candidate==0);
@@ -192,6 +230,8 @@ end:
     CHECK(m.binds==s->binds);CHECK(m.updates==s->updates);CHECK(m.restores==s->restores);
     CHECK(m.unbinds==s->unbinds);CHECK(m.releases==s->releases);CHECK(m.front_token==s->front);
     CHECK(m.mapped==s->mapped);CHECK(m.bound==s->bound);
+    if(fault==CANCEL_FIRST || fault==CANCEL_FINAL || fault==EARLY_FINISH)
+        CHECK(m.marked_complete==0);
     for(i=0;i<sizeof front.b;i++)CHECK(front.b[i]==0x37);
     for(i=0;i<OFF;i++)CHECK(stage.b[i]==0xa5);
     for(row=0;row<H;row++){

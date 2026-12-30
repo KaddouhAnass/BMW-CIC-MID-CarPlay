@@ -1,10 +1,16 @@
 """Synthetic sectionless ELF fixtures; no original SDK or firmware needed."""
+import contextlib
+import hashlib
+import io
+import json
 import pathlib
 import struct
 import sys
 import tempfile
 import unittest
+from unittest import mock
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'tools'))
+import audit_r02z_native
 from audit_qnx_imports import Elf, compare, requirements
 
 
@@ -65,6 +71,162 @@ class AuditTests(unittest.TestCase):
     def test_reloc_bounds(self):
         b=sample();struct.pack_into('<I',b,0x400,0xffffffff)
         with self.assertRaises(ValueError):requirements(self.read(b))
+
+
+EXPECTED_R02Z_ARTIFACTS = (
+    "unit-O0-reference", "unit-O0-fast", "unit-O2-reference", "unit-O2-fast",
+    "decode-O0-motion-p0", "decode-O0-motion-p1",
+    "decode-O0-multislice-p0", "decode-O0-multislice-p1",
+    "decode-O2-motion-p0", "decode-O2-motion-p1",
+    "decode-O2-multislice-p0", "decode-O2-multislice-p1",
+)
+
+
+class R02ZNativeAuditTests(unittest.TestCase):
+    def workspace(self, root, artifacts=None, missing=()):
+        builds = root / "builds"
+        builds.mkdir()
+        artifacts = artifacts or {}
+        for name in EXPECTED_R02Z_ARTIFACTS:
+            if name not in missing:
+                (builds / name).write_bytes(artifacts.get(name, sample()))
+        provider = root / "synthetic-libc.so.2"
+        provider.write_bytes(sample(provider=True))
+        return builds, provider
+
+    def run_audit(self, builds, provider, patch_fingerprint=True):
+        argv = ["audit_r02z_native.py", str(builds), str(provider)]
+        stdout, stderr = io.StringIO(), io.StringIO()
+        patcher = (mock.patch.object(
+            audit_r02z_native, "REFERENCE_SHA",
+            hashlib.sha256(provider.read_bytes()).hexdigest())
+            if patch_fingerprint else contextlib.nullcontext())
+        with patcher, mock.patch.object(sys, "argv", argv), \
+                contextlib.redirect_stdout(stdout), \
+                contextlib.redirect_stderr(stderr):
+            try:
+                status = audit_r02z_native.main()
+            except SystemExit as exc:
+                status = exc.code
+        return status, stdout.getvalue(), stderr.getvalue()
+
+    def summary_for(self, builds, provider):
+        status, stdout, stderr = self.run_audit(builds, provider)
+        self.assertEqual(stderr, "")
+        return status, json.loads(stdout)
+
+    def assert_no_runtime_claim(self, summary):
+        self.assertIs(summary["runtime_compatibility_verified"], False)
+        self.assertIs(summary["actual_target_runtime_tested"], False)
+        for result in summary["results"]:
+            self.assertIs(result.get("runtime_compatibility_verified", False), False)
+
+    def test_valid_twelve_artifact_summary(self):
+        self.assertEqual(len(EXPECTED_R02Z_ARTIFACTS), 12)
+        self.assertEqual(tuple(audit_r02z_native.EXPECTED), EXPECTED_R02Z_ARTIFACTS)
+        with tempfile.TemporaryDirectory() as d:
+            builds, provider = self.workspace(pathlib.Path(d))
+            status, summary = self.summary_for(builds, provider)
+        self.assertEqual(status, 0)
+        self.assertEqual(summary["expected"], 12)
+        self.assertEqual(summary["audited"], 12)
+        self.assertEqual(summary["complete_symbol_matches"], 12)
+        self.assertEqual(summary["strict_sh4_count"], 12)
+        self.assertEqual(tuple(r["name"] for r in summary["results"]),
+                         EXPECTED_R02Z_ARTIFACTS)
+        self.assert_no_runtime_claim(summary)
+
+    def test_missing_expected_artifact_fails_closed(self):
+        missing = EXPECTED_R02Z_ARTIFACTS[0]
+        with tempfile.TemporaryDirectory() as d:
+            builds, provider = self.workspace(pathlib.Path(d), missing=(missing,))
+            status, summary = self.summary_for(builds, provider)
+        self.assertEqual(status, 1)
+        self.assertEqual(summary["audited"], 11)
+        self.assertEqual(summary["complete_symbol_matches"], 11)
+        self.assertEqual(summary["strict_sh4_count"], 11)
+        self.assertEqual(summary["results"][0]["name"], missing)
+        self.assertIn("error", summary["results"][0])
+        self.assert_no_runtime_claim(summary)
+
+    def test_truncated_expected_artifact_fails_closed(self):
+        malformed = EXPECTED_R02Z_ARTIFACTS[0]
+        with tempfile.TemporaryDirectory() as d:
+            builds, provider = self.workspace(
+                pathlib.Path(d), artifacts={malformed: sample()[:-1]})
+            status, summary = self.summary_for(builds, provider)
+        self.assertEqual(status, 1)
+        self.assertEqual(summary["audited"], 11)
+        self.assertIn("error", summary["results"][0])
+        self.assert_no_runtime_claim(summary)
+
+    def test_wrong_elf_flags_do_not_pass_on_matching_imports(self):
+        artifact = EXPECTED_R02Z_ARTIFACTS[0]
+        non_strict = bytearray(sample())
+        struct.pack_into("<I", non_strict, 36, 0x8)
+        with tempfile.TemporaryDirectory() as d:
+            builds, provider = self.workspace(
+                pathlib.Path(d), artifacts={artifact: bytes(non_strict)})
+            status, summary = self.summary_for(builds, provider)
+        self.assertEqual(status, 1)
+        self.assertEqual(summary["complete_symbol_matches"], 12)
+        self.assertEqual(summary["strict_sh4_count"], 11)
+        self.assertEqual(summary["results"][0]["elf_flags"], "0x8")
+        self.assertIs(summary["results"][0]["all_symbols_matched"], True)
+        self.assert_no_runtime_claim(summary)
+
+    def test_copy_size_mismatch_does_not_pass_on_strict_flags(self):
+        artifact = EXPECTED_R02Z_ARTIFACTS[0]
+        with tempfile.TemporaryDirectory() as d:
+            builds, provider = self.workspace(
+                pathlib.Path(d), artifacts={artifact: sample(copy_size=84)})
+            status, summary = self.summary_for(builds, provider)
+        self.assertEqual(status, 1)
+        self.assertEqual(summary["complete_symbol_matches"], 11)
+        self.assertEqual(summary["strict_sh4_count"], 12)
+        self.assertIs(summary["results"][0]["all_symbols_matched"], False)
+        self.assertEqual(
+            next(r for r in summary["results"][0]["requirements"]
+                 if r["name"] == "obj")["status"],
+            "type_or_copy_size_mismatch")
+        self.assert_no_runtime_claim(summary)
+
+    def test_wrong_interpreter_is_rejected(self):
+        artifact = EXPECTED_R02Z_ARTIFACTS[0]
+        wrong_interpreter = bytearray(sample())
+        wrong_interpreter[0x180] = ord("x")
+        with tempfile.TemporaryDirectory() as d:
+            builds, provider = self.workspace(
+                pathlib.Path(d), artifacts={artifact: bytes(wrong_interpreter)})
+            status, summary = self.summary_for(builds, provider)
+        self.assertEqual(status, 1)
+        self.assertEqual(summary["audited"], 11)
+        self.assertIn("error", summary["results"][0])
+        self.assertIn("single-libc QNX executable", summary["results"][0]["error"])
+        self.assert_no_runtime_claim(summary)
+
+    def test_wrong_needed_library_is_rejected(self):
+        artifact = EXPECTED_R02Z_ARTIFACTS[0]
+        wrong_needed = bytearray(sample())
+        wrong_needed[0x30A] = ord("x")
+        with tempfile.TemporaryDirectory() as d:
+            builds, provider = self.workspace(
+                pathlib.Path(d), artifacts={artifact: bytes(wrong_needed)})
+            status, summary = self.summary_for(builds, provider)
+        self.assertEqual(status, 1)
+        self.assertEqual(summary["audited"], 11)
+        self.assertIn("error", summary["results"][0])
+        self.assertIn("single-libc QNX executable", summary["results"][0]["error"])
+        self.assert_no_runtime_claim(summary)
+
+    def test_wrong_provider_digest_is_rejected_without_mocking_pin(self):
+        with tempfile.TemporaryDirectory() as d:
+            builds, provider = self.workspace(pathlib.Path(d))
+            status, stdout, stderr = self.run_audit(
+                builds, provider, patch_fingerprint=False)
+        self.assertEqual(status, 2)
+        self.assertEqual(stdout, "")
+        self.assertIn("expected exact private MID 9283251A libc reference", stderr)
 
 
 if __name__=='__main__':unittest.main()

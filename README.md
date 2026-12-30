@@ -2,7 +2,7 @@
 
 An independent, owner-led investigation of software-only phone projection for BMW CIC MID / Business navigation. Not affiliated with BMW, Apple or the upstream CIC HIGH project.
 
-**Current status (2026-12-27) — R02AB offline planning complete. R02Z linked 12 genuine 0x9 native QNX test executables and verified 100 exact-reference libc import requirement occurrences; none executed on QNX SH hardware. R02AA's read-only recovery classifier passed 30 modeled blocked incidents, 4,620 assessments and 32,085 assertions per configuration across four host and two strict SH4 Linux runs. R02AB defines the read-only identity intake, separate spare-bench evidence gates and non-authorizing review checker; all 38 local/CI tests passed. Actual installed ZUSB, native execution, target graphics backend, observer, recovery and first real frame remain unverified. The next input is the owner's read-only head-unit identification.**
+**Current status (2026-12-30) — R02AF recovered an authentic QNX Graphics patch; R02AG linked native SH4 graphics probes; R02AH and R02AI checked helper/provider and loader placement evidence offline. R02AJ adds a bounded synthetic stream receiver and identifies the direct CIC USB routing and authorized receiver requirements as separate open gates. Actual installed ZUSB, native QNX execution, graphics ownership, first real frame, target performance and iPhone connectivity remain unverified. No installable CarPlay or vehicle firmware is released.**
 
 The immediate goal is to establish whether a software video decoder and the MID graphics subsystem can produce usable frames on the existing head unit. The project is not a CarPlay implementation yet. No target FPS, phone connection, or installable firmware has been demonstrated.
 
@@ -37,6 +37,11 @@ The immediate goal is to establish whether a software video decoder and the MID 
 - [R02Z native QNX compiler and libc audit](docs/R02Z_PROGRESS.md)
 - [R02AA read-only recovery diagnostic policy](docs/R02AA_PROGRESS.md)
 - [R02AB read-only identity intake and spare-bench review plan](docs/R02AB_PROGRESS.md)
+- [R02AF genuine graphics patch investigation](docs/R02AF_PATCH841_VERIFIED.md)
+- [R02AG native graphics link probes](docs/R02AG_PROGRESS.md)
+- [R02AH startup helper binding comparison](docs/R02AH_PROGRESS.md)
+- [R02AI loader provenance and runtime binding evidence](docs/R02AI_PROGRESS.md)
+- [R02AJ USB path and bounded offline stream receiver](docs/R02AJ_PROGRESS.md)
 - [FPGA / graphics feasibility study](docs/FPGA_ACCELERATION.md)
 - [How to help and reproduce findings](CONTRIBUTING.md)
 - [Static comparison evidence](evidence/firmware_comparison.json)

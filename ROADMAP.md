@@ -1,13 +1,13 @@
 # Roadmap
 
-Status: 2026-12-27. Completion is by evidence, not percentage or predicted dates.
+Status: 2026-12-30. Completion is by evidence, not percentage or predicted dates.
 
 | Gate | Status | Acceptance criterion |
 |---|---|---|
 | R01 — Offline prototype | Completed | Static sample comparison, portable converter, host tests and 90 test-frame decoder reference comparison |
-| R02 — Native SH4 benchmark | In progress (R02Z 12 native compile-only links passed; R02AA recovery diagnostic tests passed; R02AB planning complete; read-only identification and actual native runtime pending) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
+| R02 — Native SH4 benchmark | In progress (R02Z 12 native compile-only links passed; R02AA recovery diagnostic tests passed; R02AB planning complete; R02AF–AI graphics and loader evidence; R02AJ offline stream receiver; read-only identification and actual native runtime pending) | Confirm installed ZUSB; reproduce a licensed QNX toolchain; compile standalone SH4 executable; benchmark on a spare bench unit |
 | R03 — Graphics backend | Planned; blocked by physical prerequisites | Verify layer ownership, pixel layout, camera hand-back and normal GF API operation; display a generated frame on a bench unit |
-| R04 — Wired phone transport | Planned, feasibility-dependent | Lawful protocol implementation and successful connection to a real iPhone; handle disconnects |
+| R04 — Wired phone transport | Offline preparation (R02AJ); direct USB route and authorized protocol unverified | Lawful protocol implementation and successful connection to a real iPhone; handle disconnects |
 | R05 — Input and audio | Planned | Verify controller input, microphone and correctly routed audio; restore original functions |
 | R06 — Bench evaluation | Planned | Report measured frame rate, latency, CPU/memory, stability, malformed-stream handling and fail-safe behavior |
 | R07 — Installation and recovery | Planned | Demonstrate recovery and rollback on a spare unit before considering on-car testing |
@@ -68,6 +68,7 @@ Status: 2026-12-27. Completion is by evidence, not percentage or predicted dates
 - [x] Build the integrated pipeline with licensed QNX 6.3.2A: 12/12 native compile-only ELF32 LE SH4 0x9 links, 100/100 matching exact MID reference libc requirement occurrences, host regression repeated. Native execution remains untested (R02Z). See [R02Z](docs/R02Z_PROGRESS.md).
 - [x] Review modeled failure/recovery paths and implement a non-mutating diagnostic classifier with specified independent observer proof domains. 30 blocked incident executions, 4,620 assessments (4,596 unresolved), and 32,085 assertions passed per configuration across four CI host and two strict 0x9 SH4 Linux configurations (R02AA). No mutating recovery or hardware observer implemented. See [R02AA](docs/R02AA_PROGRESS.md).
 - [x] Prepare read-only identification intake, separate spare-bench review and abort/recovery requirements, runtime/first-frame evidence gates and non-authorizing offline review checker; 38 local and CI tests passed (R02AB). See [R02AB](docs/R02AB_PROGRESS.md). Actual unit identification and every physical validation gate remain open.
+- [x] Add project-local synthetic stream reassembly tests and document direct CIC USB route and authorized receiver gates (R02AJ); no actual phone transport. See [R02AJ](docs/R02AJ_PROGRESS.md).
 - [ ] Obtain the owner's read-only ZUSB/ECU identification, then separately identify a suitable spare bench unit; independently review reference fingerprints, baseline, recovery and native artifact prerequisites before any separately approved native runtime attempt.
 - [ ] Establish complete signatures, physical mapping/link-time compatibility, real ownership, frame completion, independent readback, reference loader operation and safe hand-back. Original TDK and patch remain useful for the unresolved native GF ABI/link path; they are not required for read-only identification.
 - [ ] Verify actual target ABI, endianness, memory footprint and reproducible output on trusted synthetic media.

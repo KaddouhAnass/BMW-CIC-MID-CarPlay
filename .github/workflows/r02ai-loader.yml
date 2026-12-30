@@ -1,0 +1,20 @@
+name: R02AI loader evidence regression
+on:
+  pull_request:
+    paths:
+      - 'tools/audit_loader_binding.py'
+      - 'tests/test_loader_binding.py'
+      - '.github/workflows/r02ai-loader.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Synthetic loader record and placement regression
+        run: python3 -B tests/test_loader_binding.py -v

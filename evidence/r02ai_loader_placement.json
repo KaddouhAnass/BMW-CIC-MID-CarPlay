@@ -1,0 +1,43 @@
+{
+  "gf": {
+    "reference_sha256": "6434e3742f3fbe524a7a70c0dff40de8f57b8b8ae268b9ed7d97224e190c7f5b",
+    "variant_sha256": "d963af0f80995cded6a050275b9df06bd1e0f77c56f26bbe177bf7b37a10294a",
+    "length": 103677,
+    "differing_bytes": 2,
+    "physical_address_only": true,
+    "load_headers": [
+      {
+        "index": 0,
+        "reference_p_paddr": "0x81a9000",
+        "variant_p_paddr": "0x81b9000"
+      },
+      {
+        "index": 1,
+        "reference_p_paddr": "0x81c0e60",
+        "variant_p_paddr": "0x81d0e60"
+      }
+    ],
+    "exact_file_identity": false
+  },
+  "libc": {
+    "reference_sha256": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+    "variant_sha256": "37cd08bc4322996713f71204eb4fa031bc55fcebf06aa45a94625700b72519f5",
+    "length": 421888,
+    "differing_bytes": 2,
+    "physical_address_only": true,
+    "load_headers": [
+      {
+        "index": 0,
+        "reference_p_paddr": "0x8097000",
+        "variant_p_paddr": "0x8096000"
+      },
+      {
+        "index": 1,
+        "reference_p_paddr": "0x80fa588",
+        "variant_p_paddr": "0x80f9588"
+      }
+    ],
+    "exact_file_identity": false
+  },
+  "runtime_symbol_selection_verified": false
+}

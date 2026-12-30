@@ -1,0 +1,63 @@
+{
+  "comparison": "identical_normalized_layout",
+  "providers": [
+    {
+      "role": "mid_gf",
+      "sha256": "6434e3742f3fbe524a7a70c0dff40de8f57b8b8ae268b9ed7d97224e190c7f5b",
+      "function_size": 48,
+      "instruction_bytes": 40,
+      "instruction_sha256": "958ac436d5aded0d550547ea91c043222ad29cb76f41d85d124d6b9631cf3875",
+      "full_function_sha256": "25c6355853531da100aa00e4f6c8aa58c11ee2c8741f769dce8991a939a419f9",
+      "got_base": "0x19128",
+      "got_slot": "0x19370",
+      "relocation_type": 163,
+      "relocation_addend": 0,
+      "relocation_symbol": "__fpscr_values",
+      "data_size": 8,
+      "data_initial_sha256": "66682db4eca605ce04e0cad8d9420ea28d255fecf058bc304865bc06e4c184ea",
+      "data_symbol_global_default": true,
+      "data_segment_writable": true,
+      "symbolic_binding": false
+    },
+    {
+      "role": "mid_libc",
+      "sha256": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+      "function_size": 48,
+      "instruction_bytes": 40,
+      "instruction_sha256": "958ac436d5aded0d550547ea91c043222ad29cb76f41d85d124d6b9631cf3875",
+      "full_function_sha256": "8ef14bf9bd10308d33a62941e74c68d4f8801119e0b31594715bed45550af2f4",
+      "got_base": "0x66000",
+      "got_slot": "0x66c80",
+      "relocation_type": 163,
+      "relocation_addend": 0,
+      "relocation_symbol": "__fpscr_values",
+      "data_size": 8,
+      "data_initial_sha256": "66682db4eca605ce04e0cad8d9420ea28d255fecf058bc304865bc06e4c184ea",
+      "data_symbol_global_default": true,
+      "data_segment_writable": true,
+      "symbolic_binding": false
+    },
+    {
+      "role": "patch841_gf",
+      "sha256": "fd2b425ab1f63734c0fe0dd2c9805c622b57753fd917b60d6c36c1f3e0e02f3e",
+      "function_size": 48,
+      "instruction_bytes": 40,
+      "instruction_sha256": "958ac436d5aded0d550547ea91c043222ad29cb76f41d85d124d6b9631cf3875",
+      "full_function_sha256": "148eb6976309291afe8d3aaafa627d1e772f0d9d18284d0c68e60498f628dc29",
+      "got_base": "0x19614",
+      "got_slot": "0x19854",
+      "relocation_type": 163,
+      "relocation_addend": 0,
+      "relocation_symbol": "__fpscr_values",
+      "data_size": 8,
+      "data_initial_sha256": "66682db4eca605ce04e0cad8d9420ea28d255fecf058bc304865bc06e4c184ea",
+      "data_symbol_global_default": true,
+      "data_segment_writable": true,
+      "symbolic_binding": false
+    }
+  ],
+  "runtime_symbol_selection_verified": false,
+  "runtime_behavior_verified": false,
+  "strict_graphics_audit_overridden": false,
+  "safe_to_deploy": false
+}

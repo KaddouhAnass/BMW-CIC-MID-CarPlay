@@ -25,3 +25,6 @@
 # Temporary CI checkout; never commit upstream source
 /upstream-h264bsd/
 __pycache__/
+
+# Private R02AB review bundles (never commit filled intake manifests)
+private-r02ab-*.json

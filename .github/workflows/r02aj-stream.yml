@@ -1,0 +1,23 @@
+name: R02AJ offline stream reassembly
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Generate trusted synthetic 800x480 H.264 fixture
+        run: |
+          ffmpeg -hide_banner -loglevel error -f lavfi -i testsrc2=size=800x480:rate=15 -frames:v 15 -c:v libx264 -profile:v baseline -pix_fmt yuv420p -f h264 /tmp/r02aj.h264
+      - name: Portable C99 optimized and sanitized reassembly
+        run: |
+          gcc -std=c99 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/mid_stream.c tests/test_mid_stream.c -o /tmp/r02aj
+          /tmp/r02aj /tmp/r02aj.h264
+          gcc -std=c99 -Wall -Wextra -Werror -pedantic -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -Isrc src/mid_stream.c tests/test_mid_stream.c -o /tmp/r02aj-sanitize
+          /tmp/r02aj-sanitize /tmp/r02aj.h264

@@ -9,7 +9,8 @@ loader modification, graphics operation or firmware deployment occurred.
 The R02L original dumpifs evidence for 9283251A identifies
 `/usr/lib/ldqnx.so.2` as a symlink to `/proc/boot/libc.so.2`.
 A second previously supplied private archive, labeled with the
-9283422A IFS1 image, lists the same link and matching file lengths.
+9283422A IFS1 image (same-revision CIC **HIGH**, not a second MID),
+lists the same link and matching file lengths.
 Its two extracted libraries were independently fingerprinted; their raw
 hashes are different from the pinned 9283251A versions.
 

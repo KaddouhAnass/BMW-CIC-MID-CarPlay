@@ -1,0 +1,646 @@
+{
+  "export_comparison": {
+    "mid_callable_usbd": 53,
+    "mid_elf_flags": "0x9",
+    "mid_only": [
+      "usbd_alloc_isochronous_frame_list",
+      "usbd_alloc_sg_list",
+      "usbd_free_isochronous_frame_list",
+      "usbd_free_sg_list",
+      "usbd_get_event_priority",
+      "usbd_set_event_priority",
+      "usbd_setup_isochronous_stream",
+      "usbd_setup_sg_bulk"
+    ],
+    "sdk_callable_usbd": 45,
+    "sdk_elf_flags": "0x8",
+    "sdk_only": [],
+    "shared": 45
+  },
+  "firmware_written": false,
+  "reference_sha256": {
+    "libc.so.2": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+    "libusbdi.so.2": "f448d913601e97cb70f18cf99ac7e98282bd36f8fd459b5984bf69dbff81a103"
+  },
+  "revision": "R02AL",
+  "runtime_executed": false,
+  "sdk": {
+    "632a": {
+      "builds": {
+        "O0": {
+          "all_unique_symbols_matched": true,
+          "client_sha256": "9592fda3d6394b11bd7ce4cf32caffad3429eb474207b82de42f5e5970e74fd8",
+          "compiler_layout": {
+            "connect_flags": 8,
+            "connect_path": 0,
+            "connect_vusb": 4,
+            "connect_vusbd": 6,
+            "hcd_capabilities": 12,
+            "hcd_controller": 4,
+            "hcd_ndev": 16,
+            "hcd_vhcd": 18,
+            "port_upstream_devno": 0,
+            "port_upstream_port": 1,
+            "port_upstream_port_speed": 2,
+            "sizeof_connect": 48,
+            "sizeof_hcd_info": 36,
+            "sizeof_pointer": 4,
+            "sizeof_port_attachment": 8,
+            "sizeof_topology": 512,
+            "topology_ports": 0
+          },
+          "elf_flags": "0x9",
+          "needed": [
+            "libusbdi.so.2",
+            "libc.so.2"
+          ],
+          "reference_sha256": {
+            "libc.so.2": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+            "libusbdi.so.2": "f448d913601e97cb70f18cf99ac7e98282bd36f8fd459b5984bf69dbff81a103"
+          },
+          "relocation_types": [
+            162,
+            164
+          ],
+          "requirements": [
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "_init_libc",
+              "providers": [
+                "libc.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "atexit",
+              "providers": [
+                "libc.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": 4,
+              "kind": 1,
+              "name": "errno",
+              "providers": [
+                "libc.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "exit",
+              "providers": [
+                "libc.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_connect",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_disconnect",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_hcd_ext_info",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_hcd_info",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_topology",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_topology_ext",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            }
+          ],
+          "runtime_compatibility_verified": false,
+          "usb_relocations": {
+            "usbd_connect": [
+              164
+            ],
+            "usbd_disconnect": [
+              164
+            ],
+            "usbd_hcd_ext_info": [
+              164
+            ],
+            "usbd_hcd_info": [
+              164
+            ],
+            "usbd_topology": [
+              164
+            ],
+            "usbd_topology_ext": [
+              164
+            ]
+          }
+        },
+        "O2": {
+          "all_unique_symbols_matched": true,
+          "client_sha256": "d1ab9dc622eaf2f00acd43cc1b271800fcb243d3fed6de9c6e4e4cd3c2e22697",
+          "compiler_layout": {
+            "connect_flags": 8,
+            "connect_path": 0,
+            "connect_vusb": 4,
+            "connect_vusbd": 6,
+            "hcd_capabilities": 12,
+            "hcd_controller": 4,
+            "hcd_ndev": 16,
+            "hcd_vhcd": 18,
+            "port_upstream_devno": 0,
+            "port_upstream_port": 1,
+            "port_upstream_port_speed": 2,
+            "sizeof_connect": 48,
+            "sizeof_hcd_info": 36,
+            "sizeof_pointer": 4,
+            "sizeof_port_attachment": 8,
+            "sizeof_topology": 512,
+            "topology_ports": 0
+          },
+          "elf_flags": "0x9",
+          "needed": [
+            "libusbdi.so.2",
+            "libc.so.2"
+          ],
+          "reference_sha256": {
+            "libc.so.2": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+            "libusbdi.so.2": "f448d913601e97cb70f18cf99ac7e98282bd36f8fd459b5984bf69dbff81a103"
+          },
+          "relocation_types": [
+            162,
+            164
+          ],
+          "requirements": [
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "_init_libc",
+              "providers": [
+                "libc.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "atexit",
+              "providers": [
+                "libc.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": 4,
+              "kind": 1,
+              "name": "errno",
+              "providers": [
+                "libc.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "exit",
+              "providers": [
+                "libc.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_connect",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_disconnect",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_hcd_ext_info",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_hcd_info",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_topology",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_topology_ext",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            }
+          ],
+          "runtime_compatibility_verified": false,
+          "usb_relocations": {
+            "usbd_connect": [
+              164
+            ],
+            "usbd_disconnect": [
+              164
+            ],
+            "usbd_hcd_ext_info": [
+              164
+            ],
+            "usbd_hcd_info": [
+              164
+            ],
+            "usbd_topology": [
+              164
+            ],
+            "usbd_topology_ext": [
+              164
+            ]
+          }
+        }
+      },
+      "header_bytes": 10761,
+      "header_sha256": "6d093c0f80a85cd203456169a9bf4acb8d2bc0b132423e8c87c07c00270689e2",
+      "library_bytes": 50750,
+      "library_sha256": "c615dc58fb658a04f8b536753aa1e29174ce3a0bcedf60a772e4526fcf4f357f"
+    },
+    "sp3": {
+      "builds": {
+        "O0": {
+          "all_unique_symbols_matched": true,
+          "client_sha256": "b4fc333b47015a4e66855ed53f1a7ca9454f1c82403331ed962fe8637dd4b932",
+          "compiler_layout": {
+            "connect_flags": 8,
+            "connect_path": 0,
+            "connect_vusb": 4,
+            "connect_vusbd": 6,
+            "hcd_capabilities": 12,
+            "hcd_controller": 4,
+            "hcd_ndev": 16,
+            "hcd_vhcd": 18,
+            "port_upstream_devno": 0,
+            "port_upstream_port": 1,
+            "port_upstream_port_speed": 2,
+            "sizeof_connect": 48,
+            "sizeof_hcd_info": 36,
+            "sizeof_pointer": 4,
+            "sizeof_port_attachment": 8,
+            "sizeof_topology": 512,
+            "topology_ports": 0
+          },
+          "elf_flags": "0x9",
+          "needed": [
+            "libusbdi.so.2",
+            "libc.so.2"
+          ],
+          "reference_sha256": {
+            "libc.so.2": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+            "libusbdi.so.2": "f448d913601e97cb70f18cf99ac7e98282bd36f8fd459b5984bf69dbff81a103"
+          },
+          "relocation_types": [
+            162,
+            164
+          ],
+          "requirements": [
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "_init_libc",
+              "providers": [
+                "libc.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "atexit",
+              "providers": [
+                "libc.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": 4,
+              "kind": 1,
+              "name": "errno",
+              "providers": [
+                "libc.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "exit",
+              "providers": [
+                "libc.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_connect",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_disconnect",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_hcd_ext_info",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_hcd_info",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_topology",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_topology_ext",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            }
+          ],
+          "runtime_compatibility_verified": false,
+          "usb_relocations": {
+            "usbd_connect": [
+              164
+            ],
+            "usbd_disconnect": [
+              164
+            ],
+            "usbd_hcd_ext_info": [
+              164
+            ],
+            "usbd_hcd_info": [
+              164
+            ],
+            "usbd_topology": [
+              164
+            ],
+            "usbd_topology_ext": [
+              164
+            ]
+          }
+        },
+        "O2": {
+          "all_unique_symbols_matched": true,
+          "client_sha256": "b3a75fd643dfb87e29845936268eb4e359152612354184f7340eb2da02224626",
+          "compiler_layout": {
+            "connect_flags": 8,
+            "connect_path": 0,
+            "connect_vusb": 4,
+            "connect_vusbd": 6,
+            "hcd_capabilities": 12,
+            "hcd_controller": 4,
+            "hcd_ndev": 16,
+            "hcd_vhcd": 18,
+            "port_upstream_devno": 0,
+            "port_upstream_port": 1,
+            "port_upstream_port_speed": 2,
+            "sizeof_connect": 48,
+            "sizeof_hcd_info": 36,
+            "sizeof_pointer": 4,
+            "sizeof_port_attachment": 8,
+            "sizeof_topology": 512,
+            "topology_ports": 0
+          },
+          "elf_flags": "0x9",
+          "needed": [
+            "libusbdi.so.2",
+            "libc.so.2"
+          ],
+          "reference_sha256": {
+            "libc.so.2": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+            "libusbdi.so.2": "f448d913601e97cb70f18cf99ac7e98282bd36f8fd459b5984bf69dbff81a103"
+          },
+          "relocation_types": [
+            162,
+            164
+          ],
+          "requirements": [
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "_init_libc",
+              "providers": [
+                "libc.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "atexit",
+              "providers": [
+                "libc.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": 4,
+              "kind": 1,
+              "name": "errno",
+              "providers": [
+                "libc.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "exit",
+              "providers": [
+                "libc.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_connect",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_disconnect",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_hcd_ext_info",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_hcd_info",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_topology",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            },
+            {
+              "copy_bytes": null,
+              "kind": 2,
+              "name": "usbd_topology_ext",
+              "providers": [
+                "libusbdi.so.2"
+              ],
+              "status": "present"
+            }
+          ],
+          "runtime_compatibility_verified": false,
+          "usb_relocations": {
+            "usbd_connect": [
+              164
+            ],
+            "usbd_disconnect": [
+              164
+            ],
+            "usbd_hcd_ext_info": [
+              164
+            ],
+            "usbd_hcd_info": [
+              164
+            ],
+            "usbd_topology": [
+              164
+            ],
+            "usbd_topology_ext": [
+              164
+            ]
+          }
+        }
+      },
+      "header_bytes": 10761,
+      "header_sha256": "6d093c0f80a85cd203456169a9bf4acb8d2bc0b132423e8c87c07c00270689e2",
+      "library_bytes": 50750,
+      "library_sha256": "c615dc58fb658a04f8b536753aa1e29174ce3a0bcedf60a772e4526fcf4f357f"
+    }
+  },
+  "source_sha256": {
+    "usb_link_probe.c": "e3f42415a116dfe85b45269a7b42fdc9496df351185dba23c759cce10aa409bb",
+    "usb_rate_arithmetic.c": "a8482935fae3db9980daaaa7d04d7644b2364da15cb50ff0d8baf8fc55d2e112"
+  },
+  "toolchain": "licensed QNX Momentics 6.3.0 SP3 / Neutrino Core OS 6.3.2A; qcc 3.3.5 gcc_ntoshle"
+}

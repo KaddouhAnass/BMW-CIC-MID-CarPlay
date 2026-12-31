@@ -1,0 +1,156 @@
+{
+  "actual_hardware_identity_verified": false,
+  "additive_checksum_zero": {
+    "decoded_imagefs": true,
+    "startup": true,
+    "stored_compressed": true
+  },
+  "configured_refresh_is_measured_fps": false,
+  "cpu_markers": [
+    "SH7785 (SH4A)",
+    "HB SH7785",
+    "startup-sh7785"
+  ],
+  "display_profiles": {
+    "etc/system/config/display_narrow.conf": {
+      "configured_refresh_hz": 60,
+      "driver": "fpga",
+      "height": 480,
+      "pixel_format": "argb1555",
+      "width": 800
+    },
+    "etc/system/config/display_special.conf": {
+      "configured_refresh_hz": 60,
+      "driver": "fpga",
+      "height": 480,
+      "pixel_format": "argb1555",
+      "width": 800
+    }
+  },
+  "driver_callable_exports": [
+    "devg_get_contextfuncs",
+    "devg_get_corefuncs",
+    "devg_get_memfuncs",
+    "devg_get_miscfuncs",
+    "devg_get_modefuncs",
+    "devg_get_rendfuncs",
+    "devg_get_vcapfuncs"
+  ],
+  "driver_dependencies": [
+    "libffb.so.2",
+    "libc.so.2"
+  ],
+  "first_imagefs_sha256": "e8d2426847cd130770bf7eb5aba4a07df53b95e01cd9e6e733c23c73eba67d37",
+  "first_imagefs_usb_inventory": {
+    "clients": [],
+    "elf32_le_candidates": 64,
+    "parsed": 54,
+    "regular_files": 101,
+    "rejected": [
+      {
+        "file": "proc/boot/procnto-instr",
+        "reason": "expected one PT_DYNAMIC"
+      },
+      {
+        "file": "bin/sloginfo",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "proc/boot/devc-sersci",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "bin/mkdir",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "bin/sleep",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "sbin/devf-generic",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "bin/dev-dspipc",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "usr/bin/nice",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "usr/bin/srv-starter-QNX",
+        "reason": "expected one PT_DYNAMIC"
+      },
+      {
+        "file": "bin/echo",
+        "reason": "invalid dynamic segment"
+      }
+    ]
+  },
+  "first_real_frame_verified": false,
+  "layer_manager_chip_marker": "FPGA16",
+  "layer_manager_requires_gf": true,
+  "lzo_blocks": 204,
+  "mid_firmware_sha256": "3841339655f1f5339715effa6fae8cf8f0dd1d0e3a3865ad853bddd74ce15c3a",
+  "native_qnx_runtime_verified": false,
+  "reference_files": {
+    "etc/layermanager.cfg": {
+      "bytes": 109,
+      "sha256": "f2f1b0f92893173f1b09a4a4944dd84bf2f1b4273d6f284c81012e9db8ec13cd"
+    },
+    "etc/system/config/display_narrow.conf": {
+      "bytes": 423,
+      "sha256": "a1ac6c636b36d37e17e16d5cb653c95640a0a5334b0c90061d76099fc46cbfa2"
+    },
+    "etc/system/config/display_special.conf": {
+      "bytes": 424,
+      "sha256": "4214583116bc30e0624c0dc890bc8ff310e7b265ad8743083e2117872b0c5569"
+    },
+    "lib/dll/devg-fpga.so": {
+      "bytes": 106496,
+      "sha256": "fca2552bc036666d3851b99e1efb8fc0375f5b65bb91ba8f2f57bd7c7901feee"
+    },
+    "proc/boot/libc.so.2": {
+      "bytes": 421888,
+      "sha256": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e"
+    },
+    "proc/boot/procnto-instr": {
+      "bytes": 413696,
+      "sha256": "2502cd51d0b3247747164bbb2704e41e6c0eb3be0a963fdd74b3508028a8693c"
+    },
+    "sbin/io-display": {
+      "bytes": 46132,
+      "sha256": "2be13652e127de9ab307bf0263da4d79c5b443948c84c092546948f04a0765ab"
+    },
+    "usr/bin/layermanager": {
+      "bytes": 237568,
+      "sha256": "b31998a352600742bbae92eb0017952a485159022228c1b1aed6b78f1a797250"
+    },
+    "usr/bin/pci-sh7785": {
+      "bytes": 81920,
+      "sha256": "b6678535ae1ff4cf89cbd78afb8cb86f4da0ba640ec4e2c54bdf81baa5732eac"
+    },
+    "usr/lib/libffb.so.2": {
+      "bytes": 76862,
+      "sha256": "1f7e761c979adb2dba3214ca24eb46ade4f11e770f6448cf3e024f1b9ac495e9"
+    },
+    "usr/lib/libgf.so.1": {
+      "bytes": 103677,
+      "sha256": "6434e3742f3fbe524a7a70c0dff40de8f57b8b8ae268b9ed7d97224e190c7f5b"
+    }
+  },
+  "revision": "R02AO",
+  "startup_header": {
+    "flags1": 9,
+    "header_bytes": 256,
+    "imagefs_bytes": 13252176,
+    "machine": 42,
+    "startup_bytes": 53512,
+    "stored_bytes": 5894240,
+    "version": 1
+  },
+  "startup_sha256": "4d99ed1aea65ac1e2167f36f4748ccc5e89dc88c72d89603119be83ba2ca9cda",
+  "vehicle_access": false
+}

@@ -41,13 +41,47 @@ allocations, not arbitrary process leaks.
 Per configuration acceptance: 68 session openings/closures, 2,024
 frame executions, 777,216,000 candidate pixels, four 180-frame sessions,
 40 flushes, 532 stale operation rejections and fixed warmed-up arena
-reservation. Across four configurations the planned matrix is 8,096
-frames. These are acceptance targets, not observed results until CI.
+reservation. Across four configurations the matrix is 8,096 frames.
 
 Local preflight: shell and Python syntax, original 127/33-record
 fixtures and new 193-record/180-picture fixture generation and embedded
-C compilation passed. Actual integrated verification is performed by
-the dedicated GitHub Actions workflow.
+C compilation passed. The first CI attempt revealed the scalar oracle's deliberate 30-frame
+limit. A separate compile-time 180-frame oracle was added while keeping
+the original default strictly at 30. Local long YUV and packed outputs
+were exactly 103,680,000 and 138,240,000 bytes.
+
+## Observed results
+
+[GitHub Actions run 52962864576](https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/52962864576) passed both host and strict SH4 endurance steps. All four configurations completed four rounds (17 sessions/506 frames each).
+
+| Metric | Host O2 + ASan/UBSan | SH7750R + SH7785 Linux | Total |
+|---|---:|---:|---:|
+| Confirmed opening/closure pairs | 136 | 136 | 272 |
+| Frame executions and logical retirements | 4,048 | 4,048 | 8,096 |
+| Active candidate pixels independently compared | 1,554,432,000 | 1,554,432,000 | 3,108,864,000 |
+| Explicit flushes | 80 | 80 | 160 |
+| Rejected stale calls | 1,064 | 1,064 | 2,128 |
+| Delivered NAL record occurrences | 6,640 | 6,640 | 13,280 |
+| Accepted feed calls | 2,278 | 2,278 | 4,556 |
+| Injected consumer refusals | 8 | 8 | 16 |
+
+Each process reported 917 cumulative arena allocations including the
+five persistent buffers (228 allocation occurrences in each round),
+1,785,024 live bytes in five blocks at every confirmed close, and zero
+active blocks or bytes after final cleanup. Requested/reserved high-water
+bytes were 4,484,476/4,484,512 on host and 4,424,204/4,424,256 on strict
+SH4. Both stayed unchanged throughout rounds 2–4. All four reports
+showed zero arena failures, faults, late reservation growth or retained
+live bytes. Host optimized and sanitized captures matched SHA-256 and
+summaries; the two SH4 CPU captures also matched SHA-256 and summaries.
+Each capture comprised 2,720,361,952 bytes, exactly compared frame by
+frame and processed incrementally; total 10,881,447,808 bytes. See
+[recorded CI evidence](../evidence/r02at_endurance.json).
+
+R02AS and the existing direct and synthetic streaming regressions also
+passed on the same tested head commit. These measurements concern a
+fixed sequence and private allocator only; not actual target RAM,
+steady-state wall-clock performance, untrusted bitstreams or native QNX.
 
 ## Reproduce
 

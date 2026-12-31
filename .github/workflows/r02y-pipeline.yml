@@ -28,6 +28,7 @@ permissions:
   contents: read
 jobs:
   offline:
+    name: r02y-pipeline
     runs-on: ubuntu-latest
     container: debian:trixie
     timeout-minutes: 25

@@ -1,0 +1,271 @@
+{
+  "carplay_session": false,
+  "connection_layout": {
+    "connect_and_disconnect_are_not_read_only": true,
+    "null_disconnect_nonzero_status": true,
+    "sdk_field_offsets_agree": {
+      "flags": 8,
+      "path": 0,
+      "vusb": 4,
+      "vusbd": 6
+    },
+    "success_path_connection_pointer_write": true
+  },
+  "high_libusbdi_sha256": "b52aeb480be1441d9ac57d6809b35592d2bdc354a954a5a5dbf26b3ba89a117d",
+  "mid_ifs2_sha256": "02d40e9dcfb2db29f97b0b4b9e2c6eadf0b26e0b7307fc7824346bc8ff9aaa77",
+  "mid_libusbdi_sha256": "f448d913601e97cb70f18cf99ac7e98282bd36f8fd459b5984bf69dbff81a103",
+  "native_execution": false,
+  "physical_port_ownership_verified": false,
+  "query_layout": {
+    "copy_on_zero_status_paths": true,
+    "hcd_output_bytes": 36,
+    "hcd_stores": 9,
+    "ipc_return_negated": true,
+    "legacy_wrappers_forward_index_zero": true,
+    "topology_index_zero_extended_byte": true,
+    "topology_output_bytes": 512
+  },
+  "regions": {
+    "local_copy_parameters": {
+      "bytes": 96,
+      "reviewed_call_targets": [],
+      "same_code_and_literals": true,
+      "sha256": "c9f7d74281fa7a1e73f966171184f96a335f1f5dcdf2e75872018503f5635225"
+    },
+    "local_thread_setup": {
+      "bytes": 320,
+      "reviewed_call_targets": [
+        "pthread_attr_init",
+        "pthread_self",
+        "pthread_getschedparam",
+        "pthread_attr_setschedpolicy",
+        "pthread_attr_setschedparam",
+        "pthread_attr_setinheritsched",
+        "pthread_attr_setstacksize",
+        "sigfillset",
+        "pthread_sigmask",
+        "pthread_create",
+        "pthread_sleepon_lock",
+        "pthread_sleepon_signal",
+        "pthread_sleepon_unlock",
+        "pthread_sigmask",
+        "pthread_attr_destroy"
+      ],
+      "same_code_and_literals": true,
+      "sha256": "e29d83cd0c494a2664aa9d4211791347ade5730d405cda798f5dbb02424ca8cb"
+    },
+    "usbd_connect": {
+      "bytes": 620,
+      "reviewed_call_targets": [
+        "calloc",
+        "local_copy_parameters",
+        "usbdi_open",
+        "usbdi_sendcmd",
+        "usbdi_memory_info",
+        "usbdi_init_client_globals",
+        "free",
+        "local_thread_setup",
+        "usbdi_memchunk_destroy",
+        "close",
+        "__get_errno_ptr",
+        "free"
+      ],
+      "same_code_and_literals": true,
+      "sha256": "d3b9f44e9b2f01132757b90b7e143dcec57bf1889a0bc69339e6190af77fad79"
+    },
+    "usbd_disconnect": {
+      "bytes": 248,
+      "reviewed_call_targets": [
+        "usbdi_memchunk_destroy",
+        "pthread_mutex_destroy",
+        "usbd_detach",
+        "usbdi_memchunk_destroy",
+        "free",
+        "pthread_mutex_destroy",
+        "pthread_cancel",
+        "pthread_join",
+        "close",
+        "free"
+      ],
+      "same_code_and_literals": true,
+      "sha256": "62bf45443b4a86ee8803fb96ea55f478f676d68a44789cebf7c72b8737c1226b"
+    },
+    "usbd_hcd_ext_info": {
+      "bytes": 120,
+      "reviewed_call_targets": [
+        "usbdi_sendcmd"
+      ],
+      "same_code_and_literals": true,
+      "sha256": "4decec55364efe3f398ae513cedb478b8452bdfad5cdf282bc0aa495d11cefd5"
+    },
+    "usbd_hcd_info": {
+      "bytes": 44,
+      "reviewed_call_targets": [
+        "usbd_hcd_ext_info"
+      ],
+      "same_code_and_literals": true,
+      "sha256": "a5561cfa4d030c19144f2265e7fd5776275f40257cd6f7326faf5f224aa89196"
+    },
+    "usbd_topology": {
+      "bytes": 44,
+      "reviewed_call_targets": [
+        "usbd_topology_ext"
+      ],
+      "same_code_and_literals": true,
+      "sha256": "11caf73456242d79d50b1e21c94ea18db5bf33dd589c556eeb8238a67129ec8e"
+    },
+    "usbd_topology_ext": {
+      "bytes": 116,
+      "reviewed_call_targets": [
+        "usbdi_sendcmd",
+        "memcpy"
+      ],
+      "same_code_and_literals": true,
+      "sha256": "e20488b098862d36cb33904bb7dd235e6520751e5102372015c3fadc808bcc8b"
+    },
+    "usbdi_init_client_globals": {
+      "bytes": 116,
+      "reviewed_call_targets": [
+        "pthread_mutex_init",
+        "usbdi_memchunk_init"
+      ],
+      "same_code_and_literals": true,
+      "sha256": "301336a7565c495ccdf3be03bce554625cb2ac8e22b14f6e235c95e98c7f71a8"
+    },
+    "usbdi_open": {
+      "bytes": 220,
+      "reviewed_call_targets": [
+        "open",
+        "sleep",
+        "open"
+      ],
+      "same_code_and_literals": true,
+      "sha256": "2cadb469f9e6b1b323451b3549ecec05fce8357e67b23dea7b744641faa6483e"
+    },
+    "usbdi_sendcmd": {
+      "bytes": 184,
+      "reviewed_call_targets": [
+        "MsgSendv_r"
+      ],
+      "same_code_and_literals": true,
+      "sha256": "ff909cb4f9e95778ed38fd66d5dd24fc207ce779204f76d0af6623d5f2a17c99"
+    }
+  },
+  "reviewed_calls": 48,
+  "revision": "R02AM",
+  "stock_inventory": {
+    "clients": [
+      {
+        "file": "sbin/devb-umass",
+        "library_needed": true,
+        "selected_jmp_slots": [
+          "usbd_connect",
+          "usbd_disconnect",
+          "usbd_hcd_ext_info"
+        ],
+        "sha256": "8f72145410dff5b9708c363e1ecdff3bccd853101c591ff2f380491c2686bb10",
+        "usb_callable_imports": 26,
+        "usb_jmp_slots": 26
+      },
+      {
+        "file": "usr/HBproject/CicMidNavSecond",
+        "library_needed": true,
+        "selected_jmp_slots": [
+          "usbd_connect",
+          "usbd_disconnect",
+          "usbd_hcd_ext_info",
+          "usbd_topology_ext"
+        ],
+        "sha256": "1a77adefe6d9bb8a1181e8f3af6f9c025b02da8d19ce47267e61b8bd291af0f9",
+        "usb_callable_imports": 7,
+        "usb_jmp_slots": 7
+      },
+      {
+        "file": "usr/bin/usbPowerMonitor",
+        "library_needed": true,
+        "selected_jmp_slots": [
+          "usbd_connect",
+          "usbd_hcd_ext_info",
+          "usbd_topology_ext"
+        ],
+        "sha256": "bbe713ae24fd236b3d40e18d797045cecda46ade61fa2ef28ddf2e465bc00537",
+        "usb_callable_imports": 9,
+        "usb_jmp_slots": 9
+      },
+      {
+        "file": "usr/bin/vdev-medialaunch",
+        "library_needed": true,
+        "selected_jmp_slots": [
+          "usbd_connect",
+          "usbd_disconnect",
+          "usbd_topology_ext"
+        ],
+        "sha256": "9a2a9e90a2a5876f9c976e72353109e992a31bdd4ce3a71cdfd4f48a78216e7b",
+        "usb_callable_imports": 23,
+        "usb_jmp_slots": 23
+      }
+    ],
+    "elf32_le_candidates": 135,
+    "parsed": 121,
+    "regular_files": 290,
+    "rejected": [
+      {
+        "file": "usr/bin/vdev-flexgps",
+        "reason": "expected one PT_DYNAMIC"
+      },
+      {
+        "file": "usr/bin/dumper",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "usr/sbin/sqlite_console",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "bin/flashit",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "bin/ls",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "opt/bin/fs-cifs",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "bin/login",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "usr/bin/rm",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "usr/sbin/telnetd",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "usr/sbin/if_up",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "sbin/sysctl",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "usr/sbin/ipf",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "usr/sbin/ipnat",
+        "reason": "invalid dynamic segment"
+      },
+      {
+        "file": "bin/sync",
+        "reason": "invalid dynamic segment"
+      }
+    ]
+  },
+  "usb_access": false
+}

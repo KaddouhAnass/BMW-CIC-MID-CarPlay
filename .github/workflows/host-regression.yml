@@ -12,14 +12,6 @@ name: Offline host regression
       - 'tools/**'
       - 'third_party/**'
   pull_request:
-    paths:
-      - '.github/workflows/host-regression.yml'
-      - 'run_*.sh'
-      - 'src/**'
-      - 'tests/**'
-      - 'bench/**'
-      - 'tools/**'
-      - 'third_party/**'
 
 permissions:
   contents: read

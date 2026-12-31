@@ -1,0 +1,9 @@
+{
+  "scope": "Private local QEMU executable preflight, CPU model list only",
+  "debian_package_sha256": "c3e3ba2bd87f8c5b9a5da5ef21b5a3b82d7c63b89dd448d9ddaa4eabc5b6e402",
+  "qemu_sh4_static_sha256": "64cb4e1d85e3f8a65a1844017ddb620a9467ea5f81f26ecd73bd37b1ddc7bc1f",
+  "version": "7.2.22",
+  "cpu_models": ["sh7750r", "sh7751r", "sh7785"],
+  "qnx_guest_booted": false,
+  "actual_target_runtime_tested": false
+}

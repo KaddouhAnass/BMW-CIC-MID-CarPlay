@@ -56,7 +56,7 @@ for variant in "${variants[@]}"; do
             cc=${SH4_CC:-sh4-linux-gnu-gcc};qemu=${SH4_QEMU:-qemu-sh4}
             flags=(-O2 -m4 -ml -Wa,--isa=sh4 -mdiv=call-div1 -ffreestanding -fno-builtin -fno-pie -fno-stack-protector)
             linkflags=(-m4 -ml -nostdlib -static -no-pie -Wl,-e,_start)
-            runner=("$qemu" -cpu sh7750r);ptrsize=4
+            runner=("$qemu");ptrsize=4
             io=tests/sh4/decoder/io_sh4.c;fixtflags=()
             "$qemu" --version;;
     esac
@@ -93,9 +93,23 @@ for variant in "${variants[@]}"; do
                 echo "PASS: strict ELF32 LE SH4 flag 0x9 static/no interpreter"
             fi
             echo "DECODE variant=$variant fixture=$fixture mode=$mode"
-            "${runner[@]}" "$obj/pipeline" > "$w/actual.raw"
-            python3 tests/check_r02y_decode.py "$w/actual.raw" "$w/$fixture.yuv" "$w/$fixture.argb" "$w/$fixture.h264" "$mode" "$ptrsize"
-            rm "$w/actual.raw"
+            if [[ "$arch" == sh4 ]]; then
+                # Same strict base-SH4 Linux binary for both CPU models.
+                # SH7785 is identified in the pinned MID startup; this is
+                # CPU user-mode emulation, NOT a QNX or FPGA test.
+                for cpu in sh7750r sh7785; do
+                    echo "CPU $cpu fixture=$fixture mode=$mode"
+                    timeout 120 "${runner[@]}" -cpu "$cpu" "$obj/pipeline" > "$w/$cpu.raw"
+                    python3 tests/check_r02y_decode.py "$w/$cpu.raw" "$w/$fixture.yuv" "$w/$fixture.argb" "$w/$fixture.h264" "$mode" "$ptrsize"
+                done
+                cmp "$w/sh7750r.raw" "$w/sh7785.raw"
+                echo "PASS: R02AO identical captures fixture=$fixture mode=$mode"
+                rm "$w/sh7750r.raw" "$w/sh7785.raw"
+            else
+                "${runner[@]}" "$obj/pipeline" > "$w/actual.raw"
+                python3 tests/check_r02y_decode.py "$w/actual.raw" "$w/$fixture.yuv" "$w/$fixture.argb" "$w/$fixture.h264" "$mode" "$ptrsize"
+                rm "$w/actual.raw"
+            fi
         done
     done
 done

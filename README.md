@@ -328,6 +328,8 @@ See [R02AB](docs/R02AB_PROGRESS.md) and the blank
 
 R02AP verifies a synthetic RAM-only full-system QEMU 10.0.13 test on both the default SH7751R and explicitly selected SH7785 CPU; both wrote the expected two words from initially zero RAM. The R2D board is not the CIC MID board: upstream models SH7751R-era SoC/peripherals and SM501 display, whereas the exact MID reference identifies SH7785 and FPGA16. A CPU override cannot establish board compatibility. See [R02AP](docs/R02AP_PROGRESS.md).
 
+R02AQ audits the authorized SDK media catalog and adds a paused full-system QEMU memory-map comparison against documented SH7785 resource windows. A matching QNX startup and machine model remain unverified. See [R02AQ](docs/R02AQ_PROGRESS.md).
+
 ## 6. Next development gates
 
 1. Obtain the owner's read-only identification (exact displayed head

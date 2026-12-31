@@ -1,0 +1,113 @@
+{
+  "ci": {
+    "run_id": 52871527614,
+    "job_id": 163677906682,
+    "head_sha": "966c39265aad863fe33ebd70e4b47b7454b3cd56"
+  },
+  "cpu_models": [
+    "Available CPUs:",
+    "  sh7750r",
+    "  sh7751r",
+    "  sh7785"
+  ],
+  "machines": [
+    "Supported machines are:",
+    "none                 empty machine",
+    "r2d                  r2d-plus board"
+  ],
+  "payload_bytes": 24,
+  "runs": [
+    {
+      "after": [
+        1378890320,
+        1378890321
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "board_tree": [
+        "/machine (r2d-machine)",
+        "/device[3] (sh_pci)",
+        "/sh_pci.2[0] (memory-region)",
+        "/sh_pci.isa[0] (memory-region)",
+        "/sh_pci[0] (memory-region)",
+        "/device[4] (sh_pci_host)",
+        "/device[5] (sysbus-sm501)",
+        "/sm501-2d-engine[0] (memory-region)",
+        "/sm501-disp-ctrl[0] (memory-region)",
+        "/sm501-i2c[0] (memory-region)",
+        "/sm501-system-config[0] (memory-region)",
+        "/sm501.i2c (i2c-bus)",
+        "/sm501.local[0] (memory-region)",
+        "/sm501.mmio[0] (memory-region)",
+        "/device[7] (mmio-ide)",
+        "/r2d.flash[0] (memory-region)",
+        "/r2d-fpga[0] (memory-region)",
+        "/r2d.sdram[0] (memory-region)"
+      ],
+      "cic_mid_board_emulated": false,
+      "cpu_tree": [
+        "/device[0] (sh7751r-superh-cpu)"
+      ],
+      "cpus": [
+        {
+          "cpu-index": 0,
+          "qom-path": "/machine/unattached/device[0]",
+          "target": "sh4"
+        }
+      ],
+      "machine": "r2d",
+      "qnx_booted": false,
+      "requested_cpu": "default",
+      "status": "ram_execution_verified"
+    },
+    {
+      "after": [
+        1378890320,
+        1378890321
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "board_tree": [
+        "/machine (r2d-machine)",
+        "/device[3] (sh_pci)",
+        "/sh_pci.2[0] (memory-region)",
+        "/sh_pci.isa[0] (memory-region)",
+        "/sh_pci[0] (memory-region)",
+        "/device[4] (sh_pci_host)",
+        "/device[5] (sysbus-sm501)",
+        "/sm501-2d-engine[0] (memory-region)",
+        "/sm501-disp-ctrl[0] (memory-region)",
+        "/sm501-i2c[0] (memory-region)",
+        "/sm501-system-config[0] (memory-region)",
+        "/sm501.i2c (i2c-bus)",
+        "/sm501.local[0] (memory-region)",
+        "/sm501.mmio[0] (memory-region)",
+        "/device[7] (mmio-ide)",
+        "/r2d.flash[0] (memory-region)",
+        "/r2d-fpga[0] (memory-region)",
+        "/r2d.sdram[0] (memory-region)"
+      ],
+      "cic_mid_board_emulated": false,
+      "cpu_tree": [
+        "/device[0] (sh7785-superh-cpu)"
+      ],
+      "cpus": [
+        {
+          "cpu-index": 0,
+          "qom-path": "/machine/unattached/device[0]",
+          "target": "sh4"
+        }
+      ],
+      "machine": "r2d",
+      "qnx_booted": false,
+      "requested_cpu": "sh7785",
+      "status": "ram_execution_verified"
+    }
+  ],
+  "scope": "original synthetic RAM-only guest; no QNX, BMW or external images",
+  "version": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)"
+}

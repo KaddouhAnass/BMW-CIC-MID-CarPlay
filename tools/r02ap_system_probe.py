@@ -157,9 +157,19 @@ def main():
     print("R02AP_SYSTEM_REPORT " + json.dumps(report, sort_keys=True))
     if report["runs"][0]["status"] != "ram_execution_verified":
         raise SystemExit("R2D default synthetic control failed")
-    # An alternative CPU can be unavailable, rejected, or work on the
-    # mismatched board. None of these results establishes a SH7785 BSP.
     print("R02AP_DEFAULT_RAM_CONTROL_PASS")
+    default, alternate = report["runs"]
+    if alternate["status"] != "ram_execution_verified":
+        raise SystemExit("SH7785 synthetic RAM control failed")
+    if not any("(sh7751r-superh-cpu)" in x for x in default["cpu_tree"]):
+        raise SystemExit("unexpected default CPU QOM type")
+    if not any("(sh7785-superh-cpu)" in x for x in alternate["cpu_tree"]):
+        raise SystemExit("unexpected overridden CPU QOM type")
+    if default["board_tree"] != alternate["board_tree"]:
+        raise SystemExit("R2D board device inventory changed")
+    if not any("sysbus-sm501" in x for x in alternate["board_tree"]):
+        raise SystemExit("missing R2D SM501 board evidence")
+    print("R02AP_BOTH_RAM_CONTROLS_AND_BOARD_BOUNDARY_PASS")
 
 
 if __name__ == "__main__":

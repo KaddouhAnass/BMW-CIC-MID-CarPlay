@@ -1,0 +1,46 @@
+name: R02AW native build staging preflight
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-staging:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 8
+    steps:
+      - name: Install public staging dependencies
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git python3 ffmpeg coreutils
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch public pinned decoder
+        run: |
+          git clone --no-checkout https://github.com/oneam/h264bsd.git /tmp/h264bsd
+          git -C /tmp/h264bsd checkout --detach 42bcb5d753ad86d84903354bf3c68423c28adb7b
+      - name: Verify public staging and manifest
+        shell: bash
+        run: |
+          bash -n tools/stage_r02aw_inputs.sh
+          sh -n tools/prepare_r02aw_native.sh
+          python3 -m py_compile tools/audit_r02aw_native.py
+          bash tools/stage_r02aw_inputs.sh /tmp/h264bsd /tmp/r02aw-stage
+          cd /tmp/r02aw-stage
+          sha256sum -c inputs.sha256
+          md5sum -c inputs.md5
+          python3 - <<'PY'
+          import json
+          m=json.load(open("generated/session.json"))
+          assert m["old"]["fixture_sha256"]!=m["new"]["fixture_sha256"]
+          assert m["prefix_frames"]==8
+          assert m["old"]["records"]>m["new"]["records"]>30
+          assert len(open("inputs.sha256").readlines())==97
+          PY
+          set +e
+          QNX_LICENSE_CONFIRMED=0 sh tools/prepare_r02aw_native.sh /tmp/r02aw-refuse
+          status=$?
+          set -e
+          test "$status" = 2
+          test ! -e /tmp/r02aw-refuse
+          echo "PASS: public source staging only; no native SDK or execution in CI"

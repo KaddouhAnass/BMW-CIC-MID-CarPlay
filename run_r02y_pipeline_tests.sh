@@ -62,7 +62,8 @@ fi
 if [[ "$input_mode" == endurance ]]; then
     ffmpeg -nostdin -v error -f lavfi -i "testsrc2=size=800x480:rate=30,vflip" -frames:v 180 -an -c:v libx264 -threads 1 -profile:v baseline -g 30 -pix_fmt yuv420p -colorspace smpte170m -color_range tv -color_primaries smpte170m -color_trc smpte170m -f h264 "$w/long.h264"
     ffmpeg -nostdin -v error -i "$w/long.h264" -pix_fmt yuv420p -f rawvideo "$w/long.yuv"
-    "$w/reference_pack" < "$w/long.yuv" > "$w/long.argb"
+    "$hostcc" -std=c99 -O2 -Wall -Wextra -Werror -DR02_REFERENCE_FRAMES=180 tests/sh4/decoder/reference_pack.c -o "$w/reference_pack_long"
+    "$w/reference_pack_long" < "$w/long.yuv" > "$w/long.argb"
     python3 tests/r02at_fixtures.py "$w/session.c" "$w/session.json" "$w/long.h264"
 fi
 case "$arch" in

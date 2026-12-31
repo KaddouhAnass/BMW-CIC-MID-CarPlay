@@ -1,0 +1,238 @@
+{
+  "carplay_session": false,
+  "clients": {
+    "sbin/devb-umass": {
+      "client_has_version_metadata": false,
+      "distinct_usb_slots": 26,
+      "full_dependency_closure_checked": false,
+      "groups": {
+        "allocation_or_other": [
+          "usbd_alloc",
+          "usbd_free",
+          "usbd_mphys",
+          "usbd_set_event_priority"
+        ],
+        "attachment": [
+          "usbd_attach",
+          "usbd_detach"
+        ],
+        "configuration_or_reset": [
+          "usbd_reset_device",
+          "usbd_reset_pipe"
+        ],
+        "connection": [
+          "usbd_connect",
+          "usbd_disconnect"
+        ],
+        "pipe_or_transfer": [
+          "usbd_abort_pipe",
+          "usbd_alloc_urb",
+          "usbd_free_urb",
+          "usbd_io",
+          "usbd_open_pipe",
+          "usbd_setup_bulk",
+          "usbd_setup_interrupt",
+          "usbd_setup_vendor",
+          "usbd_urb_status"
+        ],
+        "query_or_descriptor": [
+          "usbd_device_descriptor",
+          "usbd_device_extra",
+          "usbd_device_lookup",
+          "usbd_hcd_ext_info",
+          "usbd_interface_descriptor",
+          "usbd_parse_descriptors",
+          "usbd_string"
+        ]
+      },
+      "unique_provider_name_type_matches": 26,
+      "usb_version_indices": null,
+      "version_resolution_verified": false
+    },
+    "usr/HBproject/CicMidNavSecond": {
+      "client_has_version_metadata": true,
+      "distinct_usb_slots": 7,
+      "full_dependency_closure_checked": false,
+      "groups": {
+        "allocation_or_other": [],
+        "attachment": [
+          "usbd_attach"
+        ],
+        "configuration_or_reset": [],
+        "connection": [
+          "usbd_connect",
+          "usbd_disconnect"
+        ],
+        "pipe_or_transfer": [],
+        "query_or_descriptor": [
+          "usbd_hcd_ext_info",
+          "usbd_parse_descriptors",
+          "usbd_string",
+          "usbd_topology_ext"
+        ]
+      },
+      "unique_provider_name_type_matches": 7,
+      "usb_version_indices": [
+        0
+      ],
+      "version_resolution_verified": false
+    },
+    "usr/bin/usbPowerMonitor": {
+      "client_has_version_metadata": false,
+      "distinct_usb_slots": 9,
+      "full_dependency_closure_checked": false,
+      "groups": {
+        "allocation_or_other": [
+          "usbd_alloc"
+        ],
+        "attachment": [
+          "usbd_attach",
+          "usbd_detach"
+        ],
+        "configuration_or_reset": [
+          "usbd_feature"
+        ],
+        "connection": [
+          "usbd_connect"
+        ],
+        "pipe_or_transfer": [],
+        "query_or_descriptor": [
+          "usbd_hcd_ext_info",
+          "usbd_parse_descriptors",
+          "usbd_status",
+          "usbd_topology_ext"
+        ]
+      },
+      "unique_provider_name_type_matches": 9,
+      "usb_version_indices": null,
+      "version_resolution_verified": false
+    },
+    "usr/bin/vdev-medialaunch": {
+      "client_has_version_metadata": true,
+      "distinct_usb_slots": 23,
+      "full_dependency_closure_checked": false,
+      "groups": {
+        "allocation_or_other": [
+          "usbd_alloc",
+          "usbd_free"
+        ],
+        "attachment": [
+          "usbd_attach",
+          "usbd_detach"
+        ],
+        "configuration_or_reset": [
+          "usbd_reset_device",
+          "usbd_select_config"
+        ],
+        "connection": [
+          "usbd_connect",
+          "usbd_disconnect"
+        ],
+        "pipe_or_transfer": [
+          "usbd_alloc_urb",
+          "usbd_close_pipe",
+          "usbd_free_urb",
+          "usbd_io",
+          "usbd_open_pipe",
+          "usbd_setup_vendor",
+          "usbd_urb_status"
+        ],
+        "query_or_descriptor": [
+          "usbd_configuration_descriptor",
+          "usbd_device_descriptor",
+          "usbd_endpoint_descriptor",
+          "usbd_interface_descriptor",
+          "usbd_parse_descriptors",
+          "usbd_status",
+          "usbd_string",
+          "usbd_topology_ext"
+        ]
+      },
+      "unique_provider_name_type_matches": 23,
+      "usb_version_indices": [
+        0
+      ],
+      "version_resolution_verified": false
+    }
+  },
+  "controller_modules": {
+    "lib/dll/devu-ehci.so": {
+      "entry_object_bytes": 36,
+      "soname": "devu-ehci.so",
+      "unique_driver_entry_object": true
+    },
+    "lib/dll/devu-ohci.so": {
+      "entry_object_bytes": 36,
+      "soname": "devu-ohci.so",
+      "unique_driver_entry_object": true
+    }
+  },
+  "enumeration_config": {
+    "active_rows": 9,
+    "by_type": {
+      "AUD": 1,
+      "ETH": 4,
+      "MSD": 2,
+      "PFS": 1,
+      "SDCard": 1
+    },
+    "commented_vendor_rows": 8,
+    "rows_with_multiple_driver_fields": 1
+  },
+  "ipod_config": {
+    "active_sections": {
+      "accessory": 6,
+      "features": 0,
+      "timeouts": 14,
+      "workarounds": 5
+    },
+    "commented_section_examples": 2
+  },
+  "mid_ifs2_sha256": "02d40e9dcfb2db29f97b0b4b9e2c6eadf0b26e0b7307fc7824346bc8ff9aaa77",
+  "native_execution": false,
+  "revision": "R02AN",
+  "runtime_ownership_verified": false,
+  "runtime_probe_authorized": false,
+  "server_entry_name_literal_present": true,
+  "server_import_groups": {
+    "dynamic_module": [
+      "dlclose",
+      "dlopen",
+      "dlsym"
+    ],
+    "ipc": [
+      "ChannelCreate",
+      "ChannelDestroy",
+      "MsgReceivev",
+      "MsgReply_r",
+      "MsgReplyv",
+      "MsgReplyv_r",
+      "MsgSendv_r"
+    ],
+    "lifecycle": [
+      "mmap",
+      "munmap",
+      "pthread_cancel",
+      "pthread_create",
+      "pthread_join"
+    ],
+    "resource_manager": [
+      "dispatch_block",
+      "dispatch_create",
+      "dispatch_handler",
+      "resmgr_attach",
+      "resmgr_detach"
+    ]
+  },
+  "total_usb_provider_name_type_matches": 65,
+  "unresolved_runtime_gates": [
+    "installed_zusb_and_reference_match",
+    "separate_bench_and_recovery",
+    "authorized_runtime_loader",
+    "physical_port_route",
+    "independent_stock_owner_and_session_state",
+    "verified_noninterference_and_handback",
+    "authorized_receiver_protocol"
+  ],
+  "usb_access": false
+}

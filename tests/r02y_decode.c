@@ -21,6 +21,11 @@
 #define FR_BYTES (OFFSET+FP*H+16u)
 #define ST_BYTES (OFFSET+SP*H+16u)
 #define EXPECTED 30u
+#ifdef R02AT_ENDURANCE
+static unsigned frame_limit=EXPECTED;
+#else
+#define frame_limit EXPECTED
+#endif
 #define MAX_INPUT (8u*1024u*1024u)
 #ifndef R02Y_PRIORITY
 #error R02Y_PRIORITY must be 0 or 1
@@ -159,7 +164,7 @@ static int drain(void)
     while((p=h264bsdNextOutputPicture(&decoder,&id,&idr,&errors))!=0){
         int rc;
         if(errors||h264bsdPicWidth(&decoder)*16u!=W||
-           h264bsdPicHeight(&decoder)*16u!=H||frames>=EXPECTED)return 21;
+           h264bsdPicHeight(&decoder)*16u!=H||frames>=frame_limit)return 21;
         rc=present(p);if(rc)return rc;
         frames++;
     }
@@ -210,7 +215,11 @@ static int stream_guards(const uint8_t *r, const uint8_t *w)
     return 0;
 }
 #ifdef R02AS_SESSION
+#ifdef R02AT_ENDURANCE
+#include "r02at_endurance.inc"
+#else
 #include "r02as_session_case.inc"
+#endif
 #else
 int smoke_main(void)
 {

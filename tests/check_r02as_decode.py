@@ -13,8 +13,8 @@ CASES=("boundary_abort","partial_header_abort","partial_payload_finish",
 def signed(x):
     return x if x<2**31 else x-2**32
 
-def verify_frames(log, yuv, rgb, count, epoch):
-    checked(yuv.stat().st_size==30*YUV and rgb.stat().st_size==30*RGB,"bad oracle size")
+def verify_frames(log, yuv, rgb, count, epoch, fixture_frames=30):
+    checked(yuv.stat().st_size==fixture_frames*YUV and rgb.stat().st_size==fixture_frames*RGB,"bad oracle size")
     yh,rh=hashlib.sha256(),hashlib.sha256()
     publications=stops=late_count=0
     with yuv.open("rb") as yref,rgb.open("rb") as rref:

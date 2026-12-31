@@ -1,0 +1,25 @@
+name: R02AT sustained synthetic session endurance
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  r02at-endurance:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 25
+    steps:
+      - name: Install public test dependencies
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git gcc libc6-dev gcc-sh4-linux-gnu libc6-dev-sh4-cross qemu-user ffmpeg python3 binutils
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch public pinned decoder
+        run: |
+          git clone --no-checkout https://github.com/oneam/h264bsd.git /tmp/h264bsd
+          git -C /tmp/h264bsd checkout --detach 42bcb5d753ad86d84903354bf3c68423c28adb7b
+      - name: Host optimized and sanitized endurance integration
+        run: bash run_r02y_pipeline_tests.sh /tmp/h264bsd host endurance
+      - name: Strict base-SH4 Linux endurance integration
+        run: bash run_r02y_pipeline_tests.sh /tmp/h264bsd sh4 endurance

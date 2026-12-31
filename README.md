@@ -334,6 +334,8 @@ R02AR connects a bounded synthetic one-NAL-record adapter to the guarded R02Y de
 
 R02AS adds explicit successful completion versus abort, confirmed decoder teardown and monotonic session identities. All 32 synthetic two-session cases passed across optimized/sanitized host and both strict SH4 Linux CPU models: 1,304 frame executions, 500,736,000 independent candidate pixel comparisons, 64 decoder retirement pairs, 128 stale operation rejections and zero arena failures/faults/live bytes after cleanup. No live transport or hardware recovery. See [R02AS](docs/R02AS_PROGRESS.md).
 
+R02AT adds a four-round synthetic endurance harness, mixed chunk schedule, exact streaming oracle checks and fixed warmed-up arena acceptance gates. See [R02AT](docs/R02AT_PROGRESS.md) for the test scope and CI results.
+
 ## 6. Next development gates
 
 1. Obtain the owner's read-only identification (exact displayed head

@@ -35,8 +35,13 @@ extern const size_t r02ar_wire_len;
 #if !defined(R02AR_FRAGMENT) || (R02AR_FRAGMENT != 0 && R02AR_FRAGMENT != 1)
 #error R02AR_FRAGMENT must be 0 or 1
 #endif
+static u32 nal_id, same_address_retries;
+#ifndef R02AS_SESSION
 static struct mid_nal_stream nal_stream;
-static u32 nal_id, feed_calls, same_address_retries;
+static u32 feed_calls;
+#else
+static uint32_t session_generation_base;
+#endif
 #endif
 extern const size_t r02e_fixture_len;
 static storage_t decoder;
@@ -92,15 +97,19 @@ static int present(u8 *pixels)
     struct r02y_model m;
     struct mid_sync_observation o;
     struct mid_sync_completion c;
+    uint32_t generation=frames+1;
+#ifdef R02AS_SESSION
+    generation+=session_generation_base;
+#endif
     struct mid_mem_desc f={{1,2,10,W,H,MID_GF_ARGB1555_LE},front,FR_BYTES,OFFSET,FP,1,MID_MEM_VERIFIED_EXTENT,0};
-    struct mid_mem_desc s={{1,2,11,W,H,MID_GF_ARGB1555_LE},stage,ST_BYTES,OFFSET,SP,frames+1,MID_MEM_VERIFIED_EXTENT,1};
+    struct mid_mem_desc s={{1,2,11,W,H,MID_GF_ARGB1555_LE},stage,ST_BYTES,OFFSET,SP,generation,MID_MEM_VERIFIED_EXTENT,1};
     struct mid_plane y={pixels,N,W},u={pixels+N,N/4,W/2},v={pixels+N+N/4,N/4,W/2};
     unsigned early=R02Y_PRIORITY && (frames%5u)==2u;
     unsigned late=R02Y_PRIORITY && (frames%5u)==3u;
     if(!retired_previous)return 40;
     retired_previous=0;
     memset(&p,0,sizeof p);memset(stage,0xa5,ST_BYTES);
-    r02y_model_init(&m,&f,&s,frames+1,frames+100);
+    r02y_model_init(&m,&f,&s,generation,generation+99);
     o=r02y_observe(&m);if(mid_pipe_init(&p,&f,&s,&o))return 41;
     o=r02y_observe(&m);if(mid_pipe_prepare(&p,m.frame,m.context,m.candidate_tag,&o))return 42;
     if(r02y_bind(&m,&p)||mid_pipe_bind_report(&p,s.generation,m.context,0,m.bound))return 43;
@@ -156,6 +165,7 @@ static int drain(void)
     }
     return 0;
 }
+#ifndef R02AS_SESSION
 static int trailer(void)
 {
     struct r02e_arena_stats a=r02e_stats();
@@ -167,6 +177,7 @@ static int trailer(void)
     if(a.live||a.live_blocks||a.failures||a.faults)return 31;
     return words(fields,sizeof fields/sizeof fields[0])?32:0;
 }
+#endif /* !R02AS_SESSION */
 #ifdef R02AR_STREAM
 /* Complete raw NAL records are decoded synchronously from the adapter's
  * separate mutable work area. On zero consumption the pinned decoder
@@ -198,6 +209,9 @@ static int stream_guards(const uint8_t *r, const uint8_t *w)
     }
     return 0;
 }
+#ifdef R02AS_SESSION
+#include "r02as_session_case.inc"
+#else
 int smoke_main(void)
 {
     uint8_t *r=0,*w=0;size_t pos=0,n;int rc=0,initialized=0;
@@ -241,6 +255,7 @@ cleanup:
         return words(fields,sizeof fields/sizeof fields[0])?69:0;
     }
 }
+#endif /* !R02AS_SESSION */
 #else
 int smoke_main(void)
 {

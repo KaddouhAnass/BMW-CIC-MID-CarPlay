@@ -1,10 +1,10 @@
 #!/bin/bash
 # Local, generated fixtures only. No QNX, GF, vehicle or network operations.
 set -euo pipefail
-dep=$(realpath "${1:?Usage: run_r02y_pipeline_tests.sh /absolute/path/to/pinned/h264bsd [host|sh4] [direct|stream]}")
+dep=$(realpath "${1:?Usage: run_r02y_pipeline_tests.sh /absolute/path/to/pinned/h264bsd [host|sh4] [direct|stream|session]}")
 arch=${2:-host}
 input_mode=${3:-direct}
-case "$input_mode" in direct|stream) ;; *) echo "Unknown input mode" >&2; exit 2;; esac
+case "$input_mode" in direct|stream|session) ;; *) echo "Unknown input mode" >&2; exit 2;; esac
 cd "$(dirname "$0")"
 w=$(mktemp -d);trap 'rm -rf "$w"' EXIT
 export LC_ALL=C PYTHONDONTWRITEBYTECODE=1 ASAN_OPTIONS=detect_leaks=0
@@ -24,28 +24,41 @@ elif [[ "$arch" == host ]]; then
     for kind in optimized sanitized; do
         uflags=(-O2)
         [[ "$kind" != sanitized ]] || uflags=(-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie)
-        "$hostcc" -std=c99 -Wall -Wextra -Werror -pedantic "${uflags[@]}" src/mid_stream.c src/mid_nal_stream.c tests/test_mid_nal_stream.c -o "$w/nal-unit"
-        echo "R02AR_UNIT $kind"; "$w/nal-unit"
+        if [[ "$input_mode" == session ]]; then
+            "$hostcc" -std=c99 -Wall -Wextra -Werror -pedantic "${uflags[@]}" src/mid_stream.c src/mid_nal_stream.c src/mid_stream_session.c tests/test_mid_stream_session.c -o "$w/nal-unit"
+            echo "R02AS_UNIT $kind"; "$w/nal-unit"
+        else
+            "$hostcc" -std=c99 -Wall -Wextra -Werror -pedantic "${uflags[@]}" src/mid_stream.c src/mid_nal_stream.c tests/test_mid_nal_stream.c -o "$w/nal-unit"
+            echo "R02AR_UNIT $kind"; "$w/nal-unit"
+        fi
     done
 fi
-if [[ "$input_mode" == stream ]]; then
+if [[ "$input_mode" != direct ]]; then
     sources+=(src/mid_stream.c src/mid_nal_stream.c)
 fi
+[[ "$input_mode" != session ]] || sources+=(src/mid_stream_session.c)
 python3 tools/prepare_h264bsd.py "$dep" "$w/verified" --mode patched
 decoder="$w/verified/src"
 "$hostcc" -std=c99 -O2 -Wall -Wextra -Werror tests/sh4/decoder/reference_pack.c -o "$w/reference_pack"
 for fixture in motion multislice; do
     extra=()
     [[ "$fixture" != multislice ]] || extra=(-g 12 -slices 4 -crf 28)
-    ffmpeg -nostdin -v error -f lavfi -i 'testsrc2=size=800x480:rate=30' -frames:v 30 -an -c:v libx264 -threads 1 -profile:v baseline -pix_fmt yuv420p -colorspace smpte170m -color_range tv -color_primaries smpte170m -color_trc smpte170m "${extra[@]}" -f h264 "$w/$fixture.h264"
+    filter='testsrc2=size=800x480:rate=30'
+    if [[ "$input_mode" == session && "$fixture" == motion ]]; then filter+=',hflip';fi
+    ffmpeg -nostdin -v error -f lavfi -i "$filter" -frames:v 30 -an -c:v libx264 -threads 1 -profile:v baseline -pix_fmt yuv420p -colorspace smpte170m -color_range tv -color_primaries smpte170m -color_trc smpte170m "${extra[@]}" -f h264 "$w/$fixture.h264"
     ffmpeg -nostdin -v error -i "$w/$fixture.h264" -pix_fmt yuv420p -f rawvideo "$w/$fixture.yuv"
     "$w/reference_pack" < "$w/$fixture.yuv" > "$w/$fixture.argb"
     if [[ "$input_mode" == stream ]]; then
         python3 tests/r02ar_fixture.py "$w/$fixture.h264" "$w/$fixture.c" "$w/$fixture.json"
-    else
+    elif [[ "$input_mode" == direct ]]; then
         python3 tests/sh4/decoder/embed_fixture.py "$w/$fixture.h264" "$w/$fixture.c"
     fi
 done
+fixtures=(motion multislice)
+if [[ "$input_mode" == session ]]; then
+    python3 tests/r02as_fixtures.py "$w/multislice.h264" "$w/motion.h264" "$w/session.c" "$w/session.json"
+    fixtures=(session)
+fi
 case "$arch" in
     host) variants=(optimized sanitized);;
     sh4) variants=(strict-sh4);;
@@ -97,15 +110,18 @@ for variant in "${variants[@]}"; do
         "$cc" -m4 -ml -Wa,--isa=sh4 -fno-pie -c tests/sh4/decoder/write.S -o "$obj/write.o"
         common+=("$obj/start.o" "$obj/write.o")
     fi
-    for fixture in motion multislice; do
+    for fixture in "${fixtures[@]}"; do
         "$cc" "${flags[@]}" -std=c99 -c "$w/$fixture.c" -o "$obj/fixture.o"
         [[ "$arch" != sh4 ]] || check_elf "$obj/fixture.o"
         profiles=(0)
         [[ "$input_mode" != stream ]] || profiles=(0 1)
-        for mode in 0 1; do
+        modes=(0 1)
+        if [[ "$input_mode" == session ]]; then modes=(1);profiles=(0 1 2 3 4 5 6 7);fi
+        for mode in "${modes[@]}"; do
           for profile in "${profiles[@]}"; do
             streamflags=()
             [[ "$input_mode" != stream ]] || streamflags=(-DR02AR_STREAM -DR02AR_FRAGMENT="$profile")
+            [[ "$input_mode" != session ]] || streamflags=(-DR02AR_STREAM -DR02AR_FRAGMENT=1 -DR02AS_SESSION -DR02AS_CASE="$profile")
             "$cc" "${flags[@]}" "${fixtflags[@]}" "${streamflags[@]}" -DR02Y_PRIORITY="$mode" -std=c99 -Wall -Wextra -Werror -I"$decoder" -c tests/r02y_decode.c -o "$obj/decode.o"
             [[ "$arch" != sh4 ]] || check_elf "$obj/decode.o"
             "$cc" "${linkflags[@]}" "${common[@]}" "$obj/fixture.o" "$obj/decode.o" -lgcc -o "$obj/pipeline"
@@ -117,7 +133,9 @@ for variant in "${variants[@]}"; do
             fi
             echo "DECODE variant=$variant fixture=$fixture mode=$mode input=$input_mode profile=$profile"
             check_capture() {
-                if [[ "$input_mode" == stream ]]; then
+                if [[ "$input_mode" == session ]]; then
+                    python3 tests/check_r02as_decode.py "$1" "$w/multislice.yuv" "$w/multislice.argb" "$w/multislice.h264" "$w/motion.yuv" "$w/motion.argb" "$w/motion.h264" "$w/session.json" "$profile" "$ptrsize"
+                elif [[ "$input_mode" == stream ]]; then
                     python3 tests/check_r02ar_decode.py "$1" "$w/$fixture.yuv" "$w/$fixture.argb" "$w/$fixture.h264" "$w/$fixture.json" "$mode" "$ptrsize" "$profile"
                 else
                     python3 tests/check_r02y_decode.py "$1" "$w/$fixture.yuv" "$w/$fixture.argb" "$w/$fixture.h264" "$mode" "$ptrsize"

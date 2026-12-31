@@ -147,14 +147,14 @@ for variant in "${variants[@]}"; do
                 # CPU user-mode emulation, NOT a QNX or FPGA test.
                 for cpu in sh7750r sh7785; do
                     echo "CPU $cpu fixture=$fixture mode=$mode"
-                    timeout 120 "${runner[@]}" -cpu "$cpu" "$obj/pipeline" > "$w/$cpu.raw"
+                    timeout 120 "${runner[@]}" -cpu "$cpu" "$obj/pipeline" > "$w/$cpu.raw" || { rc=$?; echo "Pipeline failed: rc=$rc capture_bytes=$(wc -c < "$w/$cpu.raw")" >&2; exit "$rc"; }
                     check_capture "$w/$cpu.raw"
                 done
                 cmp "$w/sh7750r.raw" "$w/sh7785.raw"
                 echo "PASS: R02AO identical captures fixture=$fixture mode=$mode"
                 rm "$w/sh7750r.raw" "$w/sh7785.raw"
             else
-                "${runner[@]}" "$obj/pipeline" > "$w/actual.raw"
+                "${runner[@]}" "$obj/pipeline" > "$w/actual.raw" || { rc=$?; echo "Pipeline failed: rc=$rc capture_bytes=$(wc -c < "$w/actual.raw")" >&2; exit "$rc"; }
                 check_capture "$w/actual.raw"
                 rm "$w/actual.raw"
             fi

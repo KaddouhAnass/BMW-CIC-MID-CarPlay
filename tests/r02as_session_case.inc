@@ -74,7 +74,7 @@ int smoke_main(void)
     uint8_t *r=0,*w=0;
     static const uint8_t invalid_length[]={0,0,0,0};
     static const uint8_t invalid_nal[]={0,0,0,2,0xe5,0x80};
-    struct r02e_arena_stats after_old,after_new,a;
+    struct r02e_arena_stats after_old={0},after_new={0},a;
     int rc=0,old_rc=0,old_end=0,expected_end=0,expected_rc=0,feed_error=0;
     unsigned old_frames=0,old_records=0,old_calls=0,old_retries=0;
     size_t cut=r02as_old_boundary;

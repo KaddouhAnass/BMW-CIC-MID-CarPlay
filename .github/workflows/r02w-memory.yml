@@ -27,6 +27,7 @@ permissions:
   contents: read
 jobs:
   public-tests:
+    name: r02w-memory
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

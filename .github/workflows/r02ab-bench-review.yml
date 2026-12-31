@@ -23,6 +23,7 @@ permissions:
   contents: read
 jobs:
   offline:
+    name: r02ab-bench-review
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

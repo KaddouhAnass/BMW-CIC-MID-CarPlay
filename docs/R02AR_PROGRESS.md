@@ -59,9 +59,38 @@ user emulation (SH7750R and SH7785). Each 30-frame run must match all
 decoded YUV bytes and all 384,000 active candidate pixels per frame,
 plus independent transaction records, expected receipt counts, zero
 live arena allocations/failures/faults, and bounded same-address retries.
-Both SH4 CPU captures must also match byte-for-byte. Review actual CI
-logs before recording full results. These are modeled publications, not
-physical frames; no real FPS, free target RAM or QNX runtime result.
+Both SH4 CPU captures must also match byte-for-byte.
+
+## Observed results
+
+[GitHub Actions run 52958139950](https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/52958139950) passed both host and strict SH4 streaming steps and both adapter unit configurations.
+
+| Metric | Host optimized + sanitized | SH7750R + SH7785 Linux | Total |
+|---|---:|---:|---:|
+| Fixture/profile/priority cases | 16 | 16 | 32 |
+| Full frame executions | 480 | 480 | 960 |
+| Independently compared candidate pixels | 184,320,000 | 184,320,000 | 368,640,000 |
+| Modeled publications/restorations | 432 | 432 | 864 |
+| Clean prepublication priority stops | 48 | 48 | 96 |
+| Logical retirements | 480 | 480 | 960 |
+
+All 2,560 delivered NAL record occurrences passed, with 2,089,016 feed
+calls across the 32 runs. Each run observed exactly one same-address
+decoder retry; maximum NAL size was 12,490 bytes. Eight SH4 CPU pairs
+matched full capture bytes. All stream captures matched independent
+FFmpeg/scalar oracles and corresponding fixture/YUV/ARGB1555 digests and
+publication/retirement counts from 16 direct-input case reports
+([R02Y CI run 52958139728](https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/52958139728)),
+with zero mismatched case groups. See [recorded CI evidence](../evidence/r02ar_stream_pipeline.json).
+
+Worst host arena requested/reserved: 4,484,476 / 4,484,512 bytes.
+Worst strict SH4 requested/reserved: 4,424,204 / 4,424,256 bytes.
+Every run had zero live arena bytes, allocation failures and faults at
+cleanup. This is fixture accounting within a 5 MiB arena, not physical
+target RAM, steady-state throughput or measured playback FPS.
+
+These are modeled publications, not physical frames; no real FPS, free
+target RAM or QNX runtime result.
 
 ## Reproduce
 

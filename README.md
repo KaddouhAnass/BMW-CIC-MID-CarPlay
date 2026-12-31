@@ -332,7 +332,7 @@ R02AQ checks the original SDK installer archive checksum and verifies 11 SH7785 
 
 R02AR connects a bounded synthetic one-NAL-record adapter to the guarded R02Y decode/RAM presenter; 32 host/strict SH4 Linux cases execute 960 frames and independently compare 368,640,000 active pixels, with exact corresponding direct-input digest/outcome parity. Bytewise and 64 KiB feed profiles pass, all 960 modeled leases retire and arena failures/faults are zero. No real display or live transport. The original direct fixture path remains intact. See [R02AR](docs/R02AR_PROGRESS.md).
 
-R02AS adds an offline explicit-completion versus abort lifecycle guard and two-session synthetic restart matrix (see [R02AS](docs/R02AS_PROGRESS.md)). Integrated validation is reported by its dedicated CI workflow.
+R02AS adds explicit successful completion versus abort, confirmed decoder teardown and monotonic session identities. All 32 synthetic two-session cases passed across optimized/sanitized host and both strict SH4 Linux CPU models: 1,304 frame executions, 500,736,000 independent candidate pixel comparisons, 64 decoder retirement pairs, 128 stale operation rejections and zero arena failures/faults/live bytes after cleanup. No live transport or hardware recovery. See [R02AS](docs/R02AS_PROGRESS.md).
 
 ## 6. Next development gates
 

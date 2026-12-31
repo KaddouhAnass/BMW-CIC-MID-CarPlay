@@ -1,14 +1,17 @@
 #!/bin/bash
 # Local, generated fixtures only. No QNX, GF, vehicle or network operations.
 set -euo pipefail
-dep=$(realpath "${1:?Usage: run_r02y_pipeline_tests.sh /absolute/path/to/pinned/h264bsd [host|sh4]}")
+dep=$(realpath "${1:?Usage: run_r02y_pipeline_tests.sh /absolute/path/to/pinned/h264bsd [host|sh4] [direct|stream]}")
 arch=${2:-host}
+input_mode=${3:-direct}
+case "$input_mode" in direct|stream) ;; *) echo "Unknown input mode" >&2; exit 2;; esac
 cd "$(dirname "$0")"
 w=$(mktemp -d);trap 'rm -rf "$w"' EXIT
 export LC_ALL=C PYTHONDONTWRITEBYTECODE=1 ASAN_OPTIONS=detect_leaks=0
 ulimit -c 0
 hostcc=${CC:-cc}
 sources=(src/mid_gf_pipeline.c src/mid_gf_memory.c src/mid_gf_sync.c src/mid_frame.c src/mid_frame_fast.c src/mid_validate.c src/mid_bands.c tests/r02y_ram_model.c)
+if [[ "$input_mode" == direct ]]; then
 for variant in reference fast; do
     extra=()
     [[ $variant != fast ]] || extra=(-DMID_BAND_FAST)
@@ -17,6 +20,17 @@ for variant in reference fast; do
     "$hostcc" -std=c99 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie "${extra[@]}" "${sources[@]}" tests/test_mid_gf_pipeline.c -o "$w/unit"
     echo "UNIT sanitized $variant";"$w/unit"
 done
+elif [[ "$arch" == host ]]; then
+    for kind in optimized sanitized; do
+        uflags=(-O2)
+        [[ "$kind" != sanitized ]] || uflags=(-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie)
+        "$hostcc" -std=c99 -Wall -Wextra -Werror -pedantic "${uflags[@]}" src/mid_stream.c src/mid_nal_stream.c tests/test_mid_nal_stream.c -o "$w/nal-unit"
+        echo "R02AR_UNIT $kind"; "$w/nal-unit"
+    done
+fi
+if [[ "$input_mode" == stream ]]; then
+    sources+=(src/mid_stream.c src/mid_nal_stream.c)
+fi
 python3 tools/prepare_h264bsd.py "$dep" "$w/verified" --mode patched
 decoder="$w/verified/src"
 "$hostcc" -std=c99 -O2 -Wall -Wextra -Werror tests/sh4/decoder/reference_pack.c -o "$w/reference_pack"
@@ -26,7 +40,11 @@ for fixture in motion multislice; do
     ffmpeg -nostdin -v error -f lavfi -i 'testsrc2=size=800x480:rate=30' -frames:v 30 -an -c:v libx264 -threads 1 -profile:v baseline -pix_fmt yuv420p -colorspace smpte170m -color_range tv -color_primaries smpte170m -color_trc smpte170m "${extra[@]}" -f h264 "$w/$fixture.h264"
     ffmpeg -nostdin -v error -i "$w/$fixture.h264" -pix_fmt yuv420p -f rawvideo "$w/$fixture.yuv"
     "$w/reference_pack" < "$w/$fixture.yuv" > "$w/$fixture.argb"
-    python3 tests/sh4/decoder/embed_fixture.py "$w/$fixture.h264" "$w/$fixture.c"
+    if [[ "$input_mode" == stream ]]; then
+        python3 tests/r02ar_fixture.py "$w/$fixture.h264" "$w/$fixture.c" "$w/$fixture.json"
+    else
+        python3 tests/sh4/decoder/embed_fixture.py "$w/$fixture.h264" "$w/$fixture.c"
+    fi
 done
 case "$arch" in
     host) variants=(optimized sanitized);;
@@ -82,8 +100,13 @@ for variant in "${variants[@]}"; do
     for fixture in motion multislice; do
         "$cc" "${flags[@]}" -std=c99 -c "$w/$fixture.c" -o "$obj/fixture.o"
         [[ "$arch" != sh4 ]] || check_elf "$obj/fixture.o"
+        profiles=(0)
+        [[ "$input_mode" != stream ]] || profiles=(0 1)
         for mode in 0 1; do
-            "$cc" "${flags[@]}" "${fixtflags[@]}" -DR02Y_PRIORITY="$mode" -std=c99 -Wall -Wextra -Werror -I"$decoder" -c tests/r02y_decode.c -o "$obj/decode.o"
+          for profile in "${profiles[@]}"; do
+            streamflags=()
+            [[ "$input_mode" != stream ]] || streamflags=(-DR02AR_STREAM -DR02AR_FRAGMENT="$profile")
+            "$cc" "${flags[@]}" "${fixtflags[@]}" "${streamflags[@]}" -DR02Y_PRIORITY="$mode" -std=c99 -Wall -Wextra -Werror -I"$decoder" -c tests/r02y_decode.c -o "$obj/decode.o"
             [[ "$arch" != sh4 ]] || check_elf "$obj/decode.o"
             "$cc" "${linkflags[@]}" "${common[@]}" "$obj/fixture.o" "$obj/decode.o" -lgcc -o "$obj/pipeline"
             if [[ "$arch" == sh4 ]]; then
@@ -92,7 +115,14 @@ for variant in "${variants[@]}"; do
                 if grep -q INTERP <<< "$phdr";then echo "unexpected interpreter" >&2;exit 1;fi
                 echo "PASS: strict ELF32 LE SH4 flag 0x9 static/no interpreter"
             fi
-            echo "DECODE variant=$variant fixture=$fixture mode=$mode"
+            echo "DECODE variant=$variant fixture=$fixture mode=$mode input=$input_mode profile=$profile"
+            check_capture() {
+                if [[ "$input_mode" == stream ]]; then
+                    python3 tests/check_r02ar_decode.py "$1" "$w/$fixture.yuv" "$w/$fixture.argb" "$w/$fixture.h264" "$w/$fixture.json" "$mode" "$ptrsize" "$profile"
+                else
+                    python3 tests/check_r02y_decode.py "$1" "$w/$fixture.yuv" "$w/$fixture.argb" "$w/$fixture.h264" "$mode" "$ptrsize"
+                fi
+            }
             if [[ "$arch" == sh4 ]]; then
                 # Same strict base-SH4 Linux binary for both CPU models.
                 # SH7785 is identified in the pinned MID startup; this is
@@ -100,17 +130,18 @@ for variant in "${variants[@]}"; do
                 for cpu in sh7750r sh7785; do
                     echo "CPU $cpu fixture=$fixture mode=$mode"
                     timeout 120 "${runner[@]}" -cpu "$cpu" "$obj/pipeline" > "$w/$cpu.raw"
-                    python3 tests/check_r02y_decode.py "$w/$cpu.raw" "$w/$fixture.yuv" "$w/$fixture.argb" "$w/$fixture.h264" "$mode" "$ptrsize"
+                    check_capture "$w/$cpu.raw"
                 done
                 cmp "$w/sh7750r.raw" "$w/sh7785.raw"
                 echo "PASS: R02AO identical captures fixture=$fixture mode=$mode"
                 rm "$w/sh7750r.raw" "$w/sh7785.raw"
             else
                 "${runner[@]}" "$obj/pipeline" > "$w/actual.raw"
-                python3 tests/check_r02y_decode.py "$w/actual.raw" "$w/$fixture.yuv" "$w/$fixture.argb" "$w/$fixture.h264" "$mode" "$ptrsize"
+                check_capture "$w/actual.raw"
                 rm "$w/actual.raw"
             fi
+          done
         done
     done
 done
-echo "PASS: R02Y $arch decoder/renderer/guard integration; private RAM only"
+echo "PASS: $arch $input_mode decoder/renderer/guard integration; private RAM only"

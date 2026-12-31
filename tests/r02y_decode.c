@@ -6,6 +6,9 @@
 #include "h264bsd_decoder.h"
 #include "sh4/decoder/arena.h"
 #include "sh4/decoder/io.h"
+#ifdef R02AR_STREAM
+#include "../src/mid_nal_stream.h"
+#endif
 #include <string.h>
 #include <stdint.h>
 #define W 800u
@@ -22,7 +25,19 @@
 #ifndef R02Y_PRIORITY
 #error R02Y_PRIORITY must be 0 or 1
 #endif
+#ifndef R02AR_STREAM
 extern const uint8_t r02e_fixture[];
+#else
+extern const uint8_t r02ar_wire[];
+extern const size_t r02ar_wire_len;
+#define R02AR_CAP 65536u
+#define R02AR_GUARD 16u
+#if !defined(R02AR_FRAGMENT) || (R02AR_FRAGMENT != 0 && R02AR_FRAGMENT != 1)
+#error R02AR_FRAGMENT must be 0 or 1
+#endif
+static struct mid_nal_stream nal_stream;
+static u32 nal_id, feed_calls, same_address_retries;
+#endif
 extern const size_t r02e_fixture_len;
 static storage_t decoder;
 static unsigned frames,publishes,skips,restores,priority_visible;
@@ -152,6 +167,81 @@ static int trailer(void)
     if(a.live||a.live_blocks||a.failures||a.faults)return 31;
     return words(fields,sizeof fields/sizeof fields[0])?32:0;
 }
+#ifdef R02AR_STREAM
+/* Complete raw NAL records are decoded synchronously from the adapter's
+ * separate mutable work area. On zero consumption the pinned decoder
+ * explicitly requests the SAME buffer and length; do not copy it again. */
+static int decode_nal(void *context, uint8_t *p, size_t bytes)
+{
+    u32 used,status;unsigned stalls=0;int rc;
+    (void)context;
+    do {
+        used=0;
+        status=h264bsdDecode(&decoder,p,(u32)bytes,nal_id,&used);
+        if(used && used!=(u32)bytes)return 61;
+        if(!used){if(++stalls>4)return 62;same_address_retries++;}
+        if(status==H264BSD_HDRS_RDY){
+            if(h264bsdPicWidth(&decoder)*16u!=W||h264bsdPicHeight(&decoder)*16u!=H||
+               h264bsdProfile(&decoder)!=66||h264bsdVideoRange(&decoder))return 63;
+        }else if(status==H264BSD_PIC_RDY){
+            nal_id++;if((rc=drain())!=0)return rc;
+        }else if(status!=H264BSD_RDY)return 64;
+    }while(!used);
+    return 0;
+}
+static int stream_guards(const uint8_t *r, const uint8_t *w)
+{
+    size_t i;
+    for(i=0;i<R02AR_GUARD;i++){
+        if(r[i]!=0xa5||r[R02AR_GUARD+R02AR_CAP+i]!=0xa5||
+           w[i]!=0xa5||w[R02AR_GUARD+R02AR_CAP+MID_NAL_PADDING+i]!=0xa5)return -1;
+    }
+    return 0;
+}
+int smoke_main(void)
+{
+    uint8_t *r=0,*w=0;size_t pos=0,n;int rc=0,initialized=0;
+    if(!r02e_fixture_len||r02e_fixture_len>MAX_INPUT||
+       !r02ar_wire_len||r02ar_wire_len>2u*MAX_INPUT)return 11;
+    r=r02e_alloc(R02AR_CAP+2u*R02AR_GUARD);
+    w=r02e_alloc(R02AR_CAP+MID_NAL_PADDING+2u*R02AR_GUARD);
+    scratch=r02e_alloc(W*2u*BAND);
+    front=r02e_alloc(FR_BYTES);stage=r02e_alloc(ST_BYTES);
+    if(!r||!w||!scratch||!front||!stage){rc=12;goto cleanup;}
+    memset(r,0xa5,R02AR_CAP+2u*R02AR_GUARD);
+    memset(w,0xa5,R02AR_CAP+MID_NAL_PADDING+2u*R02AR_GUARD);
+    memset(front,0x37,FR_BYTES);
+    if(h264bsdInit(&decoder,1)){rc=13;goto cleanup;}
+    initialized=1;
+    if(mid_nal_init(&nal_stream,r+R02AR_GUARD,R02AR_CAP,
+                   w+R02AR_GUARD,R02AR_CAP+MID_NAL_PADDING,decode_nal,0)||
+       mid_nal_begin(&nal_stream,1)){rc=65;goto cleanup;}
+    while(pos<r02ar_wire_len){
+        n=R02AR_FRAGMENT ? MID_STREAM_MAX_CHUNK : 1u;
+        if(n>r02ar_wire_len-pos)n=r02ar_wire_len-pos;
+        if(mid_nal_feed(&nal_stream,1,r02ar_wire+pos,n)){rc=66;goto cleanup;}
+        feed_calls++;
+        pos+=n;
+    }
+    /* Never flush an incomplete/poisoned upstream stream. */
+    if(mid_nal_end(&nal_stream,1)||stream_guards(r,w)){rc=67;goto cleanup;}
+    h264bsdFlushBuffer(&decoder);if((rc=drain())!=0)goto cleanup;
+    if(frames!=EXPECTED||!retired_previous||!same_address_retries){rc=18;goto cleanup;}
+cleanup:
+    if(initialized)h264bsdShutdown(&decoder);
+    if(r&&w&&initialized&&stream_guards(r,w))rc=68;
+    r02e_free(r);r02e_free(w);r02e_free(scratch);r02e_free(front);r02e_free(stage);
+    if(rc)return rc;
+    rc=trailer();if(rc)return rc;
+    {
+        uint32_t fields[]={0x52413230u,1u,R02AR_FRAGMENT,(uint32_t)r02ar_wire_len,
+           (uint32_t)nal_stream.records,(uint32_t)nal_stream.payload_bytes,
+           (uint32_t)nal_stream.max_payload,feed_calls,R02AR_CAP,
+           R02AR_CAP+MID_NAL_PADDING,same_address_retries,2u*R02AR_GUARD*2u};
+        return words(fields,sizeof fields/sizeof fields[0])?69:0;
+    }
+}
+#else
 int smoke_main(void)
 {
     u8 *bytes=0;u32 pos=0,used=0,id=0,status;
@@ -186,6 +276,7 @@ cleanup:
     if(rc)return rc;
     return trailer();
 }
+#endif /* R02AR_STREAM */
 #ifdef R02E_HOST
 int main(void){return smoke_main();}
 #endif

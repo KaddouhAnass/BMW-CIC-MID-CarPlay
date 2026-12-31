@@ -330,6 +330,8 @@ R02AP verifies a synthetic RAM-only full-system QEMU 10.0.13 test on both the de
 
 R02AQ checks the original SDK installer archive checksum and verifies 11 SH7785 P4 resource windows against the paused QEMU 10.0.13 R2D memory map on both CPUs. Only TMU0 is mapped; six SCIF, TMU1 and three DMA windows are absent on both. A matching QNX startup and machine model remain unverified. See [R02AQ](docs/R02AQ_PROGRESS.md).
 
+R02AR adds a bounded synthetic one-NAL-record adapter and connects it to the guarded R02Y decode/RAM presenter, with bytewise and 64 KiB feed profiles. The original direct fixture path remains intact. See [R02AR](docs/R02AR_PROGRESS.md).
+
 ## 6. Next development gates
 
 1. Obtain the owner's read-only identification (exact displayed head

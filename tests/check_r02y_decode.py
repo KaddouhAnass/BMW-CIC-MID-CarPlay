@@ -17,10 +17,10 @@ def checked(cond, reason):
     if not cond:
         raise ValueError(reason)
 
-def run(actual, reference_yuv, reference_rgb, fixture, priority, pointer_size):
+def run(actual, reference_yuv, reference_rgb, fixture, priority, pointer_size, extra_bytes=0):
     checked(reference_yuv.stat().st_size==FRAMES*YUV,"wrong YUV reference size")
     checked(reference_rgb.stat().st_size==FRAMES*RGB,"wrong ARGB reference size")
-    checked(actual.stat().st_size==FRAMES*(HEADER.size+YUV+RGB)+TRAILER.size,"wrong capture size")
+    checked(actual.stat().st_size==FRAMES*(HEADER.size+YUV+RGB)+TRAILER.size+extra_bytes,"wrong capture size")
     visible=skips=priority_seen=0
     yhash=hashlib.sha256()
     rgbhash=hashlib.sha256()

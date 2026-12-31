@@ -53,6 +53,10 @@ static storage_t decoder;
 static unsigned frames,publishes,skips,restores,priority_visible;
 static uint8_t *front,*stage,*scratch;
 static int retired_previous=1;
+#ifdef R02AV_SCHEDULED
+static uint32_t av_present_id;
+static int av_offer_frame(const uint8_t *pixels);
+#endif
 
 static int words(const uint32_t *p,size_t n)
 {
@@ -102,15 +106,19 @@ static int present(u8 *pixels)
     struct r02y_model m;
     struct mid_sync_observation o;
     struct mid_sync_completion c;
-    uint32_t generation=frames+1;
+    unsigned frame_index=frames;
+#ifdef R02AV_SCHEDULED
+    frame_index=av_present_id-1u;
+#endif
+    uint32_t generation=frame_index+1;
 #ifdef R02AS_SESSION
     generation+=session_generation_base;
 #endif
     struct mid_mem_desc f={{1,2,10,W,H,MID_GF_ARGB1555_LE},front,FR_BYTES,OFFSET,FP,1,MID_MEM_VERIFIED_EXTENT,0};
     struct mid_mem_desc s={{1,2,11,W,H,MID_GF_ARGB1555_LE},stage,ST_BYTES,OFFSET,SP,generation,MID_MEM_VERIFIED_EXTENT,1};
     struct mid_plane y={pixels,N,W},u={pixels+N,N/4,W/2},v={pixels+N+N/4,N/4,W/2};
-    unsigned early=R02Y_PRIORITY && (frames%5u)==2u;
-    unsigned late=R02Y_PRIORITY && (frames%5u)==3u;
+    unsigned early=R02Y_PRIORITY && (frame_index%5u)==2u;
+    unsigned late=R02Y_PRIORITY && (frame_index%5u)==3u;
     if(!retired_previous)return 40;
     retired_previous=0;
     memset(&p,0,sizeof p);memset(stage,0xa5,ST_BYTES);
@@ -152,7 +160,7 @@ static int present(u8 *pixels)
        m.binds!=1||m.updates!=!early||m.restores!=!early||m.unbinds!=1||m.releases!=1)return 58;
     retired_previous=1;
     {
-        uint32_t record[]={frames,(uint32_t)!early,early,late,m.binds,m.updates,m.restores,
+        uint32_t record[]={frame_index,(uint32_t)!early,early,late,m.binds,m.updates,m.restores,
                            m.unbinds,m.releases,m.front_token,s.generation,m.lease};
         if(words(record,sizeof record/sizeof record[0]))return 59;
     }
@@ -165,7 +173,11 @@ static int drain(void)
         int rc;
         if(errors||h264bsdPicWidth(&decoder)*16u!=W||
            h264bsdPicHeight(&decoder)*16u!=H||frames>=frame_limit)return 21;
+#ifdef R02AV_SCHEDULED
+        rc=av_offer_frame(p);if(rc)return rc;
+#else
         rc=present(p);if(rc)return rc;
+#endif
         frames++;
     }
     return 0;
@@ -215,7 +227,9 @@ static int stream_guards(const uint8_t *r, const uint8_t *w)
     return 0;
 }
 #ifdef R02AS_SESSION
-#ifdef R02AT_ENDURANCE
+#ifdef R02AV_SCHEDULED
+#include "r02av_scheduled.inc"
+#elif defined(R02AT_ENDURANCE)
 #include "r02at_endurance.inc"
 #else
 #include "r02as_session_case.inc"

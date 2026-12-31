@@ -338,6 +338,8 @@ R02AT validates four rounds per configuration in one process/controller/5 MiB ar
 
 R02AU implements a metadata-only bounded input-credit and latest-waiting decoded-frame policy with fail-closed priority/age/retirement gates. Optimized and sanitized host traces independently verified 13,659 events and 109,295 C assertions per configuration. Six directed cases and eight workloads returned all 748 decode credits and retired all 221 started candidates; severe simulated overload deliberately rejected most stale candidates. No real transport, decoder integration or actual FPS. See [R02AU](docs/R02AU_PROGRESS.md).
 
+R02AV connects that scheduler to actual trusted synthetic H.264 decoding and the guarded RAM renderer using one explicitly owned 576,000-byte waiting/active YUV slot. The dedicated CI compares all decoded outputs and selected copied candidates to independent references and validates stale-frame, priority, expiry and restart behavior within the same 5 MiB test arena. Presentation and decoding are serialized; no target FPS or native display is established. See [R02AV](docs/R02AV_PROGRESS.md).
+
 ## 6. Next development gates
 
 1. Obtain the owner's read-only identification (exact displayed head

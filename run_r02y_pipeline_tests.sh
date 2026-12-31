@@ -1,10 +1,10 @@
 #!/bin/bash
 # Local, generated fixtures only. No QNX, GF, vehicle or network operations.
 set -euo pipefail
-dep=$(realpath "${1:?Usage: run_r02y_pipeline_tests.sh /absolute/path/to/pinned/h264bsd [host|sh4] [direct|stream|session|endurance]}")
+dep=$(realpath "${1:?Usage: run_r02y_pipeline_tests.sh /absolute/path/to/pinned/h264bsd [host|sh4] [direct|stream|session|endurance|scheduled]}")
 arch=${2:-host}
 input_mode=${3:-direct}
-case "$input_mode" in direct|stream|session|endurance) ;; *) echo "Unknown input mode" >&2; exit 2;; esac
+case "$input_mode" in direct|stream|session|endurance|scheduled) ;; *) echo "Unknown input mode" >&2; exit 2;; esac
 cd "$(dirname "$0")"
 w=$(mktemp -d);trap 'rm -rf "$w"' EXIT
 export LC_ALL=C PYTHONDONTWRITEBYTECODE=1 ASAN_OPTIONS=detect_leaks=0
@@ -24,7 +24,7 @@ elif [[ "$arch" == host ]]; then
     for kind in optimized sanitized; do
         uflags=(-O2)
         [[ "$kind" != sanitized ]] || uflags=(-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie)
-        if [[ "$input_mode" == session || "$input_mode" == endurance ]]; then
+        if [[ "$input_mode" == session || "$input_mode" == endurance || "$input_mode" == scheduled ]]; then
             "$hostcc" -std=c99 -Wall -Wextra -Werror -pedantic "${uflags[@]}" src/mid_stream.c src/mid_nal_stream.c src/mid_stream_session.c tests/test_mid_stream_session.c -o "$w/nal-unit"
             echo "R02AS_UNIT $kind"; "$w/nal-unit"
         else
@@ -36,7 +36,18 @@ fi
 if [[ "$input_mode" != direct ]]; then
     sources+=(src/mid_stream.c src/mid_nal_stream.c)
 fi
-[[ "$input_mode" != session && "$input_mode" != endurance ]] || sources+=(src/mid_stream_session.c)
+[[ "$input_mode" != session && "$input_mode" != endurance && "$input_mode" != scheduled ]] || sources+=(src/mid_stream_session.c)
+if [[ "$input_mode" == scheduled ]]; then
+    sources+=(src/mid_scheduler.c src/mid_frame_slot.c)
+    if [[ "$arch" == host ]]; then
+        for kind in optimized sanitized; do
+            uflags=(-O2)
+            [[ "$kind" != sanitized ]] || uflags=(-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie)
+            "$hostcc" -std=c99 -Wall -Wextra -Werror -pedantic "${uflags[@]}" src/mid_frame_slot.c tests/test_mid_frame_slot.c -o "$w/slot-unit"
+            echo "R02AV_SLOT $kind"; "$w/slot-unit"
+        done
+    fi
+fi
 python3 tools/prepare_h264bsd.py "$dep" "$w/verified" --mode patched
 decoder="$w/verified/src"
 "$hostcc" -std=c99 -O2 -Wall -Wextra -Werror tests/sh4/decoder/reference_pack.c -o "$w/reference_pack"
@@ -44,7 +55,7 @@ for fixture in motion multislice; do
     extra=()
     [[ "$fixture" != multislice ]] || extra=(-g 12 -slices 4 -crf 28)
     filter='testsrc2=size=800x480:rate=30'
-    if [[ ( "$input_mode" == session || "$input_mode" == endurance ) && "$fixture" == motion ]]; then filter+=',hflip';fi
+    if [[ ( "$input_mode" == session || "$input_mode" == endurance || "$input_mode" == scheduled ) && "$fixture" == motion ]]; then filter+=',hflip';fi
     ffmpeg -nostdin -v error -f lavfi -i "$filter" -frames:v 30 -an -c:v libx264 -threads 1 -profile:v baseline -pix_fmt yuv420p -colorspace smpte170m -color_range tv -color_primaries smpte170m -color_trc smpte170m "${extra[@]}" -f h264 "$w/$fixture.h264"
     ffmpeg -nostdin -v error -i "$w/$fixture.h264" -pix_fmt yuv420p -f rawvideo "$w/$fixture.yuv"
     "$w/reference_pack" < "$w/$fixture.yuv" > "$w/$fixture.argb"
@@ -55,7 +66,7 @@ for fixture in motion multislice; do
     fi
 done
 fixtures=(motion multislice)
-if [[ "$input_mode" == session || "$input_mode" == endurance ]]; then
+if [[ "$input_mode" == session || "$input_mode" == endurance || "$input_mode" == scheduled ]]; then
     python3 tests/r02as_fixtures.py "$w/multislice.h264" "$w/motion.h264" "$w/session.c" "$w/session.json"
     fixtures=(session)
 fi
@@ -125,12 +136,14 @@ for variant in "${variants[@]}"; do
         modes=(0 1)
         if [[ "$input_mode" == session ]]; then modes=(1);profiles=(0 1 2 3 4 5 6 7);fi
         if [[ "$input_mode" == endurance ]]; then modes=(1);profiles=(0);fi
+        if [[ "$input_mode" == scheduled ]]; then modes=(1);profiles=(0 1 2 3);fi
         for mode in "${modes[@]}"; do
           for profile in "${profiles[@]}"; do
             streamflags=()
             [[ "$input_mode" != stream ]] || streamflags=(-DR02AR_STREAM -DR02AR_FRAGMENT="$profile")
             [[ "$input_mode" != session ]] || streamflags=(-DR02AR_STREAM -DR02AR_FRAGMENT=1 -DR02AS_SESSION -DR02AS_CASE="$profile")
             [[ "$input_mode" != endurance ]] || streamflags=(-DR02AR_STREAM -DR02AR_FRAGMENT=1 -DR02AS_SESSION -DR02AT_ENDURANCE)
+            [[ "$input_mode" != scheduled ]] || streamflags=(-DR02AR_STREAM -DR02AR_FRAGMENT=1 -DR02AS_SESSION -DR02AV_SCHEDULED -DR02AV_CASE="$profile")
             "$cc" "${flags[@]}" "${fixtflags[@]}" "${streamflags[@]}" -DR02Y_PRIORITY="$mode" -std=c99 -Wall -Wextra -Werror -I"$decoder" -c tests/r02y_decode.c -o "$obj/decode.o"
             [[ "$arch" != sh4 ]] || check_elf "$obj/decode.o"
             "$cc" "${linkflags[@]}" "${common[@]}" "$obj/fixture.o" "$obj/decode.o" -lgcc -o "$obj/pipeline"
@@ -150,7 +163,29 @@ for variant in "${variants[@]}"; do
                     python3 tests/check_r02y_decode.py "$1" "$w/$fixture.yuv" "$w/$fixture.argb" "$w/$fixture.h264" "$mode" "$ptrsize"
                 fi
             }
-            if [[ "$input_mode" == endurance ]]; then
+            if [[ "$input_mode" == scheduled ]]; then
+                run_scheduled() {
+                    local report=$1; shift
+                    local -a status
+                    if timeout 180 "$@" | python3 tests/check_r02av_scheduled.py "$w/session.json" "$profile" "$ptrsize" "$report"; then
+                        return 0
+                    else
+                        status=("${PIPESTATUS[@]}")
+                        echo "Scheduled pipeline failed: runner=${status[0]} verifier=${status[1]}" >&2
+                        return 1
+                    fi
+                }
+                if [[ "$arch" == sh4 ]]; then
+                    for cpu in sh7750r sh7785; do
+                        echo "CPU $cpu fixture=scheduled mode=$mode profile=$profile"
+                        run_scheduled "$w/$cpu.json" "${runner[@]}" -cpu "$cpu" "$obj/pipeline"
+                    done
+                    cmp "$w/sh7750r.json" "$w/sh7785.json"
+                    echo "PASS: R02AV identical SH4 captures and reports"
+                else
+                    run_scheduled "$w/$variant.json" "$obj/pipeline"
+                fi
+            elif [[ "$input_mode" == endurance ]]; then
                 run_endurance() {
                     local report=$1; shift
                     local -a status

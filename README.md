@@ -336,6 +336,8 @@ R02AS adds explicit successful completion versus abort, confirmed decoder teardo
 
 R02AT validates four rounds per configuration in one process/controller/5 MiB arena: 272 confirmed decoder opening/closure pairs, 8,096 frame executions and 3,108,864,000 independently compared active candidate pixels across host and strict SH4 Linux. No arena growth after warm-up, allocation failures, faults or live bytes at cleanup; both SH4 CPU captures match SHA-256 and full summaries. This is not real-time or native target playback. See [R02AT](docs/R02AT_PROGRESS.md).
 
+R02AU implements a metadata-only bounded input-credit and latest-waiting decoded-frame policy with fail-closed priority/age/retirement gates. Optimized and sanitized host traces independently verified 13,659 events and 109,295 C assertions per configuration. Six directed cases and eight workloads returned all 748 decode credits and retired all 221 started candidates; severe simulated overload deliberately rejected most stale candidates. No real transport, decoder integration or actual FPS. See [R02AU](docs/R02AU_PROGRESS.md).
+
 ## 6. Next development gates
 
 1. Obtain the owner's read-only identification (exact displayed head

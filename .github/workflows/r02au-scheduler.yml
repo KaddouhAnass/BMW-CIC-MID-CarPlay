@@ -1,0 +1,32 @@
+name: R02AU bounded scheduler and backpressure
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 12
+    steps:
+      - name: Install public test dependencies
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git gcc libc6-dev gcc-sh4-linux-gnu libc6-dev-sh4-cross qemu-user python3 binutils
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Optimized and sanitized host event traces
+        shell: bash
+        run: bash run_r02au_scheduler_tests.sh host | tee /tmp/r02au-host.log
+      - name: Strict SH4 Linux event traces on both CPU models
+        shell: bash
+        run: bash run_r02au_scheduler_tests.sh sh4 | tee /tmp/r02au-sh4.log
+      - name: Verify all four independent reports agree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(grep -c '^R02AU_RESULT ' /tmp/r02au-host.log)" -eq 2
+          test "$(grep -c '^R02AU_RESULT ' /tmp/r02au-sh4.log)" -eq 2
+          grep -h '^R02AU_RESULT ' /tmp/r02au-host.log /tmp/r02au-sh4.log | sort -u > /tmp/r02au-all
+          test "$(wc -l < /tmp/r02au-all)" -eq 1
+          echo 'PASS: all four complete trace digests and independent reports agree'

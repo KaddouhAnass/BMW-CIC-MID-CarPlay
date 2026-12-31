@@ -5,6 +5,9 @@
 #define W 800u
 #define H 480u
 #define N (W*H)
+#ifndef R02_REFERENCE_FRAMES
+#define R02_REFERENCE_FRAMES 30u
+#endif
 static uint8_t yuv[N*3/2], packed[N*2];
 static unsigned q(int v)
 {
@@ -29,5 +32,5 @@ int main(void)
         if(fwrite(packed,1,sizeof packed,stdout)!=sizeof packed)return 3;
         f++;
     }
-    return ferror(stdin)||fflush(stdout)||f!=30?4:0;
+    return ferror(stdin)||fflush(stdout)||f!=R02_REFERENCE_FRAMES?4:0;
 }

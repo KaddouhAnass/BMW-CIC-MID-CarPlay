@@ -326,6 +326,8 @@ execution or flashing. The actual blank intake blocks at identity.
 See [R02AB](docs/R02AB_PROGRESS.md) and the blank
 [intake template](bench/r02ab_intake_template.json).
 
+R02AP adds a synthetic RAM-only full-system QEMU machine preflight. The R2D board is not the CIC MID board: upstream models SH7751R-era SoC/peripherals and SM501 display, whereas the exact MID reference identifies SH7785 and FPGA16. A CPU override cannot establish board compatibility. See [R02AP](docs/R02AP_PROGRESS.md).
+
 ## 6. Next development gates
 
 1. Obtain the owner's read-only identification (exact displayed head

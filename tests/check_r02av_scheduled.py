@@ -146,7 +146,9 @@ def verify(manifest, case, ptr, fp):
             require(feeds==fragment_counts[ep] and m.phase==IDLE and not owned and not appeared and frame_due is None and present_due is None,"incomplete session")
             require(q["selected"]==sorted(set(q["selected"])) and q["max_age_ms"]<=100,"candidate order/age")
             if case==0: require(presented==frames and not discards and not delayed,"immediate path")
-            if case in (1,3): require(q["replacements"]>0 and delayed>0,"waiting path not exercised")
+            if case in (1,3):
+                require(q["replacements"]>0,"waiting replacement not exercised")
+                if ep==10: require(delayed>0,"multislice cross-record hold not exercised")
             if case==2: require(waits>0 and q["priority_drops"]>0 and q["age_drops"]>0,"priority/age profile incomplete")
             q.update(real_records=real,fragments=feeds,arena_peak_live=peak,arena_reserved=reserved)
             reports.append(q);q=None

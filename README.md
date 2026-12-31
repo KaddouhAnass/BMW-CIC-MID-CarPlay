@@ -340,6 +340,8 @@ R02AU implements a metadata-only bounded input-credit and latest-waiting decoded
 
 R02AV connects that scheduler to actual trusted synthetic H.264 decoding and the guarded RAM renderer using one explicitly owned 576,000-byte waiting/active YUV slot. The dedicated CI compares all decoded outputs and selected copied candidates to independent references and validates stale-frame, priority, expiry and restart behavior within the same 5 MiB test arena. Presentation and decoding are serialized; no target FPS or native display is established. See [R02AV](docs/R02AV_PROGRESS.md).
 
+R02AW compiles the entire scheduled synthetic decoder / stream session / owned-frame / guarded RAM path with licensed Momentics SP3 plus Core OS 6.3.2A at -O0 and -O2. Eight genuine native ELF32 little-endian 0x9 SH4 links passed independent readelf and exact reference libc checks (64/64 requirements), all with only libc.so.2 and the expected QNX interpreter. Compile-only, no native execution or physical display. See [R02AW](docs/R02AW_PROGRESS.md).
+
 ## 6. Next development gates
 
 1. Obtain the owner's read-only identification (exact displayed head

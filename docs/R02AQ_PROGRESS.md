@@ -14,7 +14,18 @@ R02AP established synthetic CPU/RAM execution. This experiment asks whether the 
 
 The public test starts two paused, diskless and networkless R2D machines with SH7751R and SH7785 selected. It requests the flattened physical memory region view via QMP HMP, validates the SDRAM control, and intersects exactly 11 SH7785 P4 resource windows with mapped ranges. It also checks the two legacy serial base addresses as positive controls. No guest is loaded or continued; no MMIO read/write is performed. Mapping coverage is not peripheral semantic, timing, interrupt or actual QNX compatibility evidence. The A7 aliases are not evaluated in this experiment.
 
-Expected result: TMU0 is mapped, six SH7785 SCIF windows, TMU1 and three DMA windows unmapped with either CPU, two legacy serial bases mapped. Strict checks will fail if the observed result differs. Record CI results before asserting actual pass.
+## Observed result
+
+[GitHub Actions run 52873599668](https://github.com/KaddouhAnass/BMW-CIC-MID-CarPlay/actions/runs/52873599668) passed on QEMU 10.0.13. Both CPUs were instantiated and remained paused. For each CPU, TMU0 was fully mapped (48 bytes); all six SH7785 SCIF windows, TMU1 and three DMA windows were entirely unmapped. The two legacy serial bases were mapped. The total number of flattened regions was 38 for SH7751R versus 36 for SH7785; the selected 11 resource-window outcomes were identical. See the [machine-readable live map report](../evidence/r02aq_board_map.json).
+
+| SH7785 resources | Windows checked | Fully mapped per CPU |
+|---|---:|---:|
+| SCIF0–5 | 6 | 0 |
+| TMU0–1 | 2 | 1 |
+| DMA | 3 | 0 |
+| Total | 11 | 1 |
+
+These ten absences establish concrete limitations of this particular emulator configuration. They do not establish which exact devices a given QNX startup needs, or that every possible custom minimal SH4 guest is impossible. Even the mapped TMU0 has not been checked for behavioral equivalence.
 
 ## Runtime gate
 

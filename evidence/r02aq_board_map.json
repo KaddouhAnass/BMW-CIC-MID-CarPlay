@@ -1,0 +1,251 @@
+{
+  "ci": {
+    "run_id": 52873599668,
+    "job_id": 163684862080,
+    "head_sha": "447c1eb8a81365432c758776de685c686e8ccd77"
+  },
+  "machine": "r2d",
+  "runs": [
+    {
+      "cpu": "sh7751r",
+      "flat_region_count": 38,
+      "legacy": [
+        {
+          "coverage": "fully_mapped",
+          "mapped_bytes": 1,
+          "name": "legacy SCI",
+          "regions": [
+            "sci"
+          ],
+          "size": 1,
+          "start": "0xffe00000"
+        },
+        {
+          "coverage": "fully_mapped",
+          "mapped_bytes": 1,
+          "name": "legacy SCIF",
+          "regions": [
+            "scif"
+          ],
+          "size": 1,
+          "start": "0xffe80000"
+        }
+      ],
+      "paused": true,
+      "windows": [
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "SCIF0",
+          "regions": [],
+          "size": 256,
+          "start": "0xffea0000"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "SCIF1",
+          "regions": [],
+          "size": 256,
+          "start": "0xffeb0000"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "SCIF2",
+          "regions": [],
+          "size": 256,
+          "start": "0xffec0000"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "SCIF3",
+          "regions": [],
+          "size": 256,
+          "start": "0xffed0000"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "SCIF4",
+          "regions": [],
+          "size": 256,
+          "start": "0xffee0000"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "SCIF5",
+          "regions": [],
+          "size": 256,
+          "start": "0xffef0000"
+        },
+        {
+          "coverage": "fully_mapped",
+          "mapped_bytes": 48,
+          "name": "TMU0",
+          "regions": [
+            "timer"
+          ],
+          "size": 48,
+          "start": "0xffd80000"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "TMU1",
+          "regions": [],
+          "size": 44,
+          "start": "0xffdc0000"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "DMAC0 channel registers",
+          "regions": [],
+          "size": 112,
+          "start": "0xfc808020"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "DMAC0 request selectors",
+          "regions": [],
+          "size": 12,
+          "start": "0xfc809000"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "DMAC1 channel registers",
+          "regions": [],
+          "size": 112,
+          "start": "0xfcc08020"
+        }
+      ]
+    },
+    {
+      "cpu": "sh7785",
+      "flat_region_count": 36,
+      "legacy": [
+        {
+          "coverage": "fully_mapped",
+          "mapped_bytes": 1,
+          "name": "legacy SCI",
+          "regions": [
+            "sci"
+          ],
+          "size": 1,
+          "start": "0xffe00000"
+        },
+        {
+          "coverage": "fully_mapped",
+          "mapped_bytes": 1,
+          "name": "legacy SCIF",
+          "regions": [
+            "scif"
+          ],
+          "size": 1,
+          "start": "0xffe80000"
+        }
+      ],
+      "paused": true,
+      "windows": [
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "SCIF0",
+          "regions": [],
+          "size": 256,
+          "start": "0xffea0000"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "SCIF1",
+          "regions": [],
+          "size": 256,
+          "start": "0xffeb0000"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "SCIF2",
+          "regions": [],
+          "size": 256,
+          "start": "0xffec0000"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "SCIF3",
+          "regions": [],
+          "size": 256,
+          "start": "0xffed0000"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "SCIF4",
+          "regions": [],
+          "size": 256,
+          "start": "0xffee0000"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "SCIF5",
+          "regions": [],
+          "size": 256,
+          "start": "0xffef0000"
+        },
+        {
+          "coverage": "fully_mapped",
+          "mapped_bytes": 48,
+          "name": "TMU0",
+          "regions": [
+            "timer"
+          ],
+          "size": 48,
+          "start": "0xffd80000"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "TMU1",
+          "regions": [],
+          "size": 44,
+          "start": "0xffdc0000"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "DMAC0 channel registers",
+          "regions": [],
+          "size": 112,
+          "start": "0xfc808020"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "DMAC0 request selectors",
+          "regions": [],
+          "size": 12,
+          "start": "0xfc809000"
+        },
+        {
+          "coverage": "unmapped",
+          "mapped_bytes": 0,
+          "name": "DMAC1 channel registers",
+          "regions": [],
+          "size": 112,
+          "start": "0xfcc08020"
+        }
+      ]
+    }
+  ],
+  "scope": "paused emulator map inspection; no guest or MMIO read/write",
+  "source": "Linux v6.12 arch/sh/kernel/cpu/sh4a/setup-sh7785.c",
+  "version": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)"
+}

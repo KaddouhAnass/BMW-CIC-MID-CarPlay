@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-31",
+  "iso": {
+    "name": "qnx-momentics-dev-suite-6.3.0-sp3-linux-host.iso",
+    "bytes": 508493824,
+    "sha256": "352133207c95d849695b1cb6c00d77a87858560d3a13d8723a4a3f204ba42488",
+    "visible_entries": 32
+  },
+  "installer_catalog": {
+    "name": "qnx_linux_setup.jar",
+    "bytes": 455388133,
+    "posix_cksum": 1443687459,
+    "embedded_checksum_matches": true,
+    "zip_entries": 18358
+  },
+  "core_upgrade": {
+    "name": "ntocore-6.3.2a-20062751738-linux.bin",
+    "bytes": 20550424
+  },
+  "scope": "read-only outer media and installer container filename catalog, not installed tree; no executable or installation run",
+  "bsp_state": "No separately named R2D or SDK7785 BSP identified by visible metadata; absence from installed SDK not proven.",
+  "public_sources": [
+    "https://qnx.com/download/group.html?programid=12157",
+    "https://www.qnx.com/download/group.html?programid=14763",
+    "https://community.qnx.com/sf/wiki/do/viewPage/projects.bsp/wiki/BSPAndDrivers",
+    "https://qnx.com/developers/docs/6.3.2/neutrino/building/building_nto.html",
+    "https://github.com/torvalds/linux/blob/v6.12/arch/sh/kernel/cpu/sh4a/setup-sh7785.c",
+    "https://github.com/qemu/qemu/blob/v10.0.0/hw/sh4/sh7750.c"
+  ]
+}

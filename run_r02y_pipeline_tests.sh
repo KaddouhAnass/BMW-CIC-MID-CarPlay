@@ -5,6 +5,12 @@ dep=$(realpath "${1:?Usage: run_r02y_pipeline_tests.sh /absolute/path/to/pinned/
 arch=${2:-host}
 input_mode=${3:-direct}
 case "$input_mode" in direct|stream|session|endurance|scheduled) ;; *) echo "Unknown input mode" >&2; exit 2;; esac
+candidate_flags=()
+case "${R02AY_CONST_TABLES:-0}" in
+    0) ;;
+    1) [[ "$input_mode" == scheduled ]] || { echo "R02AY candidate requires scheduled mode" >&2; exit 2; }; candidate_flags=(-DMID_FAST_CONST_TABLES);;
+    *) echo "Invalid R02AY_CONST_TABLES" >&2; exit 2;;
+esac
 cd "$(dirname "$0")"
 w=$(mktemp -d);trap 'rm -rf "$w"' EXIT
 export LC_ALL=C PYTHONDONTWRITEBYTECODE=1 ASAN_OPTIONS=detect_leaks=0
@@ -119,7 +125,7 @@ for variant in "${variants[@]}"; do
     done
     for f in "${sources[@]}" tests/sh4/decoder/arena.c "$io"; do
         name=$(basename "$f" .c)
-        "$cc" "${flags[@]}" -std=c99 -Wall -Wextra -Werror -DMID_BAND_FAST -DR02E_ARENA_SIZE=5242880 -I"$decoder" -c "$f" -o "$obj/$name.o"
+        "$cc" "${flags[@]}" -std=c99 -Wall -Wextra -Werror -DMID_BAND_FAST "${candidate_flags[@]}" -DR02E_ARENA_SIZE=5242880 -I"$decoder" -c "$f" -o "$obj/$name.o"
         [[ "$arch" != sh4 ]] || check_elf "$obj/$name.o"
         common+=("$obj/$name.o")
     done

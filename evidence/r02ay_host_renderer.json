@@ -1,0 +1,257 @@
+{
+  "actual_target_runtime_tested": false,
+  "arch": "host",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "cpu_model_emulation_not_cycle_accurate": false,
+  "emulation": null,
+  "oracle_digest": [
+    1644793705,
+    1723432319
+  ],
+  "results": [
+    {
+      "band_rows": 2,
+      "converter_object_bytes": 3168,
+      "converter_stack_bytes": 5264,
+      "cpu": "host",
+      "executable_file_bytes": 20928,
+      "frames_per_run": 48,
+      "median_host_child_cpu_ns": 171308000,
+      "median_wall_ns": 171597366,
+      "profile": "scalar",
+      "scratch_bytes": 3200,
+      "stack_qualifier": "static",
+      "trials": [
+        {
+          "host_child_cpu_ns": 172835000,
+          "wall_ns": 173116737
+        },
+        {
+          "host_child_cpu_ns": 171308000,
+          "wall_ns": 171597366
+        },
+        {
+          "host_child_cpu_ns": 167815000,
+          "wall_ns": 169742220
+        }
+      ]
+    },
+    {
+      "band_rows": 2,
+      "converter_object_bytes": 3168,
+      "converter_stack_bytes": 5264,
+      "cpu": "host",
+      "executable_file_bytes": 20928,
+      "frames_per_run": 48,
+      "median_host_child_cpu_ns": 170013000,
+      "median_wall_ns": 170304204,
+      "profile": "stack",
+      "scratch_bytes": 3200,
+      "stack_qualifier": "static",
+      "trials": [
+        {
+          "host_child_cpu_ns": 168764000,
+          "wall_ns": 169061195
+        },
+        {
+          "host_child_cpu_ns": 170840000,
+          "wall_ns": 171157157
+        },
+        {
+          "host_child_cpu_ns": 170013000,
+          "wall_ns": 170304204
+        }
+      ]
+    },
+    {
+      "band_rows": 2,
+      "converter_object_bytes": 12632,
+      "converter_stack_bytes": 224,
+      "cpu": "host",
+      "executable_file_bytes": 29472,
+      "frames_per_run": 48,
+      "median_host_child_cpu_ns": 165221000,
+      "median_wall_ns": 165510619,
+      "profile": "const",
+      "scratch_bytes": 3200,
+      "stack_qualifier": "static",
+      "trials": [
+        {
+          "host_child_cpu_ns": 165221000,
+          "wall_ns": 165510619
+        },
+        {
+          "host_child_cpu_ns": 164208000,
+          "wall_ns": 164492777
+        },
+        {
+          "host_child_cpu_ns": 188029000,
+          "wall_ns": 188306261
+        }
+      ]
+    },
+    {
+      "band_rows": 16,
+      "converter_object_bytes": 3168,
+      "converter_stack_bytes": 5264,
+      "cpu": "host",
+      "executable_file_bytes": 20928,
+      "frames_per_run": 48,
+      "median_host_child_cpu_ns": 166672000,
+      "median_wall_ns": 166951594,
+      "profile": "scalar",
+      "scratch_bytes": 25600,
+      "stack_qualifier": "static",
+      "trials": [
+        {
+          "host_child_cpu_ns": 166672000,
+          "wall_ns": 166951594
+        },
+        {
+          "host_child_cpu_ns": 166260000,
+          "wall_ns": 166622799
+        },
+        {
+          "host_child_cpu_ns": 171735000,
+          "wall_ns": 173108656
+        }
+      ]
+    },
+    {
+      "band_rows": 16,
+      "converter_object_bytes": 3168,
+      "converter_stack_bytes": 5264,
+      "cpu": "host",
+      "executable_file_bytes": 20928,
+      "frames_per_run": 48,
+      "median_host_child_cpu_ns": 170069000,
+      "median_wall_ns": 170311409,
+      "profile": "stack",
+      "scratch_bytes": 25600,
+      "stack_qualifier": "static",
+      "trials": [
+        {
+          "host_child_cpu_ns": 170069000,
+          "wall_ns": 170311409
+        },
+        {
+          "host_child_cpu_ns": 172619000,
+          "wall_ns": 172937543
+        },
+        {
+          "host_child_cpu_ns": 167293000,
+          "wall_ns": 167564077
+        }
+      ]
+    },
+    {
+      "band_rows": 16,
+      "converter_object_bytes": 12632,
+      "converter_stack_bytes": 224,
+      "cpu": "host",
+      "executable_file_bytes": 29472,
+      "frames_per_run": 48,
+      "median_host_child_cpu_ns": 162393000,
+      "median_wall_ns": 162703138,
+      "profile": "const",
+      "scratch_bytes": 25600,
+      "stack_qualifier": "static",
+      "trials": [
+        {
+          "host_child_cpu_ns": 161653000,
+          "wall_ns": 161919042
+        },
+        {
+          "host_child_cpu_ns": 165017000,
+          "wall_ns": 165317253
+        },
+        {
+          "host_child_cpu_ns": 162393000,
+          "wall_ns": 162703138
+        }
+      ]
+    },
+    {
+      "band_rows": 64,
+      "converter_object_bytes": 3168,
+      "converter_stack_bytes": 5264,
+      "cpu": "host",
+      "executable_file_bytes": 20928,
+      "frames_per_run": 48,
+      "median_host_child_cpu_ns": 174621000,
+      "median_wall_ns": 174890545,
+      "profile": "scalar",
+      "scratch_bytes": 102400,
+      "stack_qualifier": "static",
+      "trials": [
+        {
+          "host_child_cpu_ns": 174621000,
+          "wall_ns": 174890545
+        },
+        {
+          "host_child_cpu_ns": 172225000,
+          "wall_ns": 172515391
+        },
+        {
+          "host_child_cpu_ns": 178204000,
+          "wall_ns": 183792054
+        }
+      ]
+    },
+    {
+      "band_rows": 64,
+      "converter_object_bytes": 3168,
+      "converter_stack_bytes": 5264,
+      "cpu": "host",
+      "executable_file_bytes": 20928,
+      "frames_per_run": 48,
+      "median_host_child_cpu_ns": 174156000,
+      "median_wall_ns": 174489518,
+      "profile": "stack",
+      "scratch_bytes": 102400,
+      "stack_qualifier": "static",
+      "trials": [
+        {
+          "host_child_cpu_ns": 170513000,
+          "wall_ns": 170787202
+        },
+        {
+          "host_child_cpu_ns": 174156000,
+          "wall_ns": 174489518
+        },
+        {
+          "host_child_cpu_ns": 183050000,
+          "wall_ns": 183320097
+        }
+      ]
+    },
+    {
+      "band_rows": 64,
+      "converter_object_bytes": 12632,
+      "converter_stack_bytes": 224,
+      "cpu": "host",
+      "executable_file_bytes": 29472,
+      "frames_per_run": 48,
+      "median_host_child_cpu_ns": 163425000,
+      "median_wall_ns": 163701992,
+      "profile": "const",
+      "scratch_bytes": 102400,
+      "stack_qualifier": "static",
+      "trials": [
+        {
+          "host_child_cpu_ns": 163425000,
+          "wall_ns": 163701992
+        },
+        {
+          "host_child_cpu_ns": 162729000,
+          "wall_ns": 163153753
+        },
+        {
+          "host_child_cpu_ns": 168896000,
+          "wall_ns": 169163021
+        }
+      ]
+    }
+  ],
+  "scope": "synthetic renderer + RAM copy, subprocess timing; not actual FPS"
+}

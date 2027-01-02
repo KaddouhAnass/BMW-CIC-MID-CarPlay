@@ -60,7 +60,7 @@ def elf(path, executable=False):
         assert "INTERP" not in run(["readelf", "-l", path], capture_output=True, text=True).stdout
 
 
-def build(w, decoder, names, variant):
+def build(w, decoder, names, variant, *, build_label=None, decoder_flags=(), link_flags=()):
     sh4 = variant == "strict-sh4"
     cc = os.environ.get("SH4_CC" if sh4 else "CC", "sh4-linux-gnu-gcc" if sh4 else "cc")
     if sh4:
@@ -71,12 +71,12 @@ def build(w, decoder, names, variant):
         link = ["-fsanitize=address,undefined", "-no-pie"]
     else:
         flags, link = ["-O2"], []
-    d = w / variant
+    d = w / (build_label or variant)
     d.mkdir()
     common = []
     for i, name in enumerate(names, 1):
         obj = d / (name + ".o")
-        run([cc, *flags, "-std=c99", "-I", decoder, "-include", ROOT/"tests/r02az_alloc.h",
+        run([cc, *flags, *decoder_flags, "-std=c99", "-I", decoder, "-include", ROOT/"tests/r02az_alloc.h",
              f"-DR02AZ_SITE={i}", "-c", decoder/name, "-o", obj])
         if sh4:
             elf(obj)
@@ -97,7 +97,7 @@ def build(w, decoder, names, variant):
             run([cc, "-m4", "-ml", "-Wa,--isa=sh4", "-fno-pie", "-c", src, "-o", obj])
             elf(obj)
             common.append(obj)
-    return cc, flags, link, common, d
+    return cc, flags, [*link, *link_flags], common, d
 
 
 def check(capture, yuv, names, meta, ptr, decoder):

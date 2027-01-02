@@ -1,0 +1,29 @@
+name: R02AX static provider contract
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-provider-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test synthetic records and prior evidence fingerprint (no private files)
+        run: |
+          python3 -m unittest discover -s tests -p 'test_audit*.py' -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          e = json.loads(Path("evidence/r02ax_provider_audit.json").read_text())
+          assert e["prior_requirement_occurrences"] == 64
+          assert len(e["named_exports"]) == 8
+          assert sum(e["self_relocations"]["by_type"].values()) == 1592
+          assert e["self_relocations"]["unique_aligned_writable_destinations"] == 1592
+          assert e["native_executable_bytes_rechecked"] is False
+          assert e["runtime_bindings_verified"] is False
+          assert e["actual_target_runtime_tested"] is False
+          PY

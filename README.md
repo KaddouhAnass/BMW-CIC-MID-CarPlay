@@ -350,7 +350,9 @@ R02AZ independently replays decoder allocation traces and compares every generat
 
 R02BA compares decoder-only compiler candidates with exact-byte and trace parity, plus informational code-size and CPU measurements. No default or native build change. See [R02BA](docs/R02BA_PROGRESS.md).
 
-R02BB tests plain C99 bit-reader inlining without modern LTO, independently checks boundary behavior, and includes an unexecuted private compile-only QNX SDK recipe. Defaults remain unchanged. See [R02BB](docs/R02BB_PROGRESS.md).
+R02BB tests plain C99 bit-reader inlining without modern LTO, independently checks boundary behavior, and includes the original private compile-only QNX SDK recipe. Defaults remain unchanged. See [R02BB](docs/R02BB_PROGRESS.md).
+
+R02BC restores the licensed original QNX SDK and compiles four baseline and four R02BB candidate objects with GCC 3.3.5. All eight are ELF32 LE EM_SH ET_REL (actual flags 0x3, not strict SH4 links), with matching symbol sets; the three affected decoder objects grow 42.65%. Keep the candidate opt-in; no native link, execution or timing. See [R02BC](docs/R02BC_PROGRESS.md).
 
 ## 6. Next development gates
 

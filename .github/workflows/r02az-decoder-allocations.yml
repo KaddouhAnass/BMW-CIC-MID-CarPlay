@@ -1,0 +1,39 @@
+name: R02AZ decoder allocation trace
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 20
+    steps:
+      - name: Install test dependencies
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git gcc libc6-dev gcc-sh4-linux-gnu libc6-dev-sh4-cross qemu-user ffmpeg python3 binutils
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch public pinned decoder
+        run: |
+          git clone --no-checkout https://github.com/oneam/h264bsd.git /tmp/h264bsd
+          git -C /tmp/h264bsd checkout --detach 42bcb5d753ad86d84903354bf3c68423c28adb7b
+      - name: Host optimized and sanitized
+        run: python3 tools/benchmark_r02az.py /tmp/h264bsd host /tmp/r02az-host.json
+      - name: Strict SH4 on both CPU models
+        run: python3 tools/benchmark_r02az.py /tmp/h264bsd sh4 /tmp/r02az-sh4.json
+      - name: Verify cross-architecture output parity
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          a,b=[json.loads(Path('/tmp/r02az-'+p+'.json').read_text()) for p in ('host','sh4')]
+          assert not a['actual_target_runtime_tested'] and not b['actual_target_runtime_tested']
+          assert len(a['results'])==len(b['results'])==6
+          for x,y in zip(a['results'],b['results']):
+              assert x['pointer_size']==8 and y['pointer_size']==4
+              for key in ('fixture','sps_max_num_ref_frames','fixture_sha256','wire_sha256','yuv_sha256','capture_sha256','frames_exact','dpb_picture_allocations'):
+                  assert x[key]==y[key], key
+          print('PASS R02AZ cross-architecture: six streams; 1440 exact frames total')
+          PY

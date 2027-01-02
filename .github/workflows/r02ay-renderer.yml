@@ -1,0 +1,45 @@
+name: R02AY renderer and memory candidate
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  renderer-candidate:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 20
+    steps:
+      - name: Install test dependencies
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git gcc libc6-dev gcc-sh4-linux-gnu libc6-dev-sh4-cross qemu-user ffmpeg python3 binutils
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exhaustive and band tests with candidate
+        shell: bash
+        run: |
+          set -e
+          for t in test_mid_frame_fast test_mid_bands; do
+            gcc -std=c99 -O1 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie -DMID_FAST_CONST_TABLES -DMID_BAND_FAST src/mid_frame.c src/mid_frame_fast.c src/mid_validate.c src/mid_bands.c tests/$t.c -o /tmp/$t
+            ASAN_OPTIONS=detect_leaks=0 /tmp/$t
+          done
+      - name: Benchmark host and strict SH4 and verify parity
+        run: |
+          python3 tools/benchmark_r02ay.py host /tmp/ay-host.json
+          python3 tools/benchmark_r02ay.py sh4 /tmp/ay-sh4.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          a,b=[json.loads(Path('/tmp/ay-'+p+'.json').read_text()) for p in ('host','sh4')]
+          assert a['oracle_digest']==b['oracle_digest']==[1644793705,1723432319]
+          assert len(a['results'])==9 and len(b['results'])==18
+          assert not a['actual_target_runtime_tested'] and not b['actual_target_runtime_tested']
+          PY
+      - name: Fetch public pinned decoder
+        run: |
+          git clone --no-checkout https://github.com/oneam/h264bsd.git /tmp/h264bsd
+          git -C /tmp/h264bsd checkout --detach 42bcb5d753ad86d84903354bf3c68423c28adb7b
+      - name: Candidate scheduled fixture on optimized and sanitized host
+        run: R02AY_CONST_TABLES=1 bash run_r02y_pipeline_tests.sh /tmp/h264bsd host scheduled
+      - name: Candidate scheduled fixture on both strict SH4 CPU models
+        run: R02AY_CONST_TABLES=1 bash run_r02y_pipeline_tests.sh /tmp/h264bsd sh4 scheduled

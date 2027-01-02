@@ -1,0 +1,90 @@
+{
+  "actual_target_runtime_tested": false,
+  "dynamic_symbol_count": 1736,
+  "loader_entry_in_file_backed_rx": true,
+  "named_exports": [
+    {
+      "kind": "function",
+      "location": "file_backed_rx",
+      "name": "__get_errno_ptr",
+      "size_bytes": 44,
+      "strong_unique_default": true
+    },
+    {
+      "kind": "function",
+      "location": "file_backed_rx",
+      "name": "_init_libc",
+      "size_bytes": 376,
+      "strong_unique_default": true
+    },
+    {
+      "kind": "function",
+      "location": "file_backed_rx",
+      "name": "atexit",
+      "size_bytes": 92,
+      "strong_unique_default": true
+    },
+    {
+      "kind": "object",
+      "location": "memory_only_or_partial_zero_fill",
+      "name": "errno",
+      "size_bytes": 4,
+      "strong_unique_default": true
+    },
+    {
+      "kind": "function",
+      "location": "file_backed_rx",
+      "name": "exit",
+      "size_bytes": 44,
+      "strong_unique_default": true
+    },
+    {
+      "kind": "function",
+      "location": "file_backed_rx",
+      "name": "memcpy",
+      "size_bytes": 964,
+      "strong_unique_default": true
+    },
+    {
+      "kind": "function",
+      "location": "file_backed_rx",
+      "name": "memset",
+      "size_bytes": 86,
+      "strong_unique_default": true
+    },
+    {
+      "kind": "function",
+      "location": "file_backed_rx",
+      "name": "write",
+      "size_bytes": 88,
+      "strong_unique_default": true
+    }
+  ],
+  "named_undefined_symbols": 0,
+  "native_executable_bytes_rechecked": false,
+  "needed_libraries": [],
+  "observed_reference_static_contract_pass": true,
+  "prior_evidence_sha256": "5c13e6e3b24b5b0ec8cba3226510b2be31b749bc093abc7040caa4a7b73e3d75",
+  "prior_requirement_occurrences": 64,
+  "provider_sha256": "3efad924ac6b537a17eb3437aac494a3275bdd05c226e8a12ee7538aa573170e",
+  "revision": "R02AX",
+  "runtime_bindings_verified": false,
+  "self_relocations": {
+    "by_type": {
+      "1": 59,
+      "163": 154,
+      "164": 727,
+      "165": 652
+    },
+    "candidate_reference_locations": {
+      "absolute_end_marker": 1,
+      "file_backed": 108,
+      "file_backed_rx": 789,
+      "memory_only_or_partial_zero_fill": 42,
+      "relative_mapping": 652
+    },
+    "nonzero_addends": 668,
+    "total": 1592,
+    "unique_aligned_writable_destinations": 1592
+  }
+}

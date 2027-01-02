@@ -354,6 +354,8 @@ R02BB tests plain C99 bit-reader inlining without modern LTO, independently chec
 
 R02BC restores the licensed original QNX SDK and compiles four baseline and four R02BB candidate objects with GCC 3.3.5. All eight are ELF32 LE EM_SH ET_REL (actual flags 0x3, not strict SH4 links), with matching symbol sets; the three affected decoder objects grow 42.65%. Keep the candidate opt-in; no native link, execution or timing. See [R02BC](docs/R02BC_PROGRESS.md).
 
+R02BD isolates the R02BB show/flush mappings under the restored original GCC and adds a four-way public regression benchmark. Sixteen compile-only QNX objects pass; the flush-only subset is 21.65% smaller than full inline, yet +11.76% over baseline. No link/runtime or default change. See [R02BD](docs/R02BD_PROGRESS.md).
+
 ## 6. Next development gates
 
 1. Obtain the owner's read-only identification (exact displayed head

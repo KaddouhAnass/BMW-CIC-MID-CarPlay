@@ -1,0 +1,186 @@
+{
+  "revision": "R02BC",
+  "date": "2027-01-02",
+  "repo_base": "e5476c26536b92007309049d3592415edd4f8c61",
+  "upstream_commit": "42bcb5d753ad86d84903354bf3c68423c28adb7b",
+  "scope": "private authorized compile-only; no link, target execution, vehicle connection, or timing",
+  "environment": {
+    "host": "Debian 3.1 i386 offline QEMU",
+    "sdk": "QNX Momentics 6.3.0 SP3 + Neutrino Core OS 6.3.2A",
+    "compiler": "GCC: (GNU) 3.3.5 (qnx-nto)",
+    "driver": "qcc -V3.3.5,gcc_ntoshle -Wc,-std=gnu99,-m4 -O2",
+    "baseline": "same prepared source, macro absent",
+    "candidate": "-DR02BB_INLINE_BITS",
+    "iso_sha256": "352133207c95d849695b1cb6c00d77a87858560d3a13d8723a4a3f204ba42488",
+    "debian_base_sha256": "b3ffb93b86251cfb326401e16dd4ba29170e214562170aefa71fe0528bd909ea"
+  },
+  "verification": {
+    "upstream_pinned_blobs": 55,
+    "stage_md5_passed": 59,
+    "stage_md5_manifest_sha256": "8b1e99d72cbf632c9591495e94976507a12b3016c24f817e2e7d99cf8918d804",
+    "transfer_md5_passed": 8,
+    "compiler_comment_matches": 8,
+    "elf32_little_endian_em_sh_et_rel": 8,
+    "actual_eflags": "0x3 (SH3) for all objects, not 0x9 SH4 links",
+    "identical_defined_global_symbol_sets": 4,
+    "identical_undefined_global_symbol_sets": 4,
+    "stream_object_byte_identical": true
+  },
+  "objects": {
+    "baseline": {
+      "h264bsd_stream.o": {
+        "sha256": "8d573b7dce9887e97d8f2b0fea6db3eb8fdd8c10f522a8dbe07aa88a90050ad3",
+        "file_bytes": 1160,
+        "text_bytes": 352,
+        "eflags": "0x3",
+        "undefined_symbols": [],
+        "defined_global_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdGetBits",
+          "h264bsdIsByteAligned",
+          "h264bsdShowBits32"
+        ],
+        "local_function_symbols": []
+      },
+      "h264bsd_cavlc.o": {
+        "sha256": "3cdfca50dd0c07ef9d160ca786a2cb746b5f3a402385104090a0c92fa6e08d41",
+        "file_bytes": 7556,
+        "text_bytes": 3200,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "h264bsdDecodeResidualBlockCavlc"
+        ],
+        "local_function_symbols": [
+          "DecodeCoeffToken",
+          "DecodeLevelPrefix",
+          "DecodeRunBefore",
+          "DecodeTotalZeros"
+        ]
+      },
+      "h264bsd_vlc.o": {
+        "sha256": "6877845fec1fca293089ced0a457ab029522fb6a9b2d281809908f606de6cb04",
+        "file_bytes": 2132,
+        "text_bytes": 800,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdCountLeadingZeros",
+          "h264bsdFlushBits",
+          "h264bsdGetBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "h264bsdDecodeExpGolombMapped",
+          "h264bsdDecodeExpGolombSigned",
+          "h264bsdDecodeExpGolombTruncated",
+          "h264bsdDecodeExpGolombUnsigned"
+        ],
+        "local_function_symbols": []
+      },
+      "bitstream_boundary.o": {
+        "sha256": "23d62a7321badadf8febb9054a75cc2cf4e4f1d14008ba196b4ab7e3707ee6d4",
+        "file_bytes": 1868,
+        "text_bytes": 864,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "smoke_main"
+        ],
+        "local_function_symbols": [
+          "check_buffer",
+          "oracle_show",
+          "same"
+        ]
+      }
+    },
+    "candidate": {
+      "h264bsd_stream.o": {
+        "sha256": "8d573b7dce9887e97d8f2b0fea6db3eb8fdd8c10f522a8dbe07aa88a90050ad3",
+        "file_bytes": 1160,
+        "text_bytes": 352,
+        "eflags": "0x3",
+        "undefined_symbols": [],
+        "defined_global_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdGetBits",
+          "h264bsdIsByteAligned",
+          "h264bsdShowBits32"
+        ],
+        "local_function_symbols": []
+      },
+      "h264bsd_cavlc.o": {
+        "sha256": "1e8e23c01dbb88f480bdec5c7b298a7281992264e48612c05f1f5513c35ec665",
+        "file_bytes": 8848,
+        "text_bytes": 4480,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "h264bsdDecodeResidualBlockCavlc"
+        ],
+        "local_function_symbols": [
+          "DecodeCoeffToken",
+          "DecodeLevelPrefix",
+          "DecodeRunBefore",
+          "DecodeTotalZeros"
+        ]
+      },
+      "h264bsd_vlc.o": {
+        "sha256": "dce73be6de0f90b650991125ed35501bf4f485866bb18bd0554c79f17020f5c3",
+        "file_bytes": 2708,
+        "text_bytes": 1376,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdCountLeadingZeros",
+          "h264bsdFlushBits",
+          "h264bsdGetBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "h264bsdDecodeExpGolombMapped",
+          "h264bsdDecodeExpGolombSigned",
+          "h264bsdDecodeExpGolombTruncated",
+          "h264bsdDecodeExpGolombUnsigned"
+        ],
+        "local_function_symbols": []
+      },
+      "bitstream_boundary.o": {
+        "sha256": "c298521155052520d458dd778be2ec70f4544114b12efb9930adee64d8d4db9b",
+        "file_bytes": 2224,
+        "text_bytes": 1184,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "smoke_main"
+        ],
+        "local_function_symbols": [
+          "check_buffer",
+          "oracle_show",
+          "same"
+        ]
+      }
+    }
+  },
+  "decoder_object_text": {
+    "baseline_bytes": 4352,
+    "candidate_bytes": 6208,
+    "increase_bytes": 1856,
+    "increase_pct": 42.64705882352941
+  },
+  "boundary_test_text": {
+    "baseline_bytes": 864,
+    "candidate_bytes": 1184
+  },
+  "decision": "Keep original default; no target speed claim. Candidate passes compiler acceptance only. Full native link and target runtime remain unverified."
+}

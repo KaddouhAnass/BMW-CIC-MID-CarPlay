@@ -1,0 +1,49 @@
+name: R02BD separate bitstream fast paths
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  separate-bitstream-fast-paths:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 20
+    steps:
+      - name: Install test dependencies
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git gcc libc6-dev gcc-sh4-linux-gnu libc6-dev-sh4-cross qemu-user ffmpeg python3 binutils
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch public pinned decoder
+        run: |
+          git clone --no-checkout https://github.com/oneam/h264bsd.git /tmp/h264bsd
+          git -C /tmp/h264bsd checkout --detach 42bcb5d753ad86d84903354bf3c68423c28adb7b
+      - name: Validate private native compile recipe syntax only
+        run: sh -n tools/check_r02bd_qnx.sh
+      - name: Host optimized and sanitized ablation tests
+        run: python3 tools/benchmark_r02bd.py /tmp/h264bsd host /tmp/r02bd-host.json
+      - name: Strict SH4 ablation tests on both CPU models
+        run: python3 tools/benchmark_r02bd.py /tmp/h264bsd sh4 /tmp/r02bd-sh4.json
+      - name: Verify cross-architecture output parity and summarize
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          modes = {'baseline','inline','show-only','flush-only'}
+          host,sh4=[json.loads(Path('/tmp/r02bd-'+p+'.json').read_text()) for p in ('host','sh4')]
+          def outputs(report):
+              assert not report['actual_target_runtime_tested'] and not report['native_qnx_runtime_tested']
+              assert len(report['results'])==48 and sum(r['frames_exact'] for r in report['results'])==2880
+              assert {r['mode'] for r in report['results']}==modes
+              assert len(report['boundaries'])==8
+              assert all(r['states']==65136 and r['advances']==2670576 for r in report['boundaries'])
+              return {(r['fixture'],r['refs'],r['mode'],r['encoded_sha256'],r['capture_sha256']) for r in report['results']}
+          assert len(outputs(host))==24 and outputs(host)==outputs(sh4)
+          for report in (host,sh4):
+              sections={m:{'subset_text': sorted({r['decoder_subset_text'] for r in report['results'] if r['mode']==m and r['config']!='sanitized'}),
+                           'linked_text':sorted({r['sections']['.text'] for r in report['results'] if r['mode']==m and r['config']!='sanitized'})} for m in sorted(modes)}
+              timings=[{k:r[k] for k in ('mode','model','fixture','median_wall_ms','median_child_cpu_ms')} for r in report['timings']]
+              print('R02BD_SUMMARY '+json.dumps({'arch':report['arch'],'sections':sections,'timings':timings},sort_keys=True))
+          print('PASS R02BD cross-architecture: 5760 exact frames, 42729216 cursor advances, 24 fixture/mode pairs')
+          PY

@@ -1,0 +1,345 @@
+{
+  "revision": "R02BD",
+  "date": "2027-01-02",
+  "repo_base": "532c4a731ec7bf971555e6f9adc1df6986e2cb6d",
+  "previous_evidence": "evidence/r02bc_qnx_compile.json",
+  "upstream_commit": "42bcb5d753ad86d84903354bf3c68423c28adb7b",
+  "scope": "authorized offline QNX compile-only; no linking, runtime or vehicle",
+  "environment": {
+    "sdk": "QNX Momentics 6.3.0 SP3 + Neutrino Core OS 6.3.2A",
+    "host": "restored Debian 3.1 i386 offline QEMU environment",
+    "compiler": "GCC: (GNU) 3.3.5 (qnx-nto)",
+    "driver": "qcc -V3.3.5,gcc_ntoshle -Wc,-std=gnu99,-m4 -O2",
+    "modes": {
+      "baseline": "same prepared tree, macro absent",
+      "inline": "-DR02BB_INLINE_BITS, both mapping macros",
+      "show-only": "-DR02BB_INLINE_BITS, flush mapping removed",
+      "flush-only": "-DR02BB_INLINE_BITS, show mapping removed"
+    }
+  },
+  "verification": {
+    "pinned_upstream_blobs_per_mode": 55,
+    "staged_md5_passed": 230,
+    "stage_md5_manifest_sha256": "cdd4be723cc4dfd4609ae6237afd9d9eae606789af380b10b825ae4156ea9a1c",
+    "transfer_md5_passed": 16,
+    "compiler_comment_matches": 16,
+    "elf32_little_endian_em_sh_et_rel": 16,
+    "actual_eflags": "0x3 (SH3) for all; no strict SH4 link",
+    "same_global_defined_and_undefined_sets": 16,
+    "prior_r02bc_hashes_matching": 8,
+    "stream_sha256_identical_all_modes": true
+  },
+  "objects": {
+    "baseline": {
+      "h264bsd_stream.o": {
+        "sha256": "8d573b7dce9887e97d8f2b0fea6db3eb8fdd8c10f522a8dbe07aa88a90050ad3",
+        "file_bytes": 1160,
+        "text_bytes": 352,
+        "eflags": "0x3",
+        "undefined_symbols": [],
+        "defined_global_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdGetBits",
+          "h264bsdIsByteAligned",
+          "h264bsdShowBits32"
+        ],
+        "local_function_symbols": []
+      },
+      "h264bsd_cavlc.o": {
+        "sha256": "3cdfca50dd0c07ef9d160ca786a2cb746b5f3a402385104090a0c92fa6e08d41",
+        "file_bytes": 7556,
+        "text_bytes": 3200,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "h264bsdDecodeResidualBlockCavlc"
+        ],
+        "local_function_symbols": [
+          "DecodeCoeffToken",
+          "DecodeLevelPrefix",
+          "DecodeRunBefore",
+          "DecodeTotalZeros"
+        ]
+      },
+      "h264bsd_vlc.o": {
+        "sha256": "6877845fec1fca293089ced0a457ab029522fb6a9b2d281809908f606de6cb04",
+        "file_bytes": 2132,
+        "text_bytes": 800,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdCountLeadingZeros",
+          "h264bsdFlushBits",
+          "h264bsdGetBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "h264bsdDecodeExpGolombMapped",
+          "h264bsdDecodeExpGolombSigned",
+          "h264bsdDecodeExpGolombTruncated",
+          "h264bsdDecodeExpGolombUnsigned"
+        ],
+        "local_function_symbols": []
+      },
+      "bitstream_boundary.o": {
+        "sha256": "23d62a7321badadf8febb9054a75cc2cf4e4f1d14008ba196b4ab7e3707ee6d4",
+        "file_bytes": 1868,
+        "text_bytes": 864,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "smoke_main"
+        ],
+        "local_function_symbols": [
+          "check_buffer",
+          "oracle_show",
+          "same"
+        ]
+      }
+    },
+    "inline": {
+      "h264bsd_stream.o": {
+        "sha256": "8d573b7dce9887e97d8f2b0fea6db3eb8fdd8c10f522a8dbe07aa88a90050ad3",
+        "file_bytes": 1160,
+        "text_bytes": 352,
+        "eflags": "0x3",
+        "undefined_symbols": [],
+        "defined_global_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdGetBits",
+          "h264bsdIsByteAligned",
+          "h264bsdShowBits32"
+        ],
+        "local_function_symbols": []
+      },
+      "h264bsd_cavlc.o": {
+        "sha256": "1e8e23c01dbb88f480bdec5c7b298a7281992264e48612c05f1f5513c35ec665",
+        "file_bytes": 8848,
+        "text_bytes": 4480,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "h264bsdDecodeResidualBlockCavlc"
+        ],
+        "local_function_symbols": [
+          "DecodeCoeffToken",
+          "DecodeLevelPrefix",
+          "DecodeRunBefore",
+          "DecodeTotalZeros"
+        ]
+      },
+      "h264bsd_vlc.o": {
+        "sha256": "dce73be6de0f90b650991125ed35501bf4f485866bb18bd0554c79f17020f5c3",
+        "file_bytes": 2708,
+        "text_bytes": 1376,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdCountLeadingZeros",
+          "h264bsdFlushBits",
+          "h264bsdGetBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "h264bsdDecodeExpGolombMapped",
+          "h264bsdDecodeExpGolombSigned",
+          "h264bsdDecodeExpGolombTruncated",
+          "h264bsdDecodeExpGolombUnsigned"
+        ],
+        "local_function_symbols": []
+      },
+      "bitstream_boundary.o": {
+        "sha256": "c298521155052520d458dd778be2ec70f4544114b12efb9930adee64d8d4db9b",
+        "file_bytes": 2224,
+        "text_bytes": 1184,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "smoke_main"
+        ],
+        "local_function_symbols": [
+          "check_buffer",
+          "oracle_show",
+          "same"
+        ]
+      }
+    },
+    "show-only": {
+      "h264bsd_stream.o": {
+        "sha256": "8d573b7dce9887e97d8f2b0fea6db3eb8fdd8c10f522a8dbe07aa88a90050ad3",
+        "file_bytes": 1160,
+        "text_bytes": 352,
+        "eflags": "0x3",
+        "undefined_symbols": [],
+        "defined_global_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdGetBits",
+          "h264bsdIsByteAligned",
+          "h264bsdShowBits32"
+        ],
+        "local_function_symbols": []
+      },
+      "h264bsd_cavlc.o": {
+        "sha256": "e9a6db900d7b12aca6d18ebfbf4c9bfbd078e5b00456f12f64e1da0dc838e574",
+        "file_bytes": 8476,
+        "text_bytes": 4096,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "h264bsdDecodeResidualBlockCavlc"
+        ],
+        "local_function_symbols": [
+          "DecodeCoeffToken",
+          "DecodeLevelPrefix",
+          "DecodeRunBefore",
+          "DecodeTotalZeros"
+        ]
+      },
+      "h264bsd_vlc.o": {
+        "sha256": "ab58b6d17a59b33a75dd949c63ec2b41a007a770f8dc9001a78d1d1445c01be0",
+        "file_bytes": 2388,
+        "text_bytes": 1056,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdCountLeadingZeros",
+          "h264bsdFlushBits",
+          "h264bsdGetBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "h264bsdDecodeExpGolombMapped",
+          "h264bsdDecodeExpGolombSigned",
+          "h264bsdDecodeExpGolombTruncated",
+          "h264bsdDecodeExpGolombUnsigned"
+        ],
+        "local_function_symbols": []
+      },
+      "bitstream_boundary.o": {
+        "sha256": "545a54156742933d808338672fd417e50435ce598da48865ec7fc55f5a0035e9",
+        "file_bytes": 2180,
+        "text_bytes": 1152,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "smoke_main"
+        ],
+        "local_function_symbols": [
+          "check_buffer",
+          "oracle_show",
+          "same"
+        ]
+      }
+    },
+    "flush-only": {
+      "h264bsd_stream.o": {
+        "sha256": "8d573b7dce9887e97d8f2b0fea6db3eb8fdd8c10f522a8dbe07aa88a90050ad3",
+        "file_bytes": 1160,
+        "text_bytes": 352,
+        "eflags": "0x3",
+        "undefined_symbols": [],
+        "defined_global_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdGetBits",
+          "h264bsdIsByteAligned",
+          "h264bsdShowBits32"
+        ],
+        "local_function_symbols": []
+      },
+      "h264bsd_cavlc.o": {
+        "sha256": "699654f99df871c73d03fa23ce91a77b5668cfafe4bcfc4b9adc2c5c69465d16",
+        "file_bytes": 7760,
+        "text_bytes": 3392,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "h264bsdDecodeResidualBlockCavlc"
+        ],
+        "local_function_symbols": [
+          "DecodeCoeffToken",
+          "DecodeLevelPrefix",
+          "DecodeRunBefore",
+          "DecodeTotalZeros"
+        ]
+      },
+      "h264bsd_vlc.o": {
+        "sha256": "f7cecad653782e2fe19edb035e58c526e5beda750ebf8d6f0f66c6285a1f29be",
+        "file_bytes": 2452,
+        "text_bytes": 1120,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdCountLeadingZeros",
+          "h264bsdFlushBits",
+          "h264bsdGetBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "h264bsdDecodeExpGolombMapped",
+          "h264bsdDecodeExpGolombSigned",
+          "h264bsdDecodeExpGolombTruncated",
+          "h264bsdDecodeExpGolombUnsigned"
+        ],
+        "local_function_symbols": []
+      },
+      "bitstream_boundary.o": {
+        "sha256": "246a99affabce0557cd8ca02c554809d9f22cc150e21b341130bf0592641704d",
+        "file_bytes": 1912,
+        "text_bytes": 896,
+        "eflags": "0x3",
+        "undefined_symbols": [
+          "h264bsdFlushBits",
+          "h264bsdShowBits32"
+        ],
+        "defined_global_symbols": [
+          "smoke_main"
+        ],
+        "local_function_symbols": [
+          "check_buffer",
+          "oracle_show",
+          "same"
+        ]
+      }
+    }
+  },
+  "decoder_subset_text": {
+    "baseline": {
+      "bytes": 4352,
+      "delta_from_baseline": 0,
+      "pct_from_baseline": 0
+    },
+    "inline": {
+      "bytes": 6208,
+      "delta_from_baseline": 1856,
+      "pct_from_baseline": 42.64705882352941
+    },
+    "show-only": {
+      "bytes": 5504,
+      "delta_from_baseline": 1152,
+      "pct_from_baseline": 26.470588235294112
+    },
+    "flush-only": {
+      "bytes": 4864,
+      "delta_from_baseline": 512,
+      "pct_from_baseline": 11.764705882352944
+    }
+  },
+  "decision": "Flush-only is the smallest nonbaseline QNX candidate tested; retain the baseline default pending actual native and target evidence."
+}

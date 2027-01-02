@@ -1,0 +1,888 @@
+{
+  "actual_target_runtime_tested": false,
+  "architecture": "host",
+  "arena_capacity": 5242880,
+  "persistent_model_bytes": 2361056,
+  "results": [
+    {
+      "allocations": 28,
+      "capacity": 65536,
+      "capture_sha256": "ca92ed3a7c3e883384a7d4ce8ecb7386c9d89b264e5f27f6ad55f42c22b548a2",
+      "dpb_picture_allocations": [
+        2,
+        2
+      ],
+      "events": 58,
+      "final_live": 0,
+      "fixture": "motion",
+      "fixture_bytes": 173392,
+      "fixture_sha256": "f937dd5508b04aa604ce41408b1332f0db9882275b4bef177137ff7e9859c607",
+      "frames_exact": 60,
+      "headroom": 1335440,
+      "max_payload": 12490,
+      "payload_bytes": 173262,
+      "peak_groups": [
+        {
+          "bytes": 2112,
+          "count": 1,
+          "file": "h264bsd_decoder.c",
+          "line": 105,
+          "size": 2112
+        },
+        {
+          "bytes": 816,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1014,
+          "size": 816
+        },
+        {
+          "bytes": 1152094,
+          "count": 2,
+          "file": "h264bsd_dpb.c",
+          "line": 1026,
+          "size": 576047
+        },
+        {
+          "bytes": 136,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1033,
+          "size": 136
+        },
+        {
+          "bytes": 48,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1034,
+          "size": 48
+        },
+        {
+          "bytes": 952,
+          "count": 1,
+          "file": "h264bsd_seq_param_set.c",
+          "line": 325,
+          "size": 952
+        },
+        {
+          "bytes": 104,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 145,
+          "size": 104
+        },
+        {
+          "bytes": 96,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 229,
+          "size": 96
+        },
+        {
+          "bytes": 384000,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 347,
+          "size": 384000
+        },
+        {
+          "bytes": 6000,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 348,
+          "size": 6000
+        },
+        {
+          "bytes": 25600,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 25600
+        },
+        {
+          "bytes": 65568,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 65568
+        },
+        {
+          "bytes": 65632,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 65632
+        },
+        {
+          "bytes": 576032,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 576032
+        },
+        {
+          "bytes": 798752,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 798752
+        },
+        {
+          "bytes": 829472,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 829472
+        }
+      ],
+      "peak_live": 3907414,
+      "pointer_size": 8,
+      "records": 33,
+      "reserved": 3907440,
+      "session_end_reserved": [
+        3907440,
+        3907440
+      ],
+      "sessions": 2,
+      "sps_max_num_ref_frames": 1,
+      "trace_sha256": "33cba01989e584a07c380c2e79c850bce51b17233494d25806c50bc0de2eb105",
+      "wire_bytes": 173394,
+      "wire_sha256": "73c3d4b137142f6b5d062e6fe47dd38cda32c29dfa08d496b8143d5796822ba5",
+      "yuv_sha256": "65c6506188394688e440e5a4fb250362d917da34d9750e382844a8463fd5a197"
+    },
+    {
+      "allocations": 30,
+      "capacity": 65536,
+      "capture_sha256": "bc51a223d1b503c30b9fe3983abac380bfd53f06324de5313c661798909d7d31",
+      "dpb_picture_allocations": [
+        3,
+        3
+      ],
+      "events": 62,
+      "final_live": 0,
+      "fixture": "motion",
+      "fixture_bytes": 165378,
+      "fixture_sha256": "fcf160eac02a8c26caefef2619684c6f3eef6d6386efd8ea98693cf6ef59e426",
+      "frames_exact": 60,
+      "headroom": 759360,
+      "max_payload": 12490,
+      "payload_bytes": 165248,
+      "peak_groups": [
+        {
+          "bytes": 2112,
+          "count": 1,
+          "file": "h264bsd_decoder.c",
+          "line": 105,
+          "size": 2112
+        },
+        {
+          "bytes": 816,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1014,
+          "size": 816
+        },
+        {
+          "bytes": 1728141,
+          "count": 3,
+          "file": "h264bsd_dpb.c",
+          "line": 1026,
+          "size": 576047
+        },
+        {
+          "bytes": 136,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1033,
+          "size": 136
+        },
+        {
+          "bytes": 72,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1034,
+          "size": 72
+        },
+        {
+          "bytes": 952,
+          "count": 1,
+          "file": "h264bsd_seq_param_set.c",
+          "line": 325,
+          "size": 952
+        },
+        {
+          "bytes": 104,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 145,
+          "size": 104
+        },
+        {
+          "bytes": 96,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 229,
+          "size": 96
+        },
+        {
+          "bytes": 384000,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 347,
+          "size": 384000
+        },
+        {
+          "bytes": 6000,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 348,
+          "size": 6000
+        },
+        {
+          "bytes": 25600,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 25600
+        },
+        {
+          "bytes": 65568,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 65568
+        },
+        {
+          "bytes": 65632,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 65632
+        },
+        {
+          "bytes": 576032,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 576032
+        },
+        {
+          "bytes": 798752,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 798752
+        },
+        {
+          "bytes": 829472,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 829472
+        }
+      ],
+      "peak_live": 4483485,
+      "pointer_size": 8,
+      "records": 33,
+      "reserved": 4483520,
+      "session_end_reserved": [
+        4483520,
+        4483520
+      ],
+      "sessions": 2,
+      "sps_max_num_ref_frames": 2,
+      "trace_sha256": "bc96e3084bbdc190d396978f2318ee34d833ec324be846666b500eb46563bcf8",
+      "wire_bytes": 165380,
+      "wire_sha256": "2d0befd5c2743f1ed894d123937fb74dde7d28e35236bc843b407774ec7224b8",
+      "yuv_sha256": "f467d0fa0ca5b817bee3f364a5abaa26c2949feeb6677572b1b339340c5b0fe3"
+    },
+    {
+      "allocations": 32,
+      "capacity": 65536,
+      "capture_sha256": "86b123599213a54567ff74f024d1d640f02617663a4aaaf7eb7b7e94522f8af0",
+      "dpb_picture_allocations": [
+        4,
+        4
+      ],
+      "events": 66,
+      "final_live": 0,
+      "fixture": "motion",
+      "fixture_bytes": 160834,
+      "fixture_sha256": "beefa0848e3f50f690fa459278c9981ef42ddae79cf7eee4c8d22dea4c135e8c",
+      "frames_exact": 60,
+      "headroom": 183296,
+      "max_payload": 12490,
+      "payload_bytes": 160704,
+      "peak_groups": [
+        {
+          "bytes": 2112,
+          "count": 1,
+          "file": "h264bsd_decoder.c",
+          "line": 105,
+          "size": 2112
+        },
+        {
+          "bytes": 816,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1014,
+          "size": 816
+        },
+        {
+          "bytes": 2304188,
+          "count": 4,
+          "file": "h264bsd_dpb.c",
+          "line": 1026,
+          "size": 576047
+        },
+        {
+          "bytes": 136,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1033,
+          "size": 136
+        },
+        {
+          "bytes": 96,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1034,
+          "size": 96
+        },
+        {
+          "bytes": 952,
+          "count": 1,
+          "file": "h264bsd_seq_param_set.c",
+          "line": 325,
+          "size": 952
+        },
+        {
+          "bytes": 104,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 145,
+          "size": 104
+        },
+        {
+          "bytes": 96,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 229,
+          "size": 96
+        },
+        {
+          "bytes": 384000,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 347,
+          "size": 384000
+        },
+        {
+          "bytes": 6000,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 348,
+          "size": 6000
+        },
+        {
+          "bytes": 25600,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 25600
+        },
+        {
+          "bytes": 65568,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 65568
+        },
+        {
+          "bytes": 65632,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 65632
+        },
+        {
+          "bytes": 576032,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 576032
+        },
+        {
+          "bytes": 798752,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 798752
+        },
+        {
+          "bytes": 829472,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 829472
+        }
+      ],
+      "peak_live": 5059556,
+      "pointer_size": 8,
+      "records": 33,
+      "reserved": 5059584,
+      "session_end_reserved": [
+        5059584,
+        5059584
+      ],
+      "sessions": 2,
+      "sps_max_num_ref_frames": 3,
+      "trace_sha256": "f1a03b6b6beca7cb2e1c2e7ae2109314b16f803b8f2cad8108187e75fa23954a",
+      "wire_bytes": 160836,
+      "wire_sha256": "25db505d4498072b95c35a63590a5204c807b075326d0567da2b5bd619b9caa8",
+      "yuv_sha256": "0628a50df1567ef37065621b370401c628a79d6614e4f726b56091d2d900b7af"
+    },
+    {
+      "allocations": 32,
+      "capacity": 65536,
+      "capture_sha256": "a0f8c60d99474c9f54d079174b69b574ba8e5d99a4564d87ae7f9c32e9dada8a",
+      "dpb_picture_allocations": [
+        2,
+        2
+      ],
+      "events": 66,
+      "final_live": 0,
+      "fixture": "multislice",
+      "fixture_bytes": 106211,
+      "fixture_sha256": "f603096274637e6684c61d454f3ddb2c20afe2f2fd42c1826b491ca902b567d1",
+      "frames_exact": 60,
+      "headroom": 1334480,
+      "max_payload": 4881,
+      "payload_bytes": 105797,
+      "peak_groups": [
+        {
+          "bytes": 2112,
+          "count": 1,
+          "file": "h264bsd_decoder.c",
+          "line": 105,
+          "size": 2112
+        },
+        {
+          "bytes": 816,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1014,
+          "size": 816
+        },
+        {
+          "bytes": 1152094,
+          "count": 2,
+          "file": "h264bsd_dpb.c",
+          "line": 1026,
+          "size": 576047
+        },
+        {
+          "bytes": 136,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1033,
+          "size": 136
+        },
+        {
+          "bytes": 48,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1034,
+          "size": 48
+        },
+        {
+          "bytes": 1904,
+          "count": 2,
+          "file": "h264bsd_seq_param_set.c",
+          "line": 325,
+          "size": 952
+        },
+        {
+          "bytes": 104,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 145,
+          "size": 104
+        },
+        {
+          "bytes": 96,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 229,
+          "size": 96
+        },
+        {
+          "bytes": 384000,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 347,
+          "size": 384000
+        },
+        {
+          "bytes": 6000,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 348,
+          "size": 6000
+        },
+        {
+          "bytes": 25600,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 25600
+        },
+        {
+          "bytes": 65568,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 65568
+        },
+        {
+          "bytes": 65632,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 65632
+        },
+        {
+          "bytes": 576032,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 576032
+        },
+        {
+          "bytes": 798752,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 798752
+        },
+        {
+          "bytes": 829472,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 829472
+        }
+      ],
+      "peak_live": 3908366,
+      "pointer_size": 8,
+      "records": 127,
+      "reserved": 3908400,
+      "session_end_reserved": [
+        3908400,
+        3908400
+      ],
+      "sessions": 2,
+      "sps_max_num_ref_frames": 1,
+      "trace_sha256": "bc1da6dbfcb4eed143017a6b2997f9427d2c3ca26cfaa3071ef0e004cb339324",
+      "wire_bytes": 106305,
+      "wire_sha256": "a0b7ed28662e3254e742ea93c7a9c3f159da7cb389a6b34fde3a4b74a73e42ad",
+      "yuv_sha256": "233bdc998bd6d384342b90122cc1552a23774545e778c12b11bbc072a64234a0"
+    },
+    {
+      "allocations": 34,
+      "capacity": 65536,
+      "capture_sha256": "322657ca81e0080f8ce1382549c2b18cbca1687f7d8a76ea4bb9c8a724997b1e",
+      "dpb_picture_allocations": [
+        3,
+        3
+      ],
+      "events": 70,
+      "final_live": 0,
+      "fixture": "multislice",
+      "fixture_bytes": 102081,
+      "fixture_sha256": "4dd5fa0504b29f8f22906f103ca2c27f8aad5417b644fa9f9dd7898947ab09e7",
+      "frames_exact": 60,
+      "headroom": 758400,
+      "max_payload": 4881,
+      "payload_bytes": 101667,
+      "peak_groups": [
+        {
+          "bytes": 2112,
+          "count": 1,
+          "file": "h264bsd_decoder.c",
+          "line": 105,
+          "size": 2112
+        },
+        {
+          "bytes": 816,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1014,
+          "size": 816
+        },
+        {
+          "bytes": 1728141,
+          "count": 3,
+          "file": "h264bsd_dpb.c",
+          "line": 1026,
+          "size": 576047
+        },
+        {
+          "bytes": 136,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1033,
+          "size": 136
+        },
+        {
+          "bytes": 72,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1034,
+          "size": 72
+        },
+        {
+          "bytes": 1904,
+          "count": 2,
+          "file": "h264bsd_seq_param_set.c",
+          "line": 325,
+          "size": 952
+        },
+        {
+          "bytes": 104,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 145,
+          "size": 104
+        },
+        {
+          "bytes": 96,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 229,
+          "size": 96
+        },
+        {
+          "bytes": 384000,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 347,
+          "size": 384000
+        },
+        {
+          "bytes": 6000,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 348,
+          "size": 6000
+        },
+        {
+          "bytes": 25600,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 25600
+        },
+        {
+          "bytes": 65568,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 65568
+        },
+        {
+          "bytes": 65632,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 65632
+        },
+        {
+          "bytes": 576032,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 576032
+        },
+        {
+          "bytes": 798752,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 798752
+        },
+        {
+          "bytes": 829472,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 829472
+        }
+      ],
+      "peak_live": 4484437,
+      "pointer_size": 8,
+      "records": 127,
+      "reserved": 4484480,
+      "session_end_reserved": [
+        4484480,
+        4484480
+      ],
+      "sessions": 2,
+      "sps_max_num_ref_frames": 2,
+      "trace_sha256": "42115fe5d7324e39343bf8e1dcadd369c8035c64cff13f6c7c3f94f7eacafff2",
+      "wire_bytes": 102175,
+      "wire_sha256": "7cff993fd67c37627d8034e459a575c320cb67fb1764bd4db19163db12e34b61",
+      "yuv_sha256": "c8521b8d45c352771aad458e9758155fff05619143666eb08b65900ecc7822f6"
+    },
+    {
+      "allocations": 36,
+      "capacity": 65536,
+      "capture_sha256": "43634687fc866ee00c88a61471981ceb1fc27636f155de5636e404d9c5833be8",
+      "dpb_picture_allocations": [
+        4,
+        4
+      ],
+      "events": 74,
+      "final_live": 0,
+      "fixture": "multislice",
+      "fixture_bytes": 100190,
+      "fixture_sha256": "bec28a4a5131b19b40c9abb90b6df116372e8e17691c918c9a18c24e26c31f47",
+      "frames_exact": 60,
+      "headroom": 182336,
+      "max_payload": 4881,
+      "payload_bytes": 99776,
+      "peak_groups": [
+        {
+          "bytes": 2112,
+          "count": 1,
+          "file": "h264bsd_decoder.c",
+          "line": 105,
+          "size": 2112
+        },
+        {
+          "bytes": 816,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1014,
+          "size": 816
+        },
+        {
+          "bytes": 2304188,
+          "count": 4,
+          "file": "h264bsd_dpb.c",
+          "line": 1026,
+          "size": 576047
+        },
+        {
+          "bytes": 136,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1033,
+          "size": 136
+        },
+        {
+          "bytes": 96,
+          "count": 1,
+          "file": "h264bsd_dpb.c",
+          "line": 1034,
+          "size": 96
+        },
+        {
+          "bytes": 1904,
+          "count": 2,
+          "file": "h264bsd_seq_param_set.c",
+          "line": 325,
+          "size": 952
+        },
+        {
+          "bytes": 104,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 145,
+          "size": 104
+        },
+        {
+          "bytes": 96,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 229,
+          "size": 96
+        },
+        {
+          "bytes": 384000,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 347,
+          "size": 384000
+        },
+        {
+          "bytes": 6000,
+          "count": 1,
+          "file": "h264bsd_storage.c",
+          "line": 348,
+          "size": 6000
+        },
+        {
+          "bytes": 25600,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 25600
+        },
+        {
+          "bytes": 65568,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 65568
+        },
+        {
+          "bytes": 65632,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 65632
+        },
+        {
+          "bytes": 576032,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 576032
+        },
+        {
+          "bytes": 798752,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 798752
+        },
+        {
+          "bytes": 829472,
+          "count": 1,
+          "file": "persistent-model",
+          "line": 129,
+          "size": 829472
+        }
+      ],
+      "peak_live": 5060508,
+      "pointer_size": 8,
+      "records": 127,
+      "reserved": 5060544,
+      "session_end_reserved": [
+        5060544,
+        5060544
+      ],
+      "sessions": 2,
+      "sps_max_num_ref_frames": 3,
+      "trace_sha256": "66a13a424abf402cb0d0bd0d67f24e00056fc3192f96d9bcc04fbc4e95ada1cf",
+      "wire_bytes": 100284,
+      "wire_sha256": "5b3de256675635dd1c5523a79e1f07e578ac3ac053e3e1ab366dde68e2a39918",
+      "yuv_sha256": "960289beab5ba9159ba5c7a876dda9e595f963381210e531029551492f5100e2"
+    }
+  ],
+  "variants": [
+    "optimized",
+    "sanitized"
+  ]
+}

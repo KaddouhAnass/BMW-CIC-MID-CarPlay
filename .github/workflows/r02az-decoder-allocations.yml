@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 jobs:
-  offline:
+  decoder-allocation-trace:
     runs-on: ubuntu-latest
     container: debian:trixie
     timeout-minutes: 20
